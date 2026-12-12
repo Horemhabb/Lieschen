@@ -147,6 +147,7 @@
       '<form class="settings">' +
       '<fieldset><legend>Stimme</legend>' +
         (L.speech.supported ? '' : '<p class="note warn">Dieses Gerät oder dieser Browser hat keine Sprachausgabe.</p>') +
+        (L.audioBank ? '<label for="set-vmode">Stimme</label><select id="set-vmode"><option value="aufnahme"' + (st.voiceMode !== 'geraet' ? ' selected' : '') + '>' + esc(L.audioBank.name || 'Aufnahmen') + ' (wo es Aufnahmen gibt), sonst Gerätestimme</option><option value="geraet"' + (st.voiceMode === 'geraet' ? ' selected' : '') + '>Nur Gerätestimme</option></select>' : '') +
         '<label for="set-voice">Gerätestimme</label><select id="set-voice"><option value="">Automatisch (beste deutsche Stimme)</option>' +
         voices.map(function (v) { return '<option value="' + esc(v.name) + '"' + (st.voice === v.name ? ' selected' : '') + '>' + esc(v.name) + (v.localService ? '' : ' (braucht Internet)') + '</option>'; }).join('') + '</select>' +
         '<label for="set-rate">Sprechtempo <output id="rate-out">' + st.rate.toFixed(2) + '</output></label>' +
@@ -185,6 +186,7 @@
     var saved = body.querySelector('.saved');
     function done() { L.store.save(); saved.textContent = 'Gespeichert.'; setTimeout(function () { saved.textContent = ''; }, 1500); }
     body.querySelector('#set-voice').addEventListener('change', function (e) { st.voice = e.target.value; done(); });
+    var vm = body.querySelector('#set-vmode'); if (vm) vm.addEventListener('change', function (e) { st.voiceMode = e.target.value === 'geraet' ? 'geraet' : 'aufnahme'; done(); });
     body.querySelector('#set-rate').addEventListener('input', function (e) { st.rate = +e.target.value; body.querySelector('#rate-out').textContent = st.rate.toFixed(2); });
     body.querySelector('#set-rate').addEventListener('change', done);
     body.querySelector('.test-voice').addEventListener('click', function () { L.speech.say('Die Bienen summen im Garten. Bie – ne.'); });

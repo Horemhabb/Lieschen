@@ -18,6 +18,7 @@
       settings: {
         rate: 0.82,                 // Sprechtempo
         voice: '',                  // Name der Gerätestimme ('' = automatisch)
+        voiceMode: 'aufnahme',      // 'aufnahme' = Carlottas Aufnahmen, wo vorhanden | 'geraet' = nur Gerätestimme
         autoRead: true,             // Aufgaben automatisch vorlesen
         syl: 'zuschaltbar',         // 'aus' | 'zuschaltbar' | 'immer'
         sounds: true,
@@ -115,6 +116,7 @@
     });
     os.rate = num(st.rate, 0.5, 1.5, fs.rate);
     os.voice = str(st.voice, 200, fs.voice);
+    os.voiceMode = st.voiceMode === 'geraet' ? 'geraet' : 'aufnahme';
     os.autoRead = bool(st.autoRead, fs.autoRead);
     os.syl = SYL.indexOf(st.syl) >= 0 ? st.syl : fs.syl;
     os.sounds = bool(st.sounds, fs.sounds);
