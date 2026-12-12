@@ -2,7 +2,7 @@
    Strategie: Alle Dateien einer Version liegen gemeinsam in einem Cache (cache-first), damit nie
    alte und neue Dateien gemischt werden. Eine neue Version wird beim Installieren komplett am
    HTTP-Cache vorbei geladen; die Seite (js/main.js) lädt danach einmal neu, sobald das Kind auf der Karte ist. */
-var VERSION = 'lieschen-v7';
+var VERSION = 'lieschen-v8';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/tal.css', 'css/winter.css',
   'js/content.js', 'js/content_mehr.js', 'js/content_tal.js', 'js/syllables.js', 'js/store.js', 'js/speech.js', 'js/stimme.js', 'js/art.js', 'js/art_tal.js',
@@ -36,6 +36,7 @@ self.addEventListener('fetch', function (e) {
     // Seitenaufrufe (auch mit ?datum=…) bekommen immer die index.html dieser Version
     var key = nav ? 'index.html' : req;
     return c.match(key, { ignoreSearch: true }).then(function (hit) {
+      if (hit && req.headers.get('range')) return partial(hit, req.headers.get('range'));
       if (hit) return hit;
       return fetch(req).then(function (res) {
         if (res && res.status === 200 && res.type === 'basic' && !nav) c.put(req, res.clone());
@@ -46,3 +47,18 @@ self.addEventListener('fetch', function (e) {
     });
   }));
 });
+
+// Safari spielt Audio aus dem Speicher nur mit Teilantworten (Range → 206)
+function partial(res, range) {
+  return res.arrayBuffer().then(function (buf) {
+    var m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+    var size = buf.byteLength;
+    var start = m[1] ? parseInt(m[1], 10) : 0;
+    var end = m[2] ? Math.min(parseInt(m[2], 10), size - 1) : size - 1;
+    if (!m[1] && m[2]) { start = Math.max(0, size - parseInt(m[2], 10)); end = size - 1; }
+    return new Response(buf.slice(start, end + 1), { status: 206, statusText: 'Partial Content', headers: {
+      'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + size,
+      'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
+  });
+}

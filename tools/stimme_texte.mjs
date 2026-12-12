@@ -38,6 +38,11 @@ if (!KERN) for (const f of ['exercises.js', 'exercises_tal.js', 'ui.js']) {
   const src = fs.readFileSync(dir + f, 'utf8');
   for (const m of src.matchAll(/(?:feedback|say)\('([^'+]{6,})'\s*[,)]/g)) add(m[1]);
 }
-const list = [...out].map(([k, text]) => ({ key: k, text }));
+// Aussprache für die Aufnahme: Wörter mit langem Vokal, die Carlotta sonst englisch/kurz spricht
+// (wie „Web“ → „webb“). Gleiche Wortzahl, damit das Schneiden passt. Schlüssel bleibt der Originaltext.
+const SAY = [[/\bWebstuhl/g, 'Wehbstuhl'], [/\bTon\b/g, 'Tohn'], [/\bTunwort/g, 'Tuhnwort'],
+  [/\bSchaf\b/g, 'Schaaf'], [/\bSchal\b/g, 'Schaal'], [/\bWeb\b/g, 'Wehb']];
+const sayOf = t => SAY.reduce((a, [r, v]) => a.replace(r, v), t);
+const list = [...out].map(([k, text]) => sayOf(text) === text ? { key: k, text } : { key: k, text, say: sayOf(text) });
 if (process.argv.includes('--json')) console.log(JSON.stringify(list, null, 1));
 else { console.log(list.length + ' Sätze, ' + list.reduce((a, b) => a + b.text.length, 0) + ' Zeichen'); }

@@ -220,7 +220,7 @@
       '<h2>Was in diesem Entwurf schon steckt</h2>' +
       '<ul><li>' + placesInfo() + '</li><li>Vorlesen mit Hilfe-Stufen: erst Silben zeigen, dann Silben vorlesen, dann das ganze Wort.</li><li>Sanfter Umgang mit Fehlern und eine Wiederholungskiste.</li><li>Stempel, Lese-Landkarte, ein Begleiter, der mitwächst, und eine Geschichte, die sich Kapitel für Kapitel öffnet.</li><li>Draußen-Aufträge nach jeder Runde und ein sanftes Ende nach der eingestellten Zeit.</li></ul>' +
       '<h2>Was noch Platzhalter ist</h2>' +
-      '<ul><li>Die Bilder bei „B oder P“ sind Emoji. Geplant sind eigene Illustrationen.</li><li>Die Stimme ist die eingebaute Stimme des Geräts. Geplant sind bessere Aufnahmen.</li></ul>' +
+      '<ul><li>Die Bilder bei „B oder P“ sind Emoji. Geplant sind eigene Illustrationen.</li><li>Aufgaben, Lob, Ortstexte und Adventsverse spricht Carlotta (Aufnahmen). Einzelne Wörter und Silben spricht die Gerätestimme.</li></ul>' +
       '<h2>Geräte</h2><p>Lieschen braucht auf dem iPad oder iPhone mindestens iOS 13 (iPadOS 13). Auf älteren Geräten fehlen manche Bilder.</p>' +
       '<h2>Datenschutz</h2><p>Kein Konto, keine Werbung, keine Daten, die das Gerät verlassen. Alles liegt im Speicher dieses Browsers. Eine Sicherung gibt es unter „Sichern“.</p>' +
       '<p class="note small">Schrift: Andika von SIL International (SIL Open Font License).</p>' +
