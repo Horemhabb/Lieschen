@@ -147,6 +147,7 @@
       '<form class="settings">' +
       '<fieldset><legend>Stimme</legend>' +
         (L.speech.supported ? '' : '<p class="note warn">Dieses Gerät oder dieser Browser hat keine Sprachausgabe.</p>') +
+        (L.audioBank ? '<label for="set-vmode">Stimme</label><select id="set-vmode"><option value="aufnahme"' + (st.voiceMode !== 'geraet' ? ' selected' : '') + '>' + esc(L.audioBank.name || 'Aufnahmen') + ' (wo es Aufnahmen gibt), sonst Gerätestimme</option><option value="geraet"' + (st.voiceMode === 'geraet' ? ' selected' : '') + '>Nur Gerätestimme</option></select>' : '') +
         '<label for="set-voice">Gerätestimme</label><select id="set-voice"><option value="">Automatisch (beste deutsche Stimme)</option>' +
         voices.map(function (v) { return '<option value="' + esc(v.name) + '"' + (st.voice === v.name ? ' selected' : '') + '>' + esc(v.name) + (v.localService ? '' : ' (braucht Internet)') + '</option>'; }).join('') + '</select>' +
         '<label for="set-rate">Sprechtempo <output id="rate-out">' + st.rate.toFixed(2) + '</output></label>' +
@@ -185,6 +186,7 @@
     var saved = body.querySelector('.saved');
     function done() { L.store.save(); saved.textContent = 'Gespeichert.'; setTimeout(function () { saved.textContent = ''; }, 1500); }
     body.querySelector('#set-voice').addEventListener('change', function (e) { st.voice = e.target.value; done(); });
+    var vm = body.querySelector('#set-vmode'); if (vm) vm.addEventListener('change', function (e) { st.voiceMode = e.target.value === 'geraet' ? 'geraet' : 'aufnahme'; done(); });
     body.querySelector('#set-rate').addEventListener('input', function (e) { st.rate = +e.target.value; body.querySelector('#rate-out').textContent = st.rate.toFixed(2); });
     body.querySelector('#set-rate').addEventListener('change', done);
     body.querySelector('.test-voice').addEventListener('click', function () { L.speech.say('Die Bienen summen im Garten. Bie – ne.'); });
@@ -218,7 +220,7 @@
       '<h2>Was in diesem Entwurf schon steckt</h2>' +
       '<ul><li>' + placesInfo() + '</li><li>Vorlesen mit Hilfe-Stufen: erst Silben zeigen, dann Silben vorlesen, dann das ganze Wort.</li><li>Sanfter Umgang mit Fehlern und eine Wiederholungskiste.</li><li>Stempel, Lese-Landkarte, ein Begleiter, der mitwächst, und eine Geschichte, die sich Kapitel für Kapitel öffnet.</li><li>Draußen-Aufträge nach jeder Runde und ein sanftes Ende nach der eingestellten Zeit.</li></ul>' +
       '<h2>Was noch Platzhalter ist</h2>' +
-      '<ul><li>Die Bilder bei „B oder P“ sind Emoji. Geplant sind eigene Illustrationen.</li><li>Die Stimme ist die eingebaute Stimme des Geräts. Geplant sind bessere Aufnahmen.</li></ul>' +
+      '<ul><li>Die Bilder bei „B oder P“ sind Emoji. Geplant sind eigene Illustrationen.</li><li>Aufgaben, Lob, Ortstexte und Adventsverse spricht Carlotta (Aufnahmen). Einzelne Wörter und Silben spricht die Gerätestimme.</li></ul>' +
       '<h2>Geräte</h2><p>Lieschen braucht auf dem iPad oder iPhone mindestens iOS 13 (iPadOS 13). Auf älteren Geräten fehlen manche Bilder.</p>' +
       '<h2>Datenschutz</h2><p>Kein Konto, keine Werbung, keine Daten, die das Gerät verlassen. Alles liegt im Speicher dieses Browsers. Eine Sicherung gibt es unter „Sichern“.</p>' +
       '<p class="note small">Schrift: Andika von SIL International (SIL Open Font License).</p>' +

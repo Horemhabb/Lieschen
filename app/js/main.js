@@ -19,10 +19,25 @@
     L.store.restoreFromIdb(function () {
       L.ui.start(root, live);
       registerWorker();
+      warmRecordings();
     });
   }
 
   // Offline-Betrieb: nur auf der eigenen Seite (nicht in eingebetteten Vorschauen)
+  // Aufnahmen nach und nach im Hintergrund laden, damit sie auch offline da sind (der Service Worker hebt sie auf)
+  function warmRecordings() {
+    var b = L.audioBank; if (!b || !b.files || !window.fetch) return;
+    if (!('serviceWorker' in navigator) || navigator.onLine === false) return;
+    var list = Object.keys(b.files).map(function (k) { return (b.base || '') + b.files[k]; })
+      .filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var i = 0;
+    function step() {
+      if (i >= list.length || navigator.onLine === false) return;
+      fetch(list[i++]).catch(function () {}).then(function () { setTimeout(step, 150); });
+    }
+    setTimeout(step, 8000);
+  }
+
   function registerWorker() {
     try {
       if (!('serviceWorker' in navigator)) return;

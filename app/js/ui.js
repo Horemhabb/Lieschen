@@ -508,7 +508,10 @@
         else if (t.attempts === 2) msg = tip;
         else msg = 'Schau, das Leuchtende ist richtig.';
         showBubble(msg, 'soft');
-        L.speech.say(msg.replace(/\bie\b/g, 'i e').replace(/\bei\b/g, 'e i'));
+        var sp = function (x) { return x.replace(/\bie\b/g, 'i e').replace(/\bei\b/g, 'e i'); };
+        // in zwei Teilen sprechen, damit beide Teile als Aufnahme vorliegen können
+        if (o.binary) L.speech.sayList([sp(o.why || tip), 'Probier es noch einmal.']);
+        else L.speech.say(sp(msg));
       }
     };
   }

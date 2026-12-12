@@ -37,6 +37,22 @@
     return voices.slice().sort(function (a, b) { return score(b) - score(a); })[0] || null;
   }
 
+  // Einzeln gesprochene Silben mit langem Vokal: Stimmen lesen sie sonst kurz oder englisch
+  // („Web“ wie englisch web statt „Weeb“ wie in Weber). Nur für einzelne Silben/Wortteile.
+  var SAY_SYL = {
+    web: 'Wehb', schaf: 'Schaaf', gras: 'Grahs', huf: 'Huhf', reg: 'Rehg', rad: 'Raad', ton: 'Tohn',
+    tun: 'Tuhn', spät: 'Spähd', sät: 'Säht', bröt: 'Bröht', brot: 'Broht', hof: 'Hohf', tal: 'Taal',
+    wal: 'Waal', ber: 'behr', her: 'hehr', vor: 'fohr', ver: 'fer', bes: 'bess', er: 'ehr', ur: 'uhr',
+    rus: 'ruhs', schur: 'Schuhr', mus: 'Muhs', gut: 'guht', zug: 'Zuhk', weg: 'Wehg', nur: 'nuhr'
+  };
+  function sylSay(t) {
+    var k = String(t).replace(/\|/g, '').trim();
+    if (/\s/.test(k)) return t;
+    var r = SAY_SYL[k.toLowerCase()];
+    if (!r) return t;
+    return k[0] === k[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r.toLowerCase();
+  }
+
   // Text für die Stimme etwas aufbereiten (Gänsefüßchen, „ie/ei“ als Laute)
   function prep(text) {
     return String(text)
@@ -45,10 +61,55 @@
       .replace(/\{name\}/g, function () { return (L.store.get().companion || {}).name || ''; });
   }
 
+  /* ---------- Aufnahmen (z. B. Carlotta von ElevenLabs) ----------
+     js/stimme.js trägt L.audioBank = { name, base, files: { schlüssel: 'datei.mp3' } } ein.
+     Gibt es zu einem Text eine Aufnahme, wird sie abgespielt, sonst spricht die Gerätestimme. */
+  function key(text) {
+    return prep(text).toLowerCase().replace(/[^a-zäöüß0-9]+/g, ' ').trim();
+  }
+  function bankFile(text) {
+    var b = L.audioBank;
+    if (!b || !b.files || L.store.get().settings.voiceMode === 'geraet') return null;
+    var f = b.files[key(text)];
+    return f ? (b.base || '') + f : null;
+  }
+  var player = null;
+  function getPlayer() {
+    if (!player) { try { player = new Audio(); player.preload = 'auto'; } catch (e) { player = null; } }
+    return player;
+  }
+  function playFile(src, rate, myToken) {
+    return new Promise(function (resolve) {
+      var a = getPlayer();
+      if (!a || myToken !== token) return resolve(false);
+      var done = false;
+      var finish = function (ok) { if (!done) { done = true; a.onended = a.onerror = null; resolve(ok); } };
+      a.onended = function () { finish(true); };
+      a.onerror = function () { finish(false); };
+      try {
+        a.src = src;
+        // Sprechtempo: 0.82 ist der Normalwert; Aufnahmen etwas langsamer, wenn gewünscht
+        var pr = Math.max(0.7, Math.min(1.15, rate / 0.82));
+        a.playbackRate = pr; a.defaultPlaybackRate = pr;
+        if ('preservesPitch' in a) a.preservesPitch = true;
+        var p = a.play();
+        if (p && p.catch) p.catch(function () { finish(false); });
+      } catch (e) { finish(false); }
+      setTimeout(function () { finish(true); }, 30000);
+    });
+  }
+
   function speakOne(text, rate, myToken) {
+    var file = bankFile(text);
+    if (file) {
+      return playFile(file, rate, myToken).then(function (ok) { if (!ok && myToken === token) return speakTts(text, rate, myToken); });
+    }
+    return speakTts(text, rate, myToken);
+  }
+  function speakTts(text, rate, myToken) {
     return new Promise(function (resolve) {
       if (!supported || myToken !== token) return resolve();
-      var u = new SpeechSynthesisUtterance(prep(text));
+      var u = new SpeechSynthesisUtterance(sylSay(prep(text)));
       var v = voice();
       if (v) u.voice = v;
       u.lang = (v && v.lang) || 'de-DE';
@@ -68,7 +129,7 @@
     opts = opts || {};
     stop();
     var my = ++token;
-    if (!supported || !text) return Promise.resolve();
+    if (!text) return Promise.resolve();
     var rate = (opts.rate || L.store.get().settings.rate) * (opts.slower ? 0.8 : 1);
     return speakOne(text, rate, my);
   }
@@ -78,7 +139,6 @@
     opts = opts || {};
     stop();
     var my = ++token;
-    if (!supported) return Promise.resolve();
     var rate = (opts.rate || L.store.get().settings.rate) * 0.85;
     var p = Promise.resolve();
     parts.forEach(function (part, i) {
@@ -92,7 +152,6 @@
   function sayList(list, onIndex) {
     stop();
     var my = ++token;
-    if (!supported) return Promise.resolve();
     var rate = L.store.get().settings.rate;
     var p = Promise.resolve();
     list.forEach(function (t, i) {
@@ -104,6 +163,7 @@
 
   function stop() {
     token++;
+    if (player) { try { player.pause(); } catch (e) {} }
     if (supported) { try { synth.cancel(); } catch (e) {} }
   }
 
@@ -151,6 +211,11 @@
   function unlock() {
     audio();
     if (supported) { try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) {} }
+    // iOS: das Audio-Element einmal innerhalb der Berührung starten, damit spätere Aufnahmen spielen dürfen
+    var a = getPlayer();
+    if (a && L.audioBank && !a.src) {
+      try { a.src = 'data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq'; a.volume = 0; var pp = a.play(); if (pp && pp.catch) pp.catch(function () {}); setTimeout(function () { try { a.pause(); a.volume = 1; } catch (e) {} }, 50); } catch (e) {}
+    }
   }
 
   // App in den Hintergrund: Vorlesen beenden, sonst hängt iOS die Warteschlange an und liest später alles auf einmal
@@ -161,6 +226,7 @@
   L.speech = {
     get supported() { return supported; },
     voices: function () { return loadVoices(); }, voice: voice,
-    say: say, sayParts: sayParts, sayList: sayList, stop: stop, wait: wait, unlock: unlock, sound: sound
+    say: say, sayParts: sayParts, sayList: sayList, stop: stop, wait: wait, unlock: unlock, sound: sound,
+    key: key, hasRecording: function (t) { return !!bankFile(t); }, sylSay: sylSay
   };
 })(window.L = window.L || {});
