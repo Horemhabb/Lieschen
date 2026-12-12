@@ -1,0 +1,244 @@
+/* Lieschen – Handwerkertal: Gestaltung der neuen Übungsformen (js/exercises_tal.js).
+ * Gleiche Sprache wie app.css: Aquarellpapier, große Tippflächen (≥ 48 px), kein seitliches Scrollen.
+ */
+
+/* ---------- Gemeinsames ---------- */
+.round .stage { min-width: 0; }
+.stage .statement-row > p { min-width: 0; overflow-wrap: anywhere; }
+.w.hl { background: var(--sonne-hell); box-shadow: inset 0 -4px 0 var(--sonne); border-radius: 8px; }
+.bau .ear-mini, .blitz .ear-mini, .luecke .ear-mini, .treppe .ear-mini, .tu .ear-mini, .wer .ear-mini, .wfrage .ear-mini { width: 48px; height: 48px; }
+.tal-pic { width: 128px; height: 128px; font-size: 72px; margin: 0 auto; }
+.bau-piece.fade, .tal-opt.fade, .echo-face.fade { opacity: .3; }
+.bau-piece.reading, .wf-text .chunk.reading { background: var(--sonne-hell); border-color: var(--sonne); }
+
+/* ---------- Baukasten: Silben, Wortteile, Satzpuzzle, Reihenfolge ---------- */
+.bau { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.bau-tray {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 8px;
+  width: 100%; min-height: 84px; padding: 12px;
+  background: var(--papier-2); border: 3px dashed var(--papier-3); border-radius: 26px 22px 28px 20px;
+  transition: background-color .2s, border-color .2s;
+}
+.bau-tray.over { background: var(--sonne-hell); border-color: var(--sonne); }
+.bau.done .bau-tray { border-style: solid; border-color: var(--wiese); background: var(--wiese-hell); }
+.bau-slot {
+  display: flex; align-items: center; justify-content: center; position: relative;
+  min-width: 64px; min-height: 60px; border-radius: 18px; background: rgba(255, 253, 247, .55);
+}
+.bau-slot:empty::before { content: attr(data-n); color: var(--papier-3); font-weight: 700; font-size: 22px; }
+.bau-slot:not(:empty) { background: none; }
+.bau-poolrow { display: flex; align-items: flex-start; gap: 10px; width: 100%; justify-content: center; }
+.bau-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; flex: 1; min-width: 0; min-height: 64px; }
+.bau-piece {
+  font: inherit; color: var(--tinte); cursor: pointer;
+  min-height: 60px; min-width: 60px; max-width: 100%; padding: 8px 16px;
+  font-size: clamp(24px, 5.6vw, 34px); line-height: 1.3; font-weight: 400;
+  background: var(--blatt); border: 3px solid var(--papier-3); border-radius: 20px 16px 22px 18px;
+  box-shadow: var(--shadow); overflow-wrap: anywhere;
+  transition: opacity .2s, background-color .2s, border-color .2s;
+}
+.bau-piece.placed { border-color: var(--wiese); box-shadow: none; }
+.bau-piece.given { border-style: dashed; opacity: 1; }
+.bau-piece.hint { border-color: var(--sonne); }
+.bau-piece:disabled { cursor: default; }
+.bau-ear { margin-top: 8px; }
+.bau.done .bau-poolrow { display: none; }
+
+/* Silben und Wortteile: Teile rücken zu einem Wort zusammen */
+.bau-word .bau-tray { gap: 4px; }
+.bau-word .bau-slot { min-width: 72px; }
+.bau-word .bau-piece { font-size: clamp(30px, 7vw, 42px); font-weight: 700; padding: 6px 14px; }
+.syl-card { letter-spacing: .02em; }
+.bau-word .bau-slot:nth-child(odd) .bau-piece.placed { color: var(--indigo); }
+.bau-word .bau-slot:nth-child(even) .bau-piece.placed { color: var(--krapp); }
+.bau-word .bau-piece .w .s { color: inherit !important; }
+.bau-word .bau-piece .w .s::after { display: none; }
+.bau-result { font-size: clamp(38px, 9vw, 56px); font-weight: 700; margin: 0; text-align: center; animation: fadeIn .35s ease both; }
+
+/* Satzpuzzle */
+.bau-row .bau-slot { min-width: 56px; }
+
+/* Reihenfolge: Sätze untereinander */
+.bau-col .bau-tray { flex-direction: column; align-items: stretch; }
+.bau-col .bau-slot { justify-content: flex-start; min-height: 64px; padding-left: 44px; }
+.bau-col .bau-slot::after {
+  content: attr(data-n); position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 50%; background: var(--sonne-hell); color: var(--tinte);
+  display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700;
+}
+.bau-col .bau-slot:empty::before { content: ''; }
+.bau-col .bau-pool { flex-direction: column; align-items: stretch; }
+.bau-col .bau-piece { text-align: left; font-size: clamp(20px, 4.6vw, 27px); line-height: 1.45; padding: 10px 16px; width: 100%; }
+.bau-col .bau-slot .bau-piece { width: 100%; }
+
+/* ---------- Blitzwort ---------- */
+.blitz { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.blitz-card {
+  display: flex; align-items: center; justify-content: center;
+  width: min(100%, 440px); min-height: 130px; padding: 12px 16px;
+  background: var(--blatt); border: 3px solid var(--papier-3); border-radius: 30px 24px 32px 22px; box-shadow: var(--shadow);
+}
+.blitz-word { font-size: clamp(42px, 11vw, 64px); font-weight: 700; animation: fadeIn .2s ease both; }
+.blitz-wait { color: var(--papier-3); }
+.blitz-wait svg { width: 56px; height: 56px; }
+.blitz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr)); gap: 14px; width: 100%; transition: opacity .25s; }
+.blitz-opts.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.blitz-opt { min-height: 96px; padding: 12px 6px; font-size: clamp(22px, 5.6vw, 36px); overflow-wrap: anywhere; }
+
+/* ---------- Lückensatz ---------- */
+.luecke { display: flex; flex-direction: column; align-items: center; gap: 26px; width: 100%; }
+.luecke-slot { min-width: 3.2em; }
+.tal-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 14px; width: 100%; }
+.tal-opt { min-height: 88px; font-size: clamp(24px, 5.6vw, 34px); }
+
+/* ---------- Satztreppe ---------- */
+.treppe { display: flex; flex-direction: column; align-items: stretch; gap: 16px; width: 100%; }
+.treppe-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.treppe-step {
+  display: flex; align-items: center; gap: 10px;
+  margin-left: min(calc(var(--i, 0) * 18px), 20%);
+  background: var(--blatt); border-radius: 22px 18px 24px 20px; padding: 10px 12px 10px 18px; box-shadow: var(--shadow);
+  animation: fadeIn .35s ease both;
+}
+.treppe-s { flex: 1; min-width: 0; margin: 0; font-size: clamp(22px, 5vw, 30px); line-height: 1.5; }
+mark.neu { background: var(--sonne-hell); box-shadow: inset 0 -4px 0 var(--sonne); }
+.treppe-next { align-self: center; }
+.treppe-check { gap: 18px; padding-top: 6px; }
+.treppe-q { margin: 0; font-weight: 700; color: var(--tinte-2); }
+
+/* ---------- Lies und tu ---------- */
+.tu, .wer, .wfrage { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; }
+.tu .statement, .wer .statement { font-size: clamp(24px, 5.6vw, 36px); }
+.tu-scene {
+  width: 100%; display: flex; flex-direction: column; gap: 16px; padding: 16px;
+  border-radius: 30px 26px 32px 24px;
+  background: linear-gradient(180deg, var(--himmel-hell) 0%, var(--blatt) 55%, var(--wiese-hell) 100%);
+  box-shadow: var(--shadow);
+}
+.tu-things, .tu-targets { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 12px; }
+.tu-thing, .tu-target { font: inherit; color: var(--tinte); cursor: pointer; padding: 6px; transition: background-color .2s, border-color .2s, opacity .2s; }
+.tu-thing {
+  min-width: 64px; min-height: 64px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 253, 247, .7); border: 3px solid transparent; border-radius: 22px;
+}
+.tu-e { display: block; font-size: calc(48px * var(--sz, 1)); line-height: 1.1; }
+.tu-thing.picked { border-color: var(--sonne); background: var(--sonne-hell); transform: translateY(-4px); }
+.tu-target {
+  min-width: 112px; min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: rgba(255, 253, 247, .55); border: 3px dashed var(--erde); border-radius: 26px;
+}
+.tu-target > .tu-e { font-size: 58px; }
+.tu-target.over { background: var(--sonne-hell); border-color: var(--sonne); }
+.tu-target { position: relative; }
+.tu-in { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; pointer-events: none; }
+.tu-in .tu-e { font-size: calc(34px * var(--sz, 1)); animation: fadeIn .3s ease both; filter: drop-shadow(0 2px 2px rgba(60, 50, 20, .25)); }
+.tu-thing.nope, .tu-target.nope { opacity: .38; }
+
+/* ---------- Wer ist gemeint? ---------- */
+.wer-opts .card-slot > .ear-mini { top: 6px; right: 6px; width: 48px; height: 48px; }
+mark.pron { background: var(--sonne); border-radius: 8px; padding: 0 .12em; }
+.wer-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 16px; width: 100%; }
+.wer-opt { min-height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.wer-e { font-size: 58px; line-height: 1.1; }
+.wer-t { font-size: clamp(22px, 5vw, 30px); font-weight: 700; }
+
+/* ---------- W-Fragen-Detektiv ---------- */
+.wf-text-row, .wf-q-row { display: flex; align-items: flex-start; gap: 10px; width: 100%; }
+.wf-text {
+  flex: 1; min-width: 0; margin: 0; font-size: clamp(22px, 5vw, 30px); line-height: 1.75; word-spacing: .12em;
+  background: var(--blatt); border-radius: 26px 22px 28px 20px; padding: 16px 18px; box-shadow: var(--shadow);
+}
+.wf-text .w { cursor: pointer; border-radius: 8px; padding: .06em .04em; transition: background-color .2s, opacity .2s; }
+.wf-text .w:hover { background: var(--papier-2); }
+.wf-text .w.nope { opacity: .4; }
+.wf-text .w.glow { background: var(--sonne-hell); }
+.wf-text .w.wf-right { background: var(--wiese-hell); box-shadow: inset 0 -4px 0 var(--wiese-dunkel); }
+.wf-q-row { align-items: center; background: var(--sonne-hell); border-radius: 22px; padding: 8px 10px 8px 14px; }
+.wf-lupe svg { width: 34px; height: 34px; color: var(--sonne-dunkel); }
+.wf-q { flex: 1; min-width: 0; margin: 0; font-size: clamp(22px, 5vw, 30px); font-weight: 700; }
+.wf-hint { margin: 0; color: var(--tinte-2); font-size: 17px; text-align: center; }
+
+/* ---------- Lese-Echo ---------- */
+.echo { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 760px; margin: 0 auto; }
+.echo-title { margin: 0; text-align: center; }
+.echo-text {
+  margin: 0; font-size: clamp(24px, 5vw, 31px); line-height: 1.8; word-spacing: .12em;
+  background: var(--blatt); border-radius: 30px 26px 32px 24px; padding: 20px 22px; box-shadow: var(--shadow);
+}
+.echo-text .w { cursor: pointer; border-radius: 8px; }
+.echo-step { display: flex; flex-direction: column; align-items: center; gap: 12px; animation: fadeIn .3s ease both; }
+.echo-step .row { justify-content: center; }
+.echo-hint { margin: 0; font-weight: 700; text-align: center; }
+.echo-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 520px; }
+.echo-face {
+  font: inherit; font-weight: 700; cursor: pointer; min-height: 120px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: var(--blatt); border: 3px solid var(--papier-3); border-radius: 26px 22px 28px 20px; box-shadow: var(--shadow);
+  transition: opacity .2s, border-color .2s;
+}
+.echo-face svg { width: 64px; height: 64px; }
+.echo-face.f1 { color: var(--wiese-dunkel); }
+.echo-face.f2 { color: var(--sonne-dunkel); }
+.echo-face.f3 { color: var(--indigo); }
+.echo-face.on { border-color: currentColor; background: var(--papier-2); }
+.echo-face:disabled { cursor: default; }
+
+/* ---------- Formen-Spur ---------- */
+.spur { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.spur-svg {
+  width: 100%; max-width: 680px; height: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: var(--blatt); border-radius: 30px 26px 32px 24px; box-shadow: var(--shadow); cursor: crosshair;
+}
+.spur-guide { fill: none; stroke: #cdbf9c; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 22; }
+.spur-wide .spur-guide { stroke-width: 26; stroke: var(--sonne-hell); stroke-dasharray: none; }
+.spur-done { fill: none; stroke: var(--wiese-dunkel); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.spur-start { fill: var(--wiese); stroke: var(--blatt); stroke-width: 4; }
+.spur-wide .spur-start { animation: pulse 1.6s ease-in-out infinite; }
+.spur-dot { fill: var(--sonne); stroke: var(--sonne-dunkel); stroke-width: 3; }
+.spur-fertig .spur-done { stroke: var(--wiese); opacity: 1; }
+.spur-hint { margin: 0; color: var(--tinte-2); font-size: 17px; }
+
+/* ---------- Schmale Handys ---------- */
+@media (max-width: 420px) {
+  .bau-tray { padding: 8px; gap: 6px; }
+  .bau-pool { gap: 8px; }
+  .bau-piece { padding: 6px 12px; }
+  .bau-word .bau-tray { gap: 3px; padding: 8px 4px; }
+  .bau-word .bau-slot { min-width: 52px; }
+  .bau-word .bau-piece { padding: 4px 8px; font-size: 28px; min-width: 52px; }
+  .tu-scene { padding: 10px; }
+  .tu-target { min-width: 96px; }
+  .echo-text, .wf-text { padding: 14px; }
+  .echo-face { min-height: 104px; font-size: 17px; }
+  .treppe-step { padding-left: 12px; }
+  .bau .ear-mini, .blitz .ear-mini, .luecke .ear-mini, .treppe .ear-mini, .tu .ear-mini, .wer .ear-mini, .wfrage .ear-mini { width: 48px; height: 48px; }
+.tal-pic { width: 104px; height: 104px; font-size: 58px; }
+}
+
+/* ---------- iPad hochkant: größer ---------- */
+@media (min-width: 768px) and (min-height: 900px) {
+  .bau-piece { font-size: 36px; min-height: 72px; }
+  .bau-word .bau-piece { font-size: 48px; }
+  .bau-col .bau-piece { font-size: 29px; }
+  .bau .ear-mini, .blitz .ear-mini, .luecke .ear-mini, .treppe .ear-mini, .tu .ear-mini, .wer .ear-mini, .wfrage .ear-mini { width: 48px; height: 48px; }
+.tal-pic { width: 170px; height: 170px; font-size: 96px; }
+  .blitz-word { font-size: 72px; }
+  .treppe-s, .wf-text, .wf-q { font-size: 32px; }
+  .tu-e { font-size: calc(60px * var(--sz, 1)); }
+  .wer-e { font-size: 72px; }
+}
+
+/* ---------- Ergänzungen nach dem Red-Team-Bericht ---------- */
+/* eigene Bilder (svg:krug …) wachsen mit der Schriftgröße wie ein Emoji */
+.tal-svg { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.15em; }
+/* Namen unter den Dingen bei „Lies und tu“: erst ab Hilfe-Stufe 2 sichtbar */
+.tu-l { display: none; font-size: 16px; font-weight: 600; line-height: 1.2; margin-top: 2px; color: var(--tinte); }
+.tu-named .tu-l { display: block; }
+.tu-target .tu-l { position: relative; z-index: 1; }
+/* W-Fragen: „Wort hören“ */
+.wf-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; }
+.wf-listen.on { background: var(--sonne-hell); border-color: var(--sonne); box-shadow: inset 0 0 0 2px var(--sonne); }
+.wf-listening .w { text-decoration: underline dotted var(--sonne-dunkel, #a87a12); text-underline-offset: 4px; }
+/* Karte lange gedrückt: kurz aufleuchten, während sie vorgelesen wird */
+.bau-piece.long, .tal-opt.long { box-shadow: 0 0 0 4px var(--sonne); }
+.spur-start2 { opacity: .85; }

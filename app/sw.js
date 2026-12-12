@@ -1,0 +1,48 @@
+/* Lieschen – Offline-Speicher. Bei jeder Änderung an den Dateien VERSION hochzählen.
+   Strategie: Alle Dateien einer Version liegen gemeinsam in einem Cache (cache-first), damit nie
+   alte und neue Dateien gemischt werden. Eine neue Version wird beim Installieren komplett am
+   HTTP-Cache vorbei geladen; die Seite (js/main.js) lädt danach einmal neu, sobald das Kind auf der Karte ist. */
+var VERSION = 'lieschen-v6';
+var FILES = [
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/tal.css', 'css/winter.css',
+  'js/content.js', 'js/content_mehr.js', 'js/content_tal.js', 'js/syllables.js', 'js/store.js', 'js/speech.js', 'js/art.js', 'js/art_tal.js',
+  'js/exercises.js', 'js/exercises_tal.js', 'js/ui.js', 'js/parents.js', 'js/winter.js', 'js/main.js',
+  'fonts/andika-latin-400-normal.woff2', 'fonts/andika-latin-700-normal.woff2',
+  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(VERSION).then(function (c) {
+    // cache: 'reload' umgeht den HTTP-Cache (GitHub Pages: max-age=600), sonst landen alte Dateien in der neuen Version
+    return Promise.all(FILES.map(function (f) {
+      return fetch(new Request(f, { cache: 'reload' })).then(function (res) {
+        if (!res.ok) throw new Error('Fehlt: ' + f);
+        return c.put(f, res);
+      });
+    }));
+  }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k.indexOf('lieschen-') === 0 && k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  var nav = req.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname);
+  e.respondWith(caches.open(VERSION).then(function (c) {
+    // Seitenaufrufe (auch mit ?datum=…) bekommen immer die index.html dieser Version
+    var key = nav ? 'index.html' : req;
+    return c.match(key, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res && res.status === 200 && res.type === 'basic' && !nav) c.put(req, res.clone());
+        return res;
+      }).catch(function () {
+        return nav ? c.match('index.html') : Response.error();
+      });
+    });
+  }));
+});
