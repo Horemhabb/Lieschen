@@ -1,0 +1,118 @@
+/* Lieschen – Winter: Schnee, Lichtspirale, Nikolausstiefel, Sichern im Elternbereich. */
+
+/* ---------- Karte: Schnee und Lichter ---------- */
+.map-season > .wi-layer { position: absolute; inset: 0; }
+.map-season > .wi-layer > svg { width: 100%; height: 100%; display: block; }
+.wi-flakes { animation: wiDrift 14s ease-in-out infinite alternate; }
+.wi-flakes-b { animation-duration: 19s; animation-direction: alternate-reverse; }
+.wi-glow { animation: wiTwinkle 4.5s ease-in-out infinite; }
+@keyframes wiDrift { from { transform: translate(0, -6px); } to { transform: translate(5px, 10px); } }
+@keyframes wiTwinkle { 0%, 100% { opacity: .95; } 50% { opacity: .6; } }
+
+/* Knöpfe auf der Karte (Lichtspirale, Stiefel): fingergroß, nicht über den Orten */
+.wi-spiral-btn, .wi-boot {
+  position: absolute; z-index: 3; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--tinte);
+}
+.wi-spiral-btn { left: 86%; top: 76%; width: 17%; min-width: 60px; }
+.wi-boot { left: 12%; top: 54%; width: 14%; min-width: 54px; }
+.wi-spiral-art, .wi-boot-art { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--blatt); box-shadow: var(--shadow); overflow: hidden; background: var(--blatt); }
+.wi-boot-art { background: var(--himmel-hell); padding: 8%; }
+.wi-spiral-art svg, .wi-boot-art svg { width: 100%; height: 100%; }
+.wi-btn-name { background: var(--blatt); border-radius: 999px; padding: 1px 8px; font-size: clamp(11px, 2.2vw, 16px); font-weight: 700; white-space: nowrap; box-shadow: var(--shadow); }
+.wi-spiral-btn.waits .wi-spiral-art { animation: wiWait 2.8s ease-in-out infinite; }
+.wi-boot:not(.done) .wi-boot-art { animation: wiWait 2.8s ease-in-out infinite; }
+.wi-boot.done .wi-boot-art { opacity: .8; }
+.wi-spiral-btn:active, .wi-boot:active { transform: translate(-50%, -50%) scale(.95); }
+@keyframes wiWait { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 210, 122, 0), var(--shadow); } 50% { box-shadow: 0 0 0 8px rgba(255, 210, 122, .65), var(--shadow); } }
+
+/* ---------- Bildschirm Lichtspirale ---------- */
+.winter-spiral .wi-grid { display: grid; gap: 18px; align-items: start; }
+@media (min-width: 1000px), (min-width: 700px) and (orientation: landscape) { .winter-spiral .wi-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); } .winter-spiral .wi-spiral { width: min(100%, 440px, 62vh); } }
+.winter-spiral .echo-text, .winter-spiral .wi-verse { font-size: clamp(21px, 4.2vw, 28px); }
+.wi-spiral-wrap { text-align: center; }
+.wi-spiral { width: min(100%, 380px, 42vh); margin: 0 auto; border-radius: 42px; box-shadow: var(--shadow); overflow: hidden; }
+.wi-spiral svg { width: 100%; height: auto; }
+.wi-spiral.wi-lit { animation: wiLit 1.4s ease both; }
+@keyframes wiLit { 0% { filter: brightness(1); } 40% { filter: brightness(1.35); } 100% { filter: brightness(1); } }
+.wi-next { animation: wiTwinkle 2.4s ease-in-out infinite; }
+.wi-count { margin: 10px 0 0; font-size: 19px; color: var(--tinte-2); }
+.wi-count b { color: var(--sonne-dunkel); font-size: 1.3em; }
+.wi-side { min-width: 0; }
+.wi-card { background: var(--blatt); border-radius: 30px 26px 32px 24px; padding: 18px 20px 20px; box-shadow: var(--shadow); }
+.wi-card h2 { margin: 2px 0 8px; }
+.wi-kicker { color: var(--tinte-2); margin: 0; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.wi-bubble { margin: 16px 0 0; }
+
+/* Ersatz-Leser (falls das Lese-Echo noch fehlt) */
+.wi-echo-step { color: var(--tinte-2); font-size: 17px; margin: 0 0 6px; min-height: 1.5em; }
+.wi-verse { font-size: clamp(23px, 4.4vw, 30px); line-height: 1.75; margin: 4px 0 14px; }
+.wi-verse .w { cursor: pointer; border-radius: 8px; }
+.wi-echo-actions { margin-top: 6px; }
+.wi-echo-actions .btn { flex: 1 1 200px; }
+.wi-rate p { font-weight: 700; margin: 8px 0; }
+.wi-rate-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.wi-rate-btn { font: inherit; font-size: 17px; font-weight: 700; color: var(--tinte); background: var(--blatt); border: 3px solid var(--papier-3); border-radius: 24px 20px 26px 22px;
+  padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-height: 96px; box-shadow: var(--shadow); }
+.wi-rate-btn svg { width: 58px; height: 58px; }
+.wi-rate-btn.on { border-color: var(--wiese-dunkel); background: var(--wiese-hell); }
+.wi-rate-btn:disabled { cursor: default; }
+.wi-rate-btn:disabled:not(.on) { opacity: .5; }
+
+/* Verse zum Nachlesen (Spirale nach Weihnachten und Buch) */
+.wi-verses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin: 10px 0 18px; max-width: 760px; }
+.wi-vcard { background: var(--blatt); border-radius: 24px 20px 26px 22px; padding: 14px 16px; box-shadow: var(--shadow); }
+.wi-vhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.wi-vhead h3 { margin: 0; }
+.wi-vtext { font-size: 21px; line-height: 1.65; margin: 8px 0 0; }
+.wi-vtext .w { cursor: pointer; border-radius: 8px; }
+
+/* ---------- Nikolaus ---------- */
+.wi-modal { max-width: 520px; }
+.wi-boot-big { width: 110px; height: 110px; margin: 0 auto 4px; }
+.wi-boot-big svg { width: 100%; height: 100%; }
+.wi-riddle-row { justify-content: center; text-align: left; }
+.wi-riddle { font-size: 22px; line-height: 1.6; margin: 0; }
+.wi-riddle .w { cursor: pointer; border-radius: 8px; }
+.wi-answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 6px; }
+.wi-ans { font: inherit; font-size: 17px; font-weight: 700; color: var(--tinte); background: var(--blatt); border: 3px solid var(--papier-3); border-radius: 24px 20px 26px 22px;
+  padding: 10px 4px; min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; box-shadow: var(--shadow); }
+.wi-ans-e { font-size: 46px; line-height: 1.1; }
+.wi-ans.wi-no { opacity: .55; }
+.wi-ans:disabled { cursor: default; }
+.wi-rmsg { min-height: 1.5em; margin: 8px 0 0; font-size: 18px; }
+.wi-rmsg.good { color: var(--wiese-dunkel); font-weight: 700; }
+
+/* Rundenende */
+.wi-end { background: #eef1f8; }
+.wi-end-art { width: 76px; border-radius: 50%; }
+
+/* ---------- Elternbereich: Sichern ---------- */
+.backup { max-width: 720px; }
+.backup section { background: var(--blatt); border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow); margin: 0 0 14px; }
+.backup h2 { margin: 0 0 8px; font-size: 21px; }
+.backup .row .btn { flex: 1 1 240px; }
+.backup textarea { font: inherit; font-size: 15px; width: 100%; min-height: 120px; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--papier-3); background: var(--papier); color: var(--tinte); resize: vertical; }
+.backup input[type="file"] { font: inherit; font-size: 16px; max-width: 100%; }
+.bk-status { display: flex; gap: 10px; align-items: flex-start; }
+.bk-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 6px; background: var(--sonne); }
+.bk-dot.ok { background: var(--wiese); }
+.bk-msg { min-height: 1.4em; font-size: 17px; margin: 10px 0 0; }
+.bk-msg.ok { color: var(--wiese-dunkel); }
+.bk-msg.err { color: var(--krapp); }
+.file-label { display: block; font-weight: 700; margin: 4px 0 6px; }
+.grp th { background: var(--papier-2); font-size: 15px; color: var(--tinte-2); letter-spacing: .03em; }
+.rate-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; max-width: 680px; }
+.rate-list li { background: var(--blatt); border-radius: 14px; padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 17px; }
+.rate-list .rl-d { color: var(--tinte-2); font-size: 15px; min-width: 6.5em; }
+.rate-list .rl-r { margin-left: auto; font-weight: 700; }
+/* Einstellungen: lange Auswahl-Listen (Stimmen) dürfen auf dem Handy nicht seitlich überstehen */
+.settings fieldset { min-width: 0; }
+.settings select { width: 100%; }
+
+/* Leistung (Blue Team): ganze Lichter-Ebenen funkeln lassen statt einzelner SVG-Gruppen (GPU statt Neuzeichnen) */
+.wi-lights { animation: wiTwinkle 4.5s ease-in-out infinite; will-change: opacity; pointer-events: none; }
+.wi-lights-b { animation-delay: -2.25s; }
+.wi-snow { pointer-events: none; }
+.wi-flakes { will-change: transform; }
