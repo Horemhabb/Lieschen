@@ -9,6 +9,7 @@ vm.createContext(ctx);
 for (const f of ['content', 'content_mehr', 'content_tal', 'syllables']) vm.runInContext(fs.readFileSync(dir + f + '.js', 'utf8'), ctx, { filename: f });
 const C = ctx.window.L.content;
 const key = t => String(t).replace(/\|/g, '').replace(/[„“”"]/g, '').toLowerCase().replace(/[^a-zäöüß0-9]+/g, ' ').trim();
+const KERN = process.argv.includes('--kern');
 const out = new Map();
 const add1 = t => { if (!t || /\{name\}/.test(t)) return; t = String(t).replace(/\|/g, '').trim(); if (t.length < 2) return; const k = key(t); if (k && !out.has(k)) out.set(k, t); };
 // wie ui.js: „ie“/„ei“ werden beim Sprechen als „i e“/„e i“ ausgesprochen
@@ -30,9 +31,10 @@ for (const m of vblock.matchAll(/lines:\s*\[([^\]]+)\]/g)) {
   const lines = [...m[1].matchAll(/'([^']+)'/g)].map(x => x[1]);
   sentences(lines.join(' ')).forEach(x => add(x.trim()));
 }
-for (const m of w.matchAll(/'([A-ZÄÖÜ][^'<{]{14,}[.!?])'/g)) add(m[1]);
-// 5. feste Hilfe-Sätze aus den Übungen
-for (const f of ['exercises.js', 'exercises_tal.js', 'ui.js']) {
+if (!KERN) for (const m of w.matchAll(/'([A-ZÄÖÜ][^'<{]{14,}[.!?])'/g)) add(m[1]);
+// 5. feste Hilfe-Sätze aus den Übungen (nicht im Kern-Satz)
+
+if (!KERN) for (const f of ['exercises.js', 'exercises_tal.js', 'ui.js']) {
   const src = fs.readFileSync(dir + f, 'utf8');
   for (const m of src.matchAll(/(?:feedback|say)\('([^'+]{6,})'\s*[,)]/g)) add(m[1]);
 }
