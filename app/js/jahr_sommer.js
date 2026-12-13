@@ -41,7 +41,7 @@
       outdoor: [
         'Such draußen etwas, das auf etwas anderem liegt, und etwas, das darunter liegt.',
         'Geh über eine Brücke oder einen Steg. Wie klingen deine Schritte auf dem Holz?',
-        'Steh ganz still an einem Wasser. Siehst du einen Fisch, einen Käfer oder eine Mücke?',
+        'Steh mit einem Erwachsenen ganz still an einem Wasser. Siehst du einen Fisch, einen Käfer oder eine Mücke?',
         'Versteck einen Stein und beschreib, wo er liegt: hinter, unter oder neben etwas.'
       ],
       hands: [
@@ -85,7 +85,7 @@
     {
       id: 'so_johanni', sheet: 'see', name: 'Feuer am Ufer', acc: 'das Feuer am Ufer', to: 'zum Feuer am Ufer', dat: 'dem Feuer am Ufer',
       unlock: 8, color: '#b06a4a', mix: { vers: 3, echo: 2, brief: 2 }, fest: 'Johanni',
-      intro: 'Am längsten Tag des Jahres brennt am Ufer das Johannifeuer. Die Menschen tragen Blumenkränze und singen. Später funkeln die Sterne über dem See, und kleine Lichter tanzen im Gras.',
+      intro: 'Zu Johanni, wenn die Tage am längsten sind, brennt am Ufer das Johannifeuer. Die Menschen tragen Blumenkränze und singen. Später funkeln die Sterne über dem See, und kleine Lichter tanzen im Gras.',
       outdoor: [
         'Bleib am Abend einmal lange auf und schau, wann es dunkel wird. Im Sommer dauert es lange.',
         'Such am Abend am Waldrand oder im Garten nach Glühwürmchen. Nur anschauen!',
@@ -171,7 +171,7 @@
       outdoor: [
         'Steig auf einen Hügel, eine Treppe oder einen Baumstumpf. Was siehst du von oben?',
         'Such einen Stein, der in der Sonne glitzert.',
-        'Zähl bei einem Gewitter vom Blitz bis zum Donner. Je länger es dauert, desto weiter ist es weg.',
+        'Zähl bei einem Gewitter, sicher im Haus, vom Blitz bis zum Donner. Je länger es dauert, desto weiter ist es weg.',
         'Lauf die Form von heute draußen nach, groß und langsam, wie ein Bergpfad.'
       ],
       hands: [
@@ -189,8 +189,8 @@
     { id: 'so1', sheet: 'see', title: 'Die Seerosen', need: 1, text: 'In einer Bucht schwimmen große, runde Blätter auf dem Wasser. Dazwischen blühen die Seerosen, weiß und zart. Am Morgen öffnen sie sich langsam, Blatt für Blatt. Am Abend schließen sie sich wieder und schlafen. Ein grüner Frosch sitzt auf einem Blatt. Er bläst die Backen auf und quakt. Unter den Blättern schwimmen kleine Fische. Ihre Schuppen blitzen silbern auf. {name} setzt sich ans Ufer und schaut lange zu. Das Wasser glänzt, und die Zeit wird ganz langsam.' },
     { id: 'so2', sheet: 'see', title: 'Der Fischer im Kahn', need: 2, text: 'Am Steg liegt ein alter Kahn aus Holz. Der Fischer hat graue Haare und braune Hände. Jeden Morgen fährt er hinaus, wenn noch Nebel über dem See liegt. „Steig ein“, sagt er. {name} setzt sich vorn in den Kahn. Das Ruder taucht ein, leise und gleichmäßig. Auf dem Wasser ist es ganz still. Nur ein Haubentaucher taucht unter und kommt weit weg wieder hoch. Draußen holt der Fischer das Netz ein. Drei silberne Fische zappeln darin. Einen kleinen lässt er wieder schwimmen.' },
     { id: 'so3', sheet: 'see', title: 'Im Schilf', need: 3, text: 'Am Ufer wächst das Schilf, höher als ein Mensch. Wenn der Wind kommt, rauscht und flüstert es. Zwischen den Halmen schwirren Libellen. Eine ist blau wie der Himmel, eine grün wie ein Blatt. Ihre Flügel glitzern in der Sonne. Sie stehen in der Luft, ganz still, und sausen dann blitzschnell davon. Ganz tief im Schilf hat ein Teichhuhn sein Nest. {name} bleibt still stehen und hält den Atem an. Eine Libelle landet auf der Hand. Nur für einen Augenblick.' },
-    { id: 'so4', sheet: 'see', title: 'An der Badestelle', need: 4, text: 'Mittags ist es heiß. An der Badestelle ist der Sand warm und weich. Kinder spritzen und lachen. {name} geht vorsichtig ins Wasser. Erst die Zehen, dann die Knie, dann der Bauch. Huh, ist das kühl! Dann schwimmt {name} ein Stück, ganz nah am Ufer. Kleine Wellen glucksen am Ufer. Ein Entenküken paddelt vorbei und schaut neugierig herüber. Danach liegt {name} im Schatten unter einer Weide. Die Haut riecht nach See und nach Sonne.' },
-    { id: 'so5', sheet: 'see', title: 'Kränze binden', need: 5, text: 'Bald ist Johanni, der längste Tag im Jahr. Auf der Wiese pflücken alle Blumen: Margeriten, Klee, Glockenblumen und Johanniskraut. Die Mädchen und Jungen sitzen im Kreis und binden Kränze. Halm um Halm, Blüte um Blüte. Manche Kränze sind groß und bunt, manche sind klein und fein. Die Bienen summen um die Blüten herum. {name} bekommt einen Kranz aus Gänseblümchen. Er ist ein bisschen schief, aber er duftet. „Jetzt bist du ein Sommerkind“, sagt eine alte Frau und lächelt.' },
+    { id: 'so4', sheet: 'see', title: 'An der Badestelle', need: 4, text: 'Mittags ist es heiß. An der Badestelle ist der Sand warm und weich. Kinder spritzen und lachen. {name} geht vorsichtig ins Wasser. Erst die Zehen, dann die Knie, dann der Bauch. Huh, ist das kühl! Dann schwimmt {name} ein Stück, ganz nah am Ufer. Die Frau vom Uferhaus sitzt im Sand und passt auf. Kleine Wellen glucksen am Ufer. Ein Entenküken paddelt vorbei und schaut neugierig herüber. Danach liegt {name} im Schatten unter einer Weide. Die Haut riecht nach See und nach Sonne.' },
+    { id: 'so5', sheet: 'see', title: 'Kränze binden', need: 5, text: 'Bald ist Johanni. Die Tage sind jetzt am längsten. Auf der Wiese pflücken alle Blumen: Margeriten, Klee, Glockenblumen und Johanniskraut. Die Mädchen und Jungen sitzen im Kreis und binden Kränze. Halm um Halm, Blüte um Blüte. Manche Kränze sind groß und bunt, manche sind klein und fein. Die Bienen summen um die Blüten herum. {name} bekommt einen Kranz aus Gänseblümchen. Er ist ein bisschen schief, aber er duftet. „Jetzt bist du ein Sommerkind“, sagt eine alte Frau und lächelt.' },
     { id: 'so6', sheet: 'see', title: 'Das Johannifeuer', need: 6, text: 'Am Abend ist es noch lange hell. Am Ufer haben alle Holz gesammelt. Nun brennt das Johannifeuer. Die Flammen tanzen, und die Funken steigen in den Himmel. Alle fassen sich an den Händen und singen ein Lied vom Sommer. Später springen die Großen über das kleine Feuer. Das Holz knackt und knistert. Die Gesichter leuchten rot im Feuerschein. Hinter dem See geht die Sonne erst ganz spät unter. {name} wirft einen trockenen Kranz in die Glut. Für einen guten Sommer, denkt {name}.' },
     { id: 'so7', sheet: 'see', title: 'Die Sternennacht', need: 7, text: 'Das Feuer ist nur noch Glut. Es ist ganz still geworden. Über dem See funkeln tausend Sterne, und im Wasser funkeln sie noch einmal. Da leuchtet etwas im Gras. Ein kleines grünes Licht, dann noch eins und noch eins. Glühwürmchen! Sie schweben wie winzige Laternen durch die Nacht. Eins setzt sich auf den Kranz und leuchtet dort weiter. Die Frösche singen leise am Ufer. {name} liegt im Gras und schaut. So eine Nacht vergisst man nicht.' },
     { id: 'so8', sheet: 'see', title: 'Nebel am Morgen', need: 8, text: 'Früh am Morgen liegt weißer Nebel über dem See. Man sieht das andere Ufer nicht. Ein Reiher steht im flachen Wasser, ganz grau und ganz still. Dann kommt die Sonne über den Berg. Der Nebel wird golden und zieht langsam fort. Tautropfen glitzern im Schilf wie kleine Perlen. Eine Ente gleitet über das Wasser und zieht eine lange Spur. Der Fischer winkt vom Steg. „Schau nach oben“, sagt er und zeigt auf die Berge. „Dort oben ist die Alm. Da wirst du erwartet.“' },
@@ -200,8 +200,8 @@
     { id: 'so12', sheet: 'alm', title: 'Heu machen', need: 2, text: 'Am Morgen ist das Gras noch nass vom Tau. Der Senner mäht mit der Sense, gleichmäßig wie ein Tanz. Das Gras fällt in langen Reihen. Dann scheint die Sonne darauf, den ganzen Tag. Am Nachmittag wenden alle das Gras mit Rechen und Gabeln. Grillen springen aus dem Gras, und ein Bussard kreist über der Wiese. {name} hilft mit. Am nächsten Tag ist es trocken und raschelt. Jetzt ist es Heu. Es duftet so süß, dass man es fast essen möchte.' },
     { id: 'so13', sheet: 'alm', title: 'Die Heuernte', need: 3, text: 'Hinter dem Berg wachsen dunkle Wolken. „Schnell, das Heu muss rein!“, ruft die Sennerin. Alle rechen und laden. Das Heu kommt auf einen hohen Wagen. {name} sitzt ganz oben drauf und hält sich fest. Der Wind wird stärker und zerrt an den Haaren. Von oben kann {name} bis zum See sehen. Langsam rollt der Wagen zur Scheune. Gerade als die letzte Gabel voll Heu drinnen ist, fallen die ersten dicken Tropfen. Alle lachen, müde und froh.' },
     { id: 'so14', sheet: 'alm', title: 'Das Dach der Hütte', need: 4, text: 'Der Sturm hat ein paar Schindeln vom Dach geweht. Der Senner holt die Leiter. Schindeln sind dünne Brettchen aus Holz. Sie liegen übereinander wie die Schuppen eines Fisches. So läuft der Regen ab. Auf das Dach legt der Senner schwere Steine, damit der Wind nichts mehr wegträgt. Die Hütte ist schon sehr alt. Ihre Balken sind dunkel vom Rauch und von der Sonne. {name} reicht ihm die Schindeln hinauf. Am Abend ist das Dach wieder dicht.' },
-    { id: 'so15', sheet: 'alm', title: 'In der Käserei', need: 5, text: 'In der Hütte hängt ein großer Kupferkessel über dem Feuer. Darin ist die Milch vom Morgen. Die Sennerin macht sie warm und rührt. Dann wird die Milch dick, und es entsteht der Bruch. Es riecht warm und ein bisschen säuerlich. {name} darf mit dem großen Holzlöffel rühren, ganz langsam im Kreis. Mit einem Tuch hebt sie den Käse aus dem Kessel. Er kommt in eine runde Form aus Holz. „Jetzt braucht er Zeit“, sagt sie. „Viele Wochen im kühlen Keller.“' },
-    { id: 'so16', sheet: 'alm', title: 'Am Kräuterhang', need: 6, text: 'Hinter der Hütte ist ein sonniger Hang. Dort wachsen viele Kräuter. Die Sennerin zeigt {name} den Thymian, der so würzig duftet. Sie zeigt die gelbe Arnika und den Frauenmantel mit seinen runden Blättern. In der Mitte jedes Blattes glitzert ein Tropfen. „Das ist ein Geschenk der Nacht“, sagt sie. Es summt und brummt, und überall fliegen Schmetterlinge. Am Abend hängen die Kräuter in kleinen Bündeln unter dem Dach. Sie pflücken nur ein bisschen. Den Rest lassen sie für die Bienen.' },
+    { id: 'so15', sheet: 'alm', title: 'In der Käserei', need: 5, text: 'In der Hütte hängt ein großer Kupferkessel über dem Feuer. Darin ist die Milch vom Morgen. Die Sennerin macht sie warm und rührt. Dann wird die Milch dick, und es entsteht der Bruch. Es riecht warm und ein bisschen säuerlich. {name} darf mit dem großen Holzlöffel rühren, ganz langsam im Kreis. Dann hebt die Sennerin den Käse mit einem Tuch aus dem Kessel. Er kommt in eine runde Form aus Holz. „Jetzt braucht er Zeit“, sagt sie. „Viele Wochen im kühlen Keller.“' },
+    { id: 'so16', sheet: 'alm', title: 'Am Kräuterhang', need: 6, text: 'Hinter der Hütte ist ein sonniger Hang. Dort wachsen viele Kräuter. Die Sennerin zeigt {name} den Thymian, der so würzig duftet. Sie zeigt die gelbe Arnika und den Frauenmantel mit seinen runden Blättern. In der Mitte jedes Blattes glitzert ein Tropfen. „Das ist ein Geschenk der Nacht“, sagt sie. Es summt und brummt, und überall fliegen Schmetterlinge. Sie pflücken nur ein wenig Thymian und Frauenmantel. Die Arnika bleibt stehen, und das meiste lassen sie für die Bienen. Am Abend hängen die Kräuter in kleinen Bündeln unter dem Dach.' },
     { id: 'so17', sheet: 'alm', title: 'Der Kirschbaum', need: 7, text: 'Neben der Hütte steht ein alter Kirschbaum. Er ist krumm und knorrig, aber jetzt hängt er voller Kirschen. Sie sind dunkelrot und glänzen. Die Stare haben es auch gemerkt und schimpfen von oben. Die Zweige wiegen sich im Wind, und die Blätter rascheln. Die Sennerin will aus den Kirschen Marmelade kochen. {name} steigt auf die unterste Sprosse der Leiter. Eine Kirsche in den Mund, eine in den Korb. Aus den Kernen spuckt {name} eine lange Reihe ins Gras.' },
     { id: 'so18', sheet: 'alm', title: 'Das Gewitter', need: 8, text: 'In der Nacht wird es plötzlich hell. Ein Blitz zuckt über den Himmel. Dann rollt der Donner, laut und lang, von Berg zu Berg. Regen trommelt auf das Dach. {name} liegt im Heu und zählt: eins, zwei, drei, vier. Dann donnert es wieder. Der Senner schaut aus dem Fenster. Die Kühe hat er schon am Abend in den Stall geholt. Das Gewitter zieht weiter. In der Hütte ist es trocken und warm. Am Morgen riecht die ganze Alm frisch gewaschen.' },
     { id: 'so19', sheet: 'alm', title: 'Der Bergkristall', need: 9, text: 'Am letzten Tag steigt {name} mit dem Senner zum Gipfel. Der Weg ist schmal, die Luft ist klar. Zwischen zwei Felsen glitzert etwas. Ein Bergkristall, klar wie Wasser und hart wie Stein. „Den hat der Berg viele tausend Jahre gemacht“, sagt der Senner. Der Kristall ist sechseckig und hat eine feine Spitze. {name} hält ihn ins Licht, und er funkelt in allen Farben. Von oben sieht {name} alles: die Alm, den Wald und ganz unten den See. Der Sommer liegt im Tal wie ein Schatz.' }
@@ -219,7 +219,7 @@
 
   /* ----- Seerosenbucht: Welches Bild passt? ----- */
   add('bild', 'so_seerosen', [
-    { id: 'sobild1', lvl: 1, s: 'Der Frosch sitzt auf dem Blatt.', opts: ['🐸🍃', '🐟🍃', '🐸🌳'], ok: 0 },
+    { id: 'sobild1', lvl: 1, s: 'Ein Frosch hockt auf dem Blatt.', opts: ['🐸🍃', '🐟🍃', '🐸🌳'], ok: 0 },
     { id: 'sobild2', lvl: 1, s: 'Die Ente ist im Wasser.', opts: ['🐔💧', '🦆💧', '🦆🌳'], ok: 1 },
     { id: 'sobild3', lvl: 1, s: 'Die Sonne scheint auf den See.', opts: ['🌙🌊', '☀️🌲', '☀️🌊'], ok: 2 },
     { id: 'sobild4', lvl: 1, s: 'Der Fisch springt.', opts: ['🐟💦', '🐸💦', '🐟🌸'], ok: 0 },
@@ -276,8 +276,8 @@
     { id: 'solegen4', lvl: 1, w: 'Boot', e: '⛵' },
     { id: 'solegen5', lvl: 1, w: 'Nest', e: '🐣' },
     { id: 'solegen6', lvl: 1, w: 'Blatt', e: '🍃' },
-    { id: 'solegen7', lvl: 1, w: 'Eis', e: '🍦' },
-    { id: 'solegen8', lvl: 2, w: 'Krebs', e: '🦀' },
+    { id: 'solegen7', lvl: 1, w: 'Ente', e: '🦆' },
+    { id: 'solegen8', lvl: 2, w: 'Krebs', e: '🦞' },
     { id: 'solegen9', lvl: 2, w: 'Schwan', e: '🦢' },
     { id: 'solegen10', lvl: 2, w: 'Wolke', e: '☁️' },
     { id: 'solegen11', lvl: 2, w: 'Muschel', e: '🐚' },
@@ -289,7 +289,7 @@
     { id: 'solegen17', lvl: 3, w: 'Libelle', decoy: 'n' },
     { id: 'solegen18', lvl: 3, w: 'Kaulquappe', decoy: 'b' },
     { id: 'solegen19', lvl: 3, w: 'Sonnenschein', e: '☀️', decoy: 'm' },
-    { id: 'solegen20', lvl: 3, w: 'Teichrose', e: '🌸', decoy: 'p' }
+    { id: 'solegen20', lvl: 3, w: 'Teichrose', e: '🌼', decoy: 'p' }
   ]);
 
   /* ----- Fischersteg: Wo ist es? ----- */
@@ -314,7 +314,7 @@
     { id: 'sopraep18', lvl: 3, s: 'Am späten Abend steht der Mond hoch über dem See.', obj: { e: '🌙', t: 'Mond' }, ref: { e: '🌊', t: 'See' }, ok: 'über', opts: ['über', 'unter', 'neben'] },
     { id: 'sopraep19', lvl: 3, s: 'Hinter dem hohen Schilf schwimmt ein Schwan.', obj: { e: '🦢', t: 'Schwan' }, ref: { e: '🌾', t: 'Schilf' }, ok: 'hinter', opts: ['hinter', 'vor', 'in'] },
     { id: 'sopraep20', lvl: 3, s: 'Die kleine Ente paddelt zwischen den zwei großen Booten hindurch.', obj: { e: '🦆', t: 'Ente' }, ref: { e: '⛵', t: 'Boot' }, ok: 'zwischen', opts: ['zwischen', 'hinter', 'neben'] },
-    { id: 'sopraep21', lvl: 3, s: 'Vor der Fischerhütte sonnt sich die Katze auf den warmen Brettern.', obj: { e: '🐈', t: 'Katze' }, ref: { e: '🏠', t: 'Fischerhütte' }, ok: 'vor', opts: ['vor', 'hinter', 'auf'] },
+    { id: 'sopraep21', lvl: 3, s: 'Vor der Fischerhütte sonnt sich die Katze im warmen Gras.', obj: { e: '🐈', t: 'Katze' }, ref: { e: '🏠', t: 'Fischerhütte' }, ok: 'vor', opts: ['vor', 'hinter', 'auf'] },
     { id: 'sopraep22', lvl: 3, s: 'Über dem Wasser kreist eine Möwe und sucht nach Fischen.', obj: { e: '🐦', t: 'Möwe' }, ref: { e: '🌊', t: 'Wasser' }, ok: 'über', opts: ['über', 'in', 'unter'] },
     { id: 'sopraep23', lvl: 3, s: 'Ganz tief im Wasser schwimmt ein Fisch unter dem Boot hindurch.', obj: { e: '🐟', t: 'Fisch' }, ref: { e: '⛵', t: 'Boot' }, ok: 'unter', opts: ['unter', 'über', 'neben'] },
     { id: 'sopraep24', lvl: 3, s: 'Der Fischer stellt den Korb hinter die Hütte, in den kühlen Schatten.', obj: { e: '🧺', t: 'Korb' }, ref: { e: '🏠', t: 'Hütte' }, ok: 'hinter', opts: ['hinter', 'vor', 'auf'] }
@@ -326,10 +326,10 @@
     { id: 'soanlaut2', lvl: 1, w: 'Ba|de|ho|se', e: '🩳' },
     { id: 'soanlaut3', lvl: 1, w: 'Becher', e: '🥤' },
     { id: 'soanlaut4', lvl: 1, w: 'Bulle', e: '🐂' },
-    { id: 'soanlaut5', lvl: 1, w: 'Pfanne', e: '🍳' },
+    { id: 'soanlaut5', lvl: 1, w: 'Picknick', e: '🧺' },
     { id: 'soanlaut6', lvl: 1, w: 'Pirol', e: '🐦' },
-    { id: 'soanlaut7', lvl: 1, w: 'Pfütze', e: '💧' },
-    { id: 'soanlaut8', lvl: 1, w: 'Post', e: '📮' },
+    { id: 'soanlaut7', lvl: 1, w: 'Paddel', e: '🛶' },
+    { id: 'soanlaut8', lvl: 1, w: 'Plane' },
     { id: 'soanlaut9', lvl: 2, w: 'Berg|see', e: '🏞️' },
     { id: 'soanlaut10', lvl: 2, w: 'But|ter|blu|me', e: '🌼' },
     { id: 'soanlaut11', lvl: 2, w: 'Bau|ern|hof', e: '🏡' },
@@ -483,7 +483,7 @@
   add('luecke', 'so_bad', [
     { id: 'soluecke1', lvl: 1, s: 'Ich baue eine _ aus Sand.', ok: 'Burg', no: ['Bart', 'Bug'] },
     { id: 'soluecke2', lvl: 1, s: 'Der Sand ist _.', ok: 'warm', no: ['Wurm', 'Arm'] },
-    { id: 'soluecke3', lvl: 1, s: 'Wir springen ins _.', ok: 'Wasser', no: ['Kissen', 'Wetter'] },
+    { id: 'soluecke3', lvl: 1, s: 'Wir springen ins _.', ok: 'Wasser', no: ['Messer', 'Wetter'] },
     { id: 'soluecke4', lvl: 1, s: 'Mein Handtuch ist _.', ok: 'nass', no: ['Nase', 'Gras'] },
     { id: 'soluecke5', lvl: 1, s: 'Die Ente schwimmt zum _.', ok: 'Ufer', no: ['Ofen', 'Ober'] },
     { id: 'soluecke6', lvl: 1, s: 'Im See schwimmt ein _.', ok: 'Fisch', no: ['Tisch', 'Fass'] },
@@ -524,7 +524,7 @@
       targets: [{ id: 'ente', e: '🦆', label: 'Ente' }, { id: 'katze', e: '🐈', label: 'Katze' }],
       ans: { drag: 'koerner', to: 'ente' } },
     { id: 'sotu6', lvl: 1, s: 'Tipp auf den kleinen Fisch.',
-      things: [{ id: 'gross', e: '🐟', label: 'Fisch', size: 1.3 }, { id: 'klein', e: '🐟', label: 'Fisch', size: 0.7 }, { id: 'krebs', e: '🦀', label: 'Krebs' }],
+      things: [{ id: 'gross', e: '🐟', label: 'Fisch', size: 1.3 }, { id: 'klein', e: '🐟', label: 'Fisch', size: 0.7 }, { id: 'krebs', e: '🦞', label: 'Krebs' }],
       ans: { tap: 'klein' } },
     { id: 'sotu7', lvl: 1, s: 'Leg die Muschel in den Korb.',
       things: [{ id: 'muschel', e: '🐚', label: 'Muschel' }, { id: 'schuh', e: '👟', label: 'Schuh' }],
@@ -550,7 +550,7 @@
       targets: [{ id: 'wasser', e: '🌊', label: 'Wasser' }, { id: 'korb', e: '🧺', label: 'Korb' }],
       ans: { drag: 'klein', to: 'wasser' } },
     { id: 'sotu13', lvl: 2, s: 'Der Krebs will zurück in den See. Zieh ihn hin.',
-      things: [{ id: 'krebs', e: '🦀', label: 'Krebs' }, { id: 'schnecke', e: '🐌', label: 'Schnecke' }],
+      things: [{ id: 'krebs', e: '🦞', label: 'Krebs' }, { id: 'schnecke', e: '🐌', label: 'Schnecke' }],
       targets: [{ id: 'see', e: '🌊', label: 'See' }, { id: 'korb', e: '🧺', label: 'Korb' }],
       ans: { drag: 'krebs', to: 'see' } },
     { id: 'sotu14', lvl: 2, s: 'Tipp auf den großen Sonnenschirm.',
@@ -565,7 +565,7 @@
       targets: [{ id: 'ball', e: '⚽', label: 'Ball' }, { id: 'haus', e: '🏠', label: 'Haus' }],
       ans: { drag: 'hund', to: 'ball' } },
     { id: 'sotu17', lvl: 3, s: 'Leg nicht den Krebs, sondern die Muschel in den Korb. Der Krebs bleibt im See.',
-      things: [{ id: 'krebs', e: '🦀', label: 'Krebs' }, { id: 'muschel', e: '🐚', label: 'Muschel' }],
+      things: [{ id: 'krebs', e: '🦞', label: 'Krebs' }, { id: 'muschel', e: '🐚', label: 'Muschel' }],
       targets: [{ id: 'korb', e: '🧺', label: 'Korb' }, { id: 'wasser', e: '🌊', label: 'Wasser' }],
       ans: { drag: 'muschel', to: 'korb' } },
     { id: 'sotu18', lvl: 3, s: 'Es ist heiß. Tipp auf das, was kalt ist und süß schmeckt.',
@@ -599,7 +599,7 @@
     { id: 'sovers4', lvl: 1, lines: ['Ein Fisch, ein Fisch,', 'so silberhell,', 'er schwimmt davon,', 'ganz flink und _.'], ok: 'schnell', no: ['still', 'grün'] },
     { id: 'sovers5', lvl: 1, lines: ['Die Sonne geht', 'am Abend schlafen,', 'die Boote liegen', 'still im _.'], ok: 'Hafen', no: ['Sand', 'Kahn'] },
     { id: 'sovers6', lvl: 1, lines: ['Ich bind einen Kranz', 'aus Blumen und Klee,', 'dann tanz ich damit', 'hinunter zum _.'], ok: 'See', no: ['Wald', 'Haus'] },
-    { id: 'sovers7', lvl: 1, lines: ['Am Himmel steht', 'ein heller Stern.', 'Ich hab ihn lieb,', 'ich hab ihn _.'], ok: 'gern', no: ['nah', 'oft'] },
+    { id: 'sovers7', lvl: 1, lines: ['Am Himmel steht', 'ein heller Stern.', 'Er ist so klein', 'und doch so _.'], ok: 'fern', no: ['hoch', 'weit'] },
     { id: 'sovers8', lvl: 1, lines: ['Die Libelle fliegt', 'so blau und klein,', 'sie glitzert hell', 'im _.'], ok: 'Sonnenschein', no: ['Regen', 'Wind'] },
     { id: 'sovers9', lvl: 1, lines: ['Wir springen rein,', 'das Wasser spritzt,', 'die Sonne lacht,', 'und alles _.'], ok: 'blitzt', no: ['schläft', 'fällt'] },
     { id: 'sovers10', lvl: 2, lines: ['Im Schilf, da wohnt', 'ein Teichhuhn klein,', 'es baut ein Nest', 'und schlüpft _.'], ok: 'hinein', no: ['heraus', 'davon'] },
@@ -624,7 +624,7 @@
   /* ----- Lese-Echo: Sommertexte zum wiederholten Lesen ----- */
   add('echo', 'so_johanni', [
     { id: 'soecho1', lvl: 1, title: 'Am See', text: 'Der See ist still. Die Sonne scheint. Ein Frosch sitzt auf dem Blatt.' },
-    { id: 'soecho2', lvl: 1, title: 'Johanni', text: 'Heute ist der längste Tag. Wir binden Kränze aus Blumen. Am Abend brennt das Feuer.' },
+    { id: 'soecho2', lvl: 1, title: 'Johanni', text: 'Die Tage sind jetzt am längsten. Wir binden Kränze aus Blumen. Am Abend brennt das Feuer.' },
     { id: 'soecho3', lvl: 1, title: 'Die Glühwürmchen', text: 'Kleine Lichter im Gras. Sie schweben hin und her. Die Nacht ist warm.' },
     { id: 'soecho4', lvl: 1, title: 'Sommerwind', text: 'Der Wind ist warm. Er streicht über das Gras. Das Schilf singt leise.' },
     { id: 'soecho5', lvl: 2, title: 'An die Sonne', text: 'Sonne, du bist warm und gut. Du wärmst den See und die Wiese. Du weckst die Seerosen auf. Und am Abend gehst du rot schlafen.' },
@@ -644,11 +644,11 @@
     { id: 'sobrief2', lvl: 1, from: 'Der Frosch', text: 'Hallo {name}! Ich sitze auf dem großen Blatt in der Bucht. Besuch mich doch! Quak, dein Frosch',
       qs: [{ q: 'Wo sitzt der Frosch?', opts: ['im Baum', 'auf dem Blatt', 'im Haus'], ok: 1 }] },
     { id: 'sobrief3', lvl: 1, from: 'Die Kinder vom See', text: 'Hallo {name}! Heute Abend brennt das Feuer am Ufer. Bring eine Blume mit!',
-      qs: [{ q: 'Was soll {name} mitbringen?', opts: ['einen Stein', 'ein Brot', 'eine Blume'], ok: 2 }] },
+      qs: [{ q: 'Was soll {name} zum Feuer mitbringen?', opts: ['einen Stein', 'ein Brot', 'eine Blume'], ok: 2 }] },
     { id: 'sobrief4', lvl: 1, from: 'Die Ente', text: 'Hallo {name}! Ich habe sieben Küken. Sie können schon schwimmen. Komm und schau!',
       qs: [{ q: 'Wie viele Küken hat die Ente?', opts: ['sieben', 'drei', 'zehn'], ok: 0 }] },
     { id: 'sobrief5', lvl: 1, from: 'Oma', text: 'Hallo {name}! Nimm deinen Hut mit an den See. Die Sonne ist heute stark. Deine Oma',
-      qs: [{ q: 'Was soll {name} mitnehmen?', opts: ['den Schal', 'den Hut', 'den Schirm'], ok: 1 }] },
+      qs: [{ q: 'Was soll {name} an den See mitnehmen?', opts: ['den Schal', 'den Hut', 'den Schirm'], ok: 1 }] },
     { id: 'sobrief6', lvl: 1, from: 'Der Fischer', text: 'Guten Morgen, {name}! Heute fahre ich nicht hinaus. Mein Netz hat ein Loch. Ich muss es flicken.',
       qs: [{ q: 'Was hat das Netz?', opts: ['einen Fisch', 'ein Loch', 'einen Knoten'], ok: 1 }] },
     { id: 'sobrief7', lvl: 2, from: 'Die Libelle', text: 'Hallo {name}! Ich wohne im Schilf. Am Morgen wärme ich meine Flügel in der Sonne. Dann fliege ich über das Wasser und jage Mücken.',
@@ -665,13 +665,13 @@
            { q: 'Was macht sie in der Nacht?', opts: ['Sie schwimmt.', 'Sie schläft.', 'Sie singt.'], ok: 1 }] },
     { id: 'sobrief11', lvl: 2, from: 'Die Kinder vom See', text: 'Hallo {name}! Wir treffen uns am Mittag an der Badestelle. Wir bauen eine große Sandburg. Bring einen Eimer und eine Schaufel mit!',
       qs: [{ q: 'Wo treffen sich die Kinder?', opts: ['an der Badestelle', 'am Steg', 'auf der Alm'], ok: 0 },
-           { q: 'Was soll {name} mitbringen?', opts: ['ein Handtuch und ein Brot', 'einen Eimer und eine Schaufel', 'einen Ball und einen Hut'], ok: 1 }] },
+           { q: 'Was soll {name} für die Sandburg mitbringen?', opts: ['ein Handtuch und ein Brot', 'einen Eimer und eine Schaufel', 'einen Ball und einen Hut'], ok: 1 }] },
     { id: 'sobrief12', lvl: 2, from: 'Der Reiher', text: 'Hallo {name}! Ich stehe oft lange im flachen Wasser. Dabei bin ich ganz still. Wenn ein Fisch kommt, schnappe ich blitzschnell zu.',
       qs: [{ q: 'Wo steht der Reiher?', opts: ['im tiefen Wasser', 'im flachen Wasser', 'auf dem Dach'], ok: 1 },
            { q: 'Wie fängt er die Fische?', opts: ['blitzschnell', 'ganz langsam', 'mit einem Netz'], ok: 0 }] },
-    { id: 'sobrief13', lvl: 3, from: 'Die Sennerin', text: 'Liebes Sommerkind, hier oben auf der Alm ist es schön. Die Kühe grasen auf der Wiese, und bald machen wir Heu. Wenn das Johannifeuer heruntergebrannt ist, komm zu uns herauf. Nimm feste Schuhe mit, denn der Weg ist steil. Deine Sennerin',
+    { id: 'sobrief13', lvl: 3, from: 'Die Sennerin', text: 'Liebes Sommerkind, hier oben auf der Alm ist es schön. Die Kühe grasen auf der Wiese, und bald machen wir Heu. Wenn das Johannifeuer heruntergebrannt ist, komm mit deiner Familie zu uns herauf. Nimm feste Schuhe mit, denn der Weg ist steil. Deine Sennerin',
       qs: [{ q: 'Wo wohnt die Sennerin?', opts: ['am See', 'auf der Alm', 'im Dorf'], ok: 1 },
-           { q: 'Wann soll {name} kommen?', opts: ['vor Johanni', 'nach dem Johannifeuer', 'im Winter'], ok: 1 },
+           { q: 'Wann soll {name} auf die Alm kommen?', opts: ['vor Johanni', 'nach dem Johannifeuer', 'im Winter'], ok: 1 },
            { q: 'Warum braucht man feste Schuhe?', opts: ['Der Weg ist steil.', 'Es schneit.', 'Die Schuhe sind schön.'], ok: 0 }] },
     { id: 'sobrief14', lvl: 3, from: 'Der Fischer', text: 'Hallo {name}! Morgen früh, wenn noch Nebel über dem See liegt, fahren wir hinaus. Zieh dir eine Jacke an, denn am Morgen ist es kühl auf dem Wasser. Wir holen die Netze ein, die ich am Abend ausgelegt habe.',
       qs: [{ q: 'Wann fahren sie hinaus?', opts: ['am Abend', 'früh am Morgen', 'am Mittag'], ok: 1 },
@@ -681,7 +681,7 @@
       qs: [{ q: 'Welche Farbe hat das Licht?', opts: ['rot', 'grün', 'blau'], ok: 1 },
            { q: 'Wie nennen manche das Glühwürmchen?', opts: ['Johanniswürmchen', 'Sternenkäfer', 'Nachtfalter'], ok: 0 },
            { q: 'Was muss {name} tun, damit es kommt?', opts: ['laut rufen', 'ganz still sein', 'schnell laufen'], ok: 1 }] },
-    { id: 'sobrief16', lvl: 3, from: 'Die Kinder vom See', text: 'Hallo {name}! Gestern war das Wasser noch kalt. Heute hat die Sonne den ganzen Tag geschienen, und nun ist es warm genug zum Baden. Wir gehen nach dem Mittagessen. Vergiss dein Handtuch nicht!',
+    { id: 'sobrief16', lvl: 3, from: 'Die Kinder vom See', text: 'Hallo {name}! Letzte Woche war das Wasser noch kalt. Seitdem hat die Sonne jeden Tag geschienen, und nun ist es warm genug zum Baden. Wir gehen nach dem Mittagessen, und unsere Eltern kommen mit. Vergiss dein Handtuch nicht!',
       qs: [{ q: 'Warum ist das Wasser heute warm?', opts: ['Es hat geregnet.', 'Die Sonne hat geschienen.', 'Es ist Winter.'], ok: 1 },
            { q: 'Wann gehen die Kinder baden?', opts: ['vor dem Frühstück', 'nach dem Mittagessen', 'in der Nacht'], ok: 1 }] },
     { id: 'sobrief17', lvl: 3, from: 'Oma', text: 'Hallo {name}! Ich habe dir einen Kranz aus Johanniskraut gebunden. Johanniskraut blüht gelb, genau um Johanni herum. Häng den Kranz an deine Tür, wenn er getrocknet ist. Er soll dir einen guten Sommer bringen. Deine Oma',
@@ -708,7 +708,7 @@
     { id: 'sosortier1', lvl: 1, cats: [{ t: 'Tiere', e: '🐾' }, { t: 'Pflanzen', e: '🌿' }],
       words: [{ w: 'Kuh', c: 0 }, { w: 'Grille', c: 0 }, { w: 'Hase', c: 0 }, { w: 'Klee', c: 1 }, { w: 'Gras', c: 1 }, { w: 'Mohn', c: 1 }] },
     { id: 'sosortier2', lvl: 1, cats: [{ t: 'Zum Heumachen', e: '🌾' }, { t: 'Zum Essen', e: '🍞' }],
-      words: [{ w: 'Rechen', c: 0 }, { w: 'Heugabel', c: 0 }, { w: 'Sense', c: 0 }, { w: 'Brot', c: 1 }, { w: 'Käse', c: 1 }, { w: 'Milch', c: 1 }] },
+      words: [{ w: 'Rechen', c: 0 }, { w: 'Heugabel', c: 0 }, { w: 'Sense', c: 0 }, { w: 'Brot', c: 1 }, { w: 'Käse', c: 1 }, { w: 'Butter', c: 1 }] },
     { id: 'sosortier3', lvl: 1, cats: [{ t: 'Warm', e: '☀️' }, { t: 'Kalt', e: '❄️' }],
       words: [{ w: 'Sonne', c: 0 }, { w: 'Feuer', c: 0 }, { w: 'Sommer', c: 0 }, { w: 'Schnee', c: 1 }, { w: 'Eis', c: 1 }, { w: 'Winter', c: 1 }] },
     { id: 'sosortier4', lvl: 1, cats: [{ t: 'Fliegt', e: '🦋' }, { t: 'Kriecht', e: '🐌' }],
@@ -761,10 +761,10 @@
     { id: 'sokompo10', lvl: 2, parts: ['Kuh', 'glocke'], w: 'Kuh|glo|cke', e: '🔔' },
     { id: 'sokompo11', lvl: 2, parts: ['Klee', 'blatt'], w: 'Klee|blatt', e: '☘️' },
     { id: 'sokompo12', lvl: 2, parts: ['Heu', 'gabel'], w: 'Heu|ga|bel' },
-    { id: 'sokompo13', lvl: 2, parts: ['Korn', 'blume'], w: 'Korn|blu|me', e: '💙' },
+    { id: 'sokompo13', lvl: 2, parts: ['Korn', 'blume'], w: 'Korn|blu|me' },
     { id: 'sokompo14', lvl: 2, parts: ['Mohn', 'blume'], w: 'Mohn|blu|me', e: '🌺' },
     { id: 'sokompo15', lvl: 2, parts: ['Gras', 'hüpfer'], w: 'Gras|hüp|fer', e: '🦗' },
-    { id: 'sokompo16', lvl: 2, parts: ['Stroh', 'hut'], w: 'Stroh|hut', e: '👒' },
+    { id: 'sokompo16', lvl: 2, parts: ['Sommer', 'wiese'], w: 'Som|mer|wie|se', e: '🌼' },
     { id: 'sokompo17', lvl: 3, parts: ['Sommer', 'gewitter'], w: 'Som|mer|ge|wit|ter', e: '⛈️', decoy: ['Winter'] },
     { id: 'sokompo18', lvl: 3, parts: ['Heu', 'ernte'], w: 'Heu|ern|te', e: '🌾', decoy: ['Ente'] },
     { id: 'sokompo19', lvl: 3, parts: ['Glocken', 'blume'], w: 'Glo|cken|blu|me', decoy: ['Socken'] },
@@ -776,9 +776,9 @@
   /* ----- Heuwiese: Was kommt zuerst? ----- */
   add('folge', 'so_heuwiese', [
     { id: 'sofolge1', lvl: 1, steps: ['Der Senner mäht das Gras.', 'Die Sonne trocknet es.', 'Nun ist es Heu.'] },
-    { id: 'sofolge2', lvl: 1, steps: ['Die Kuh frisst Gras.', 'Die Kuh gibt Milch.', 'Wir trinken die Milch.'] },
+    { id: 'sofolge2', lvl: 1, steps: ['Die Kuh frisst Kräuter auf der Alm.', 'Am Abend gibt sie Milch.', 'Wir trinken die Milch.'] },
     { id: 'sofolge3', lvl: 1, steps: ['Dunkle Wolken kommen.', 'Es blitzt und donnert.', 'Dann regnet es.'] },
-    { id: 'sofolge4', lvl: 1, steps: ['Die Sonne geht auf.', 'Der Tau glitzert im Gras.', 'Später ist das Gras trocken.'] },
+    { id: 'sofolge4', lvl: 1, steps: ['Am Morgen geht die Sonne auf.', 'Der Tau glitzert im Gras.', 'Später ist das Gras trocken.'] },
     { id: 'sofolge5', lvl: 1, steps: ['Ich pflücke eine Blume.', 'Ich stelle sie ins Glas.', 'Sie duftet im Zimmer.'] },
     { id: 'sofolge6', lvl: 1, steps: ['Wir laden das Heu auf.', 'Der Wagen fährt zur Scheune.', 'Das Heu kommt auf den Boden.'] },
     { id: 'sofolge7', lvl: 1, steps: ['Die Kirsche ist grün.', 'Dann wird sie rot.', 'Jetzt pflücke ich sie.'] },
@@ -793,7 +793,7 @@
     { id: 'sofolge16', lvl: 3, steps: ['Hinter dem Berg ziehen dunkle Wolken auf.', 'Alle rechen schnell das Heu zusammen.', 'Der volle Wagen rollt in die Scheune.', 'Kaum ist das Tor zu, fallen die ersten Tropfen.'] },
     { id: 'sofolge17', lvl: 3, steps: ['Die Raupe frisst viele Blätter.', 'Dann spinnt sie sich in eine Hülle ein.', 'Nach einiger Zeit schlüpft ein Schmetterling.', 'Er trocknet seine Flügel und fliegt davon.'] },
     { id: 'sofolge18', lvl: 3, steps: ['Am Morgen öffnet der Senner das Stalltor.', 'Die Kühe laufen mit läutenden Glocken auf die Weide.', 'Den ganzen Tag fressen sie Gras und Kräuter.', 'Am Abend holt er sie zum Melken in den Stall.'] },
-    { id: 'sofolge19', lvl: 3, steps: ['Im Herbst pflügt der Bauer den Acker.', 'Dann sät er das Korn.', 'Im Sommer ist das Korn reif und golden.', 'Nun wird es geerntet und gedroschen.'] },
+    { id: 'sofolge19', lvl: 3, steps: ['Im Herbst pflügt der Bauer den Acker.', 'Danach sät er die Körner.', 'Im Sommer ist das Korn reif und golden.', 'Nun wird es geerntet und gedroschen.'] },
     { id: 'sofolge20', lvl: 3, steps: ['Am Mittag steht die Sonne hoch, und es ist heiß.', 'Die Kinder legen sich in den Schatten der Linde.', 'Am Abend wird es endlich kühler.', 'Dann gehen sie barfuß über die Wiese nach Hause.'] }
   ]);
 
@@ -832,7 +832,7 @@
     { id: 'sorezept11', lvl: 2, title: 'Pfannkuchen', text: 'Wir rühren Mehl, Milch und zwei Eier zu einem Teig.',
       things: [{ id: 'mehl', e: '🌾', label: 'Mehl' }, { id: 'milch', e: '🥛', label: 'Milch' }, { id: 'ei', e: '🥚', label: 'Eier' }, { id: 'kaese', e: '🧀', label: 'Käse' }, { id: 'gurke', e: '🥒', label: 'Gurke' }],
       need: ['mehl', 'milch', 'ei'] },
-    { id: 'sorezept12', lvl: 2, title: 'Pilzpfanne', text: 'Wir braten Pilze mit Zwiebeln und Kräutern in Butter.',
+    { id: 'sorezept12', lvl: 2, title: 'Pilzpfanne', text: 'Die Pfifferlinge hat der Senner gesammelt, denn er kennt die Pilze genau. Wir braten sie mit Zwiebeln und Kräutern in Butter.',
       things: [{ id: 'pilz', e: '🍄', label: 'Pilze' }, { id: 'zwiebel', e: '🧅', label: 'Zwiebeln' }, { id: 'kraeuter', e: '🌿', label: 'Kräuter' }, { id: 'butter', e: '🧈', label: 'Butter' }, { id: 'apfel', e: '🍎', label: 'Apfel' }],
       need: ['pilz', 'zwiebel', 'kraeuter', 'butter'] },
     { id: 'sorezept13', lvl: 3, title: 'Käsespätzle', text: 'Für Käsespätzle brauchen wir Mehl und Eier. Darüber kommen Käse und gebratene Zwiebeln. Milch brauchen wir heute nicht.',
@@ -921,41 +921,41 @@
   /* ----- Kräuterhang: Paare finden ----- */
   add('paare', 'so_kraeuter', [
     { id: 'sopaare1', lvl: 1, kind: 'bild', pairs: [['Kuh', '🐄'], ['Biene', '🐝'], ['Blume', '🌼'], ['Sonne', '☀️'], ['Käse', '🧀']] },
-    { id: 'sopaare2', lvl: 1, kind: 'gegenteil', pairs: [['warm', 'kalt'], ['hell', 'dunkel'], ['groß', 'klein'], ['nass', 'trocken'], ['laut', 'leise']] },
+    { id: 'sopaare2', lvl: 1, kind: 'gegenteil', pairs: [['hoch', 'tief'], ['heiß', 'kalt'], ['nah', 'fern'], ['lang', 'kurz'], ['rund', 'eckig']] },
     { id: 'sopaare3', lvl: 1, kind: 'reim', pairs: [['Kraut', 'laut'], ['Berg', 'Zwerg'], ['Tee', 'Klee'], ['Hut', 'gut'], ['Bach', 'Dach']] },
     { id: 'sopaare4', lvl: 1, kind: 'bild', pairs: [['Kirsche', '🍒'], ['Apfel', '🍎'], ['Pilz', '🍄'], ['Kräuter', '🌿'], ['Honig', '🍯']] },
-    { id: 'sopaare5', lvl: 1, kind: 'gegenteil', pairs: [['oben', 'unten'], ['alt', 'jung'], ['schnell', 'langsam'], ['voll', 'leer'], ['süß', 'sauer']] },
-    { id: 'sopaare6', lvl: 1, kind: 'reim', pairs: [['Wiese', 'Riese'], ['Biene', 'Schiene'], ['Kuh', 'Schuh'], ['Gras', 'Glas'], ['Wind', 'Kind']] },
+    { id: 'sopaare5', lvl: 1, kind: 'gegenteil', pairs: [['auf', 'zu'], ['neu', 'alt'], ['breit', 'schmal'], ['stark', 'schwach'], ['hinauf', 'hinunter']] },
+    { id: 'sopaare6', lvl: 1, kind: 'reim', pairs: [['Wiese', 'Brise'], ['Rose', 'Hose'], ['Kuh', 'Schuh'], ['Stein', 'Bein'], ['Wind', 'Kind']] },
     { id: 'sopaare7', lvl: 1, kind: 'bild', pairs: [['Schnecke', '🐌'], ['Käfer', '🐞'], ['Schmetterling', '🦋'], ['Grille', '🦗'], ['Vogel', '🐦']] },
-    { id: 'sopaare8', lvl: 2, kind: 'gegenteil', pairs: [['steil', 'flach'], ['früh', 'spät'], ['viel', 'wenig'], ['weich', 'hart'], ['Tag', 'Nacht']] },
-    { id: 'sopaare9', lvl: 2, kind: 'reim', pairs: [['Kamille', 'Brille'], ['Hummel', 'Bummel'], ['Blüte', 'Tüte'], ['Glocke', 'Socke'], ['Halme', 'Palme']] },
+    { id: 'sopaare8', lvl: 2, kind: 'gegenteil', pairs: [['steil', 'flach'], ['morgens', 'abends'], ['viel', 'wenig'], ['glatt', 'rau'], ['Licht', 'Schatten']] },
+    { id: 'sopaare9', lvl: 2, kind: 'reim', pairs: [['Kamille', 'Brille'], ['Mücke', 'Brücke'], ['Feder', 'Leder'], ['Glocke', 'Socke'], ['Halme', 'Palme']] },
     { id: 'sopaare10', lvl: 2, kind: 'bild', pairs: [['Erdbeere', '🍓'], ['Zitrone', '🍋'], ['Tomate', '🍅'], ['Gurke', '🥒'], ['Zwiebel', '🧅']] },
-    { id: 'sopaare11', lvl: 2, kind: 'gegenteil', pairs: [['gesund', 'krank'], ['wild', 'zahm'], ['dick', 'dünn'], ['leicht', 'schwer'], ['offen', 'zu']] },
-    { id: 'sopaare12', lvl: 2, kind: 'reim', pairs: [['Heu', 'treu'], ['Tau', 'blau'], ['Duft', 'Luft'], ['Hang', 'lang'], ['Halm', 'Qualm']] },
+    { id: 'sopaare11', lvl: 2, kind: 'gegenteil', pairs: [['sauber', 'schmutzig'], ['richtig', 'falsch'], ['eng', 'weit'], ['leicht', 'schwer'], ['offen', 'zu']] },
+    { id: 'sopaare12', lvl: 2, kind: 'reim', pairs: [['Heu', 'treu'], ['Tau', 'blau'], ['Duft', 'Luft'], ['Hang', 'lang'], ['Moos', 'Floß']] },
     { id: 'sopaare13', lvl: 2, kind: 'bild', pairs: [['Glocke', '🔔'], ['Hütte', '🏠'], ['Berg', '⛰️'], ['Wolke', '☁️'], ['Blitz', '⚡']] },
-    { id: 'sopaare14', lvl: 2, kind: 'gegenteil', pairs: [['bergauf', 'bergab'], ['drinnen', 'draußen'], ['vorne', 'hinten'], ['immer', 'nie'], ['kommen', 'gehen']] },
+    { id: 'sopaare14', lvl: 2, kind: 'gegenteil', pairs: [['bergauf', 'bergab'], ['drinnen', 'draußen'], ['vorne', 'hinten'], ['immer', 'nie'], ['links', 'rechts']] },
     { id: 'sopaare15', lvl: 3, kind: 'gegenteil', pairs: [['vorsichtig', 'leichtsinnig'], ['geduldig', 'ungeduldig'], ['fleißig', 'faul'], ['mutig', 'ängstlich'], ['fröhlich', 'traurig']] },
     { id: 'sopaare16', lvl: 3, kind: 'reim', pairs: [['Kräuterhang', 'Glockenklang'], ['Sonnenschein', 'Edelstein'], ['Morgentau', 'himmelblau'], ['Bienenhaus', 'Feldmaus'], ['Wiesenduft', 'Sommerluft']] },
-    { id: 'sopaare17', lvl: 3, kind: 'bild', pairs: [['Sonnenblume', '🌻'], ['Rose', '🌹'], ['Tulpe', '🌷'], ['Kirschblüte', '🌸'], ['Kleeblatt', '☘️']] },
-    { id: 'sopaare18', lvl: 3, kind: 'gegenteil', pairs: [['Sonnenaufgang', 'Sonnenuntergang'], ['Sommer', 'Winter'], ['Anfang', 'Ende'], ['Frage', 'Antwort'], ['Ebbe', 'Flut']] },
-    { id: 'sopaare19', lvl: 3, kind: 'reim', pairs: [['Kamille', 'Stille'], ['Wiesel', 'Kiesel'], ['Hummeln', 'tummeln'], ['Gewitter', 'Ritter'], ['Heuschrecke', 'Hecke']] },
-    { id: 'sopaare20', lvl: 3, kind: 'gegenteil', pairs: [['säen', 'ernten'], ['einatmen', 'ausatmen'], ['aufwachen', 'einschlafen'], ['zuhören', 'erzählen'], ['geben', 'nehmen']] }
+    { id: 'sopaare17', lvl: 3, kind: 'bild', pairs: [['Sonnenblume', '🌻'], ['Kornähre', '🌾'], ['Fichte', '🌲'], ['Lindenbaum', '🌳'], ['Kleeblatt', '☘️']] },
+    { id: 'sopaare18', lvl: 3, kind: 'gegenteil', pairs: [['Sonnenaufgang', 'Sonnenuntergang'], ['Gipfel', 'Tal'], ['Hitze', 'Kälte'], ['Frage', 'Antwort'], ['Ebbe', 'Flut']] },
+    { id: 'sopaare19', lvl: 3, kind: 'reim', pairs: [['Libelle', 'Quelle'], ['Wolke', 'Molke'], ['Hummeln', 'tummeln'], ['Gewitter', 'Ritter'], ['Heuschrecke', 'Hecke']] },
+    { id: 'sopaare20', lvl: 3, kind: 'gegenteil', pairs: [['finden', 'verlieren'], ['einatmen', 'ausatmen'], ['hinsetzen', 'aufstehen'], ['zuhören', 'erzählen'], ['anzünden', 'löschen']] }
   ]);
 
   /* ----- Kräuterhang: ie oder ei? ----- */
   add('ieei', 'so_kraeuter', [
     { id: 'soieei1', lvl: 1, w: 'Liege' }, { id: 'soieei2', lvl: 1, w: 'Kiel' }, { id: 'soieei3', lvl: 1, w: 'Riemen' },
     { id: 'soieei4', lvl: 1, w: 'Miete' }, { id: 'soieei5', lvl: 1, w: 'Kiepe' },
-    { id: 'soieei6', lvl: 1, w: 'Keil' }, { id: 'soieei7', lvl: 1, w: 'Scheit' }, { id: 'soieei8', lvl: 1, w: 'Heim' },
-    { id: 'soieei9', lvl: 1, w: 'Scheibe' }, { id: 'soieei10', lvl: 1, w: 'Steig' },
-    { id: 'soieei11', lvl: 2, w: 'Diele' }, { id: 'soieei12', lvl: 2, w: 'Kie|bitz' }, { id: 'soieei13', lvl: 2, w: 'Zie|gen|bock' },
+    { id: 'soieei6', lvl: 1, w: 'Seil' }, { id: 'soieei7', lvl: 1, w: 'Stein' }, { id: 'soieei8', lvl: 1, w: 'Ziege' },
+    { id: 'soieei9', lvl: 1, w: 'Spiegel' }, { id: 'soieei10', lvl: 1, w: 'Steig' },
+    { id: 'soieei11', lvl: 2, w: 'fliegen' }, { id: 'soieei12', lvl: 2, w: 'Kie|bitz' }, { id: 'soieei13', lvl: 2, w: 'Zie|gen|bock' },
     { id: 'soieei14', lvl: 2, w: 'Zie|gen|kä|se' }, { id: 'soieei15', lvl: 2, w: 'Grieß' },
     { id: 'soieei16', lvl: 2, w: 'Ei|dech|se' }, { id: 'soieei17', lvl: 2, w: 'A|mei|se' }, { id: 'soieei18', lvl: 2, w: 'Heim|weg' },
     { id: 'soieei19', lvl: 2, w: 'Gei|ßen|milch' }, { id: 'soieei20', lvl: 2, w: 'Stein|bock' },
     { id: 'soieei21', lvl: 3, w: 'Stieg|litz' }, { id: 'soieei22', lvl: 3, w: 'Lieb|stö|ckel' }, { id: 'soieei23', lvl: 3, w: 'Wie|sen|klee' },
     { id: 'soieei24', lvl: 3, w: 'Bie|nen|wa|be' }, { id: 'soieei25', lvl: 3, w: 'zierlich' },
     { id: 'soieei26', lvl: 3, w: 'Hei|del|bee|re' }, { id: 'soieei27', lvl: 3, w: 'Prei|sel|bee|re' }, { id: 'soieei28', lvl: 3, w: 'Sei|fen|bla|se' },
-    { id: 'soieei29', lvl: 3, w: 'Lei|ter|wa|gen' }, { id: 'soieei30', lvl: 3, w: 'Eis|vo|gel' }
+    { id: 'soieei29', lvl: 3, w: 'Lei|ter|wa|gen' }, { id: 'soieei30', lvl: 3, w: 'Ei|sen|kraut' }
   ]);
 
   /* ----- Kräuterhang: Blitzwort ----- */
@@ -966,7 +966,7 @@
     { id: 'soblitz4', lvl: 1, w: 'Hang', no: ['Hand', 'Gang'] },
     { id: 'soblitz5', lvl: 1, w: 'Duft', no: ['Luft', 'Dach'] },
     { id: 'soblitz6', lvl: 1, w: 'Biene', no: ['Bühne', 'Birne'] },
-    { id: 'soblitz7', lvl: 1, w: 'Halm', no: ['Helm', 'Hals'] },
+    { id: 'soblitz7', lvl: 1, w: 'Klee', no: ['Knie', 'Kleid'] },
     { id: 'soblitz8', lvl: 2, w: 'Salbei', no: ['Salbe', 'Salat', 'Saline'] },
     { id: 'soblitz9', lvl: 2, w: 'Hummel', no: ['Himmel', 'Hammel', 'Bummel'] },
     { id: 'soblitz10', lvl: 2, w: 'Arnika', no: ['Afrika', 'Arena', 'Harmonika'] },
@@ -985,7 +985,7 @@
   /* ----- Kirschbaum: Lies und mal ----- */
   add('malen', 'so_kirsche', [
     { id: 'somalen1', lvl: 1, steps: [{ s: 'Mal den Apfel grün.', obj: 'apfel', color: 'gruen' }] },
-    { id: 'somalen2', lvl: 1, steps: [{ s: 'Mal die Sonne orange.', obj: 'sonne', color: 'orange' }] },
+    { id: 'somalen2', lvl: 1, steps: [{ s: 'Mal das Boot rot.', obj: 'boot', color: 'rot' }] },
     { id: 'somalen3', lvl: 1, steps: [{ s: 'Mal den Baum grün.', obj: 'baum', color: 'gruen' }] },
     { id: 'somalen4', lvl: 1, steps: [{ s: 'Mal den Vogel blau.', obj: 'vogel', color: 'blau' }] },
     { id: 'somalen5', lvl: 1, steps: [{ s: 'Mal die Blume rosa.', obj: 'blume', color: 'rosa' }] },
@@ -1023,7 +1023,7 @@
     { id: 'sorf13', lvl: 2, s: 'Ein Kirschkern ist weich wie Butter.', r: false, why: 'Der Kern einer Kirsche ist ganz hart.' },
     { id: 'sorf14', lvl: 2, s: 'Im Sommer sind die Tage länger als im Winter.', r: true },
     { id: 'sorf15', lvl: 2, s: 'Ein Kirschbaum ist aus Stein.', r: false, why: 'Ein Kirschbaum ist aus Holz.' },
-    { id: 'sorf16', lvl: 2, s: 'Aus Raupen werden Schmetterlinge.', r: true },
+    { id: 'sorf16', lvl: 2, s: 'In warmen Sommernächten leuchten Glühwürmchen.', r: true },
     { id: 'sorf17', lvl: 3, s: 'Am Kirschbaum wachsen zuerst die Blüten und danach die Früchte.', r: true },
     { id: 'sorf18', lvl: 3, s: 'Aus einem Kirschkern kann ein neuer Kirschbaum wachsen.', r: true },
     { id: 'sorf19', lvl: 3, s: 'Kirschen werden im Dezember reif.', r: false, why: 'Kirschen werden im Sommer reif, meist im Juni und Juli.' },
@@ -1037,7 +1037,7 @@
   /* ----- Kirschbaum: Satztreppe ----- */
   add('treppe', 'so_kirsche', [
     { id: 'sotreppe1', lvl: 1, steps: ['Die Kirsche.', 'Die Kirsche ist rot.', 'Die rote Kirsche ist süß.'], check: { s: 'Die Kirsche ist blau.', r: false } },
-    { id: 'sotreppe2', lvl: 1, steps: ['Der Baum.', 'Der Baum ist alt.', 'Der alte Baum ist groß.'], check: { s: 'Der Baum ist alt.', r: true } },
+    { id: 'sotreppe2', lvl: 1, steps: ['Der Baum.', 'Der Baum ist dicht.', 'Der dichte Baum wirft Schatten.'], check: { s: 'Der Baum ist dicht.', r: true } },
     { id: 'sotreppe3', lvl: 1, steps: ['Der Star.', 'Der Star singt.', 'Der Star singt im Baum.'], check: { s: 'Der Star singt im Keller.', r: false } },
     { id: 'sotreppe4', lvl: 1, steps: ['Die Leiter.', 'Die Leiter ist lang.', 'Die lange Leiter ist aus Holz.'], check: { s: 'Die Leiter ist aus Holz.', r: true } },
     { id: 'sotreppe5', lvl: 1, steps: ['Der Korb.', 'Der Korb ist voll.', 'Der Korb ist voll mit Kirschen.'], check: { s: 'Der Korb ist leer.', r: false } },
@@ -1048,10 +1048,10 @@
     { id: 'sotreppe10', lvl: 2, steps: ['Die Kerne.', 'Die Kerne sind hart.', 'Die kleinen Kerne sind hart.', 'Die kleinen Kerne der Kirschen sind hart.'], check: { s: 'Die Kerne sind weich.', r: false } },
     { id: 'sotreppe11', lvl: 2, steps: ['Die Sennerin.', 'Die Sennerin kocht.', 'Die Sennerin kocht Marmelade.', 'Die Sennerin kocht Marmelade aus Kirschen.'], check: { s: 'Die Marmelade ist aus Kirschen.', r: true } },
     { id: 'sotreppe12', lvl: 2, steps: ['Der Ast.', 'Der Ast biegt sich.', 'Der volle Ast biegt sich.', 'Der volle Ast biegt sich tief nach unten.'], check: { s: 'Der Ast biegt sich nach oben.', r: false } },
-    { id: 'sotreppe13', lvl: 2, steps: ['Die Bienen.', 'Die Bienen summen.', 'Die Bienen summen in den Blüten.', 'Im Frühling summen die Bienen in den Blüten.'], check: { s: 'Die Bienen sind in den Blüten.', r: true } },
+    { id: 'sotreppe13', lvl: 2, steps: ['Die Bienen.', 'Die Bienen summen.', 'Die Bienen summen im Klee.', 'Unter dem Kirschbaum summen die Bienen im Klee.'], check: { s: 'Die Bienen sind im Klee.', r: true } },
     { id: 'sotreppe14', lvl: 2, steps: ['Wir sitzen.', 'Wir sitzen im Schatten.', 'Wir sitzen im Schatten vom Baum.', 'Wir sitzen im kühlen Schatten vom Kirschbaum.'], check: { s: 'Der Schatten ist kühl.', r: true } },
     { id: 'sotreppe15', lvl: 3, steps: ['Die Kirschen.', 'Die Kirschen werden reif.', 'Die Kirschen werden langsam reif.', 'Im Juli werden die Kirschen langsam reif.', 'Im Juli werden die Kirschen auf der Alm langsam reif.'], check: { s: 'Die Kirschen werden im Juli reif.', r: true } },
-    { id: 'sotreppe16', lvl: 3, steps: ['Der Wind.', 'Der Wind weht.', 'Der warme Wind weht.', 'Der warme Wind weht durch die Blätter.', 'Der warme Sommerwind weht durch die grünen Blätter.'], check: { s: 'Der Wind ist kalt.', r: false } },
+    { id: 'sotreppe16', lvl: 3, steps: ['Der Wind.', 'Der Wind rauscht.', 'Der Sommerwind rauscht.', 'Der Sommerwind rauscht in den Blättern.', 'Der laue Sommerwind rauscht leise in den grünen Blättern.'], check: { s: 'Der Wind ist eisig.', r: false } },
     { id: 'sotreppe17', lvl: 3, steps: ['Die Leiter.', 'Die Leiter steht.', 'Die Leiter steht am Baum.', 'Die Leiter steht fest am Stamm.', 'Die alte Leiter steht fest am Stamm des Kirschbaums.'], check: { s: 'Die Leiter wackelt am Stamm.', r: false } },
     { id: 'sotreppe18', lvl: 3, steps: ['Ein Star.', 'Ein Star pickt.', 'Ein Star pickt eine Kirsche.', 'Ein Star pickt eine reife Kirsche.', 'Ein frecher Star pickt die reifste Kirsche ganz oben.'], check: { s: 'Der Star pickt eine Kirsche ganz oben.', r: true } },
     { id: 'sotreppe19', lvl: 3, steps: ['Die Kerne.', 'Wir spucken die Kerne.', 'Wir spucken die Kerne ins Gras.', 'Wir spucken die Kerne in einer langen Reihe ins Gras.'], check: { s: 'Die Kerne landen im Gras.', r: true } },
@@ -1075,8 +1075,8 @@
     { id: 'soraetsel3', lvl: 1, lines: ['Ich trage eine Glocke.', 'Ich gebe Milch.'], opts: [{ t: 'Hund', e: '🐕' }, { t: 'Katze', e: '🐈' }, { t: 'Kuh', e: '🐄' }], ok: 2 },
     { id: 'soraetsel4', lvl: 1, lines: ['Ich bin weiß und weich.', 'Ich schwebe am Himmel.'], opts: [{ t: 'Wolke', e: '☁️' }, { t: 'Schaf', e: '🐑' }, { t: 'Berg', e: '⛰️' }], ok: 0 },
     { id: 'soraetsel5', lvl: 1, lines: ['Ich habe vier Beine und große Hörner.', 'Ich klettere auf steile Felsen.'], opts: [{ t: 'Fisch', e: '🐟' }, { t: 'Steinbock', e: '🐐' }, { t: 'Ente', e: '🦆' }], ok: 1 },
-    { id: 'soraetsel6', lvl: 1, lines: ['Ich bin gelb und rund.', 'Ich scheine am Tag.'], opts: [{ t: 'Mond', e: '🌙' }, { t: 'Käse', e: '🧀' }, { t: 'Sonne', e: '☀️' }], ok: 2 },
-    { id: 'soraetsel7', lvl: 1, lines: ['Ich bin klein und rot.', 'Ich habe einen Stiel und einen Kern.'], opts: [{ t: 'Kirsche', e: '🍒' }, { t: 'Gurke', e: '🥒' }, { t: 'Brot', e: '🍞' }], ok: 0 },
+    { id: 'soraetsel6', lvl: 1, lines: ['Am Tag stehe ich hoch am Himmel.', 'Ich mache es hell und warm.'], opts: [{ t: 'Mond', e: '🌙' }, { t: 'Käse', e: '🧀' }, { t: 'Sonne', e: '☀️' }], ok: 2 },
+    { id: 'soraetsel7', lvl: 1, lines: ['Ich hänge am Baum, oft zu zweit.', 'Ich bin rot und habe einen Kern.'], opts: [{ t: 'Kirsche', e: '🍒' }, { t: 'Gurke', e: '🥒' }, { t: 'Brot', e: '🍞' }], ok: 0 },
     { id: 'soraetsel8', lvl: 2, lines: ['Ich wohne in einem Bau unter der Wiese.', 'Wenn Gefahr kommt, pfeife ich laut.', 'Den Winter verschlafe ich.'], opts: [{ t: 'Murmeltier', e: '🐾' }, { t: 'Kuh', e: '🐄' }, { t: 'Adler', e: '🦅' }], ok: 0 },
     { id: 'soraetsel9', lvl: 2, lines: ['Ich bin ein großer Vogel.', 'Ich kreise hoch über den Gipfeln.', 'Mein Nest heißt Horst.'], opts: [{ t: 'Spatz', e: '🐦' }, { t: 'Adler', e: '🦅' }, { t: 'Ente', e: '🦆' }], ok: 1 },
     { id: 'soraetsel10', lvl: 2, lines: ['Ich bin aus Holz und habe ein Dach.', 'Im Sommer wohnt der Senner in mir.'], opts: [{ t: 'Boot', e: '⛵' }, { t: 'Zelt', e: '⛺' }, { t: 'Almhütte', e: '🏠' }], ok: 2 },
@@ -1101,7 +1101,7 @@
     { id: 'sospur7', lvl: 2, form: 'welle', say: 'Fahr die Welle nach, so wie der Wind über die Heuwiese streicht. Danach mach mit beiden Armen eine Welle.' },
     { id: 'sospur8', lvl: 2, form: 'zacke', say: 'Fahr die Zacken nach, hell und schnell wie ein Blitz. Danach spring draußen im Zickzack.' },
     { id: 'sospur9', lvl: 3, form: 'spirale', say: 'Fahr die Spirale nach, von außen nach innen, wie ein Weg, der sich um den Berg windet. Danach lauf draußen eine Spirale.' },
-    { id: 'sospur10', lvl: 3, form: 'flechtband', say: 'Fahr das Flechtband nach: drüber und drunter, wie die Halme in einem Sommerkranz. Danach flicht draußen drei Grashalme.' },
+    { id: 'sospur10', lvl: 3, form: 'flechtband', say: 'Fahr das Flechtband nach: drüber und drunter, wie die Halme in einem Sommerkranz. Danach flicht draußen aus drei Grashalmen einen Zopf.' },
     { id: 'sospur11', lvl: 3, form: 'spirale', say: 'Fahr die Spirale nach, ganz langsam, wie ein Schneckenhaus am Wegrand. Danach leg draußen eine Spirale aus kleinen Steinen.' },
     { id: 'sospur12', lvl: 3, form: 'flechtband', say: 'Fahr das Flechtband nach, so wie sich der Bach um die Steine schlängelt. Danach zeichne es mit einem Stock in die Erde.' }
   ]);
@@ -1112,7 +1112,7 @@
     { id: 'sobild24', lvl: 1, s: 'Es blitzt.', opts: ['☀️', '⚡', '🌈'], ok: 1 },
     { id: 'sobild25', lvl: 1, s: 'Es regnet.', opts: ['☀️', '❄️', '🌧️'], ok: 2 },
     { id: 'sobild26', lvl: 1, s: 'Der Adler fliegt.', opts: ['🦅', '🦆', '🐔'], ok: 0 },
-    { id: 'sobild27', lvl: 1, s: 'Die Kuh frisst Gras.', opts: ['🐄🏠', '🐄🌱', '🐑🌱'], ok: 1 },
+    { id: 'sobild27', lvl: 1, s: 'Die Kuh steht im Gras.', opts: ['🐄🏠', '🐄🌱', '🐑🌱'], ok: 1 },
     { id: 'sobild28', lvl: 1, s: 'Auf dem Berg liegt Schnee.', opts: ['⛰️☀️', '🌊❄️', '🏔️'], ok: 2 },
     { id: 'sobild29', lvl: 1, s: 'Die Sonne scheint auf die Hütte.', opts: ['☀️🏠', '🌙🏠', '☀️⛵'], ok: 0 },
     { id: 'sobild30', lvl: 1, s: 'Der Kristall glitzert.', opts: ['🧀', '💎', '🍞'], ok: 1 },
@@ -1139,9 +1139,9 @@
 
 /* ---------- Silben: Zusammensetzungen und Vorsilben, bei denen die Regel irrt ---------- */
 // Ergänzt nur fehlende Einträge in L.syl.EXCEPTIONS (js/syllables.js), überschreibt nichts.
+// Diese Datei lädt vor syllables.js: Dann werden die Einträge übernommen, sobald L.syl gesetzt wird.
 (function (L) {
   'use strict';
-  if (!L.syl || !L.syl.EXCEPTIONS) return;
   var X = {
     'abendbrot': 'a-bend-brot', 'augenblick': 'au-gen-blick', 'badestelle': 'ba-de-stel-le', 'baumstumpf': 'baum-stumpf',
     'bergkristall': 'berg-kris-tall', 'bergpfad': 'berg-pfad', 'blumenkränze': 'blu-men-krän-ze', 'blütenblättern': 'blü-ten-blät-tern',
@@ -1164,9 +1164,51 @@
     'mitbringen': 'mit-brin-gen', 'verblüht': 'ver-blüht', 'verirrt': 'ver-irrt', 'verschlossenen': 'ver-schlos-se-nen',
     'verschlafe': 'ver-schla-fe', 'verschwinde': 'ver-schwin-de', 'verschwinden': 'ver-schwin-den', 'verschwindet': 'ver-schwin-det',
     'verstecken': 'ver-ste-cken', 'versteck': 'ver-steck', 'wegträgt': 'weg-trägt', 'zerdrücken': 'zer-drü-cken', 'zerschlagen': 'zer-schla-gen',
-    'zufrieden': 'zu-frie-den', 'überall': 'ü-ber-all', 'übereinander': 'ü-ber-ei-nan-der', 'fischersteg': 'fi-scher-steg', 'sechseckig': 'sechs-e-ckig'
+    'zufrieden': 'zu-frie-den', 'überall': 'ü-ber-all', 'übereinander': 'ü-ber-ei-nan-der', 'fischersteg': 'fi-scher-steg', 'sechseckig': 'sechs-e-ckig',
+    // Nachtrag (Lektorat): weitere Zusammensetzungen und Vorsilben aus Frühling und Sommer
+    'abgeschnitten': 'ab-ge-schnit-ten', 'abstand': 'ab-stand', 'apfelblüte': 'ap-fel-blü-te', 'apfelernte': 'ap-fel-ern-te',
+    'aufgeblüht': 'auf-ge-blüht', 'ausbrüten': 'aus-brü-ten', 'ausgebrütet': 'aus-ge-brü-tet', 'bienenschwarm': 'bie-nen-schwarm',
+    'birkenblatt': 'bir-ken-blatt', 'birkengrün': 'bir-ken-grün', 'birkenstamm': 'bir-ken-stamm', 'birkenzweige': 'bir-ken-zwei-ge',
+    'birkenzweigen': 'bir-ken-zwei-gen', 'birnenstamm': 'bir-nen-stamm', 'blaugrüne': 'blau-grü-ne', 'blütenblätter': 'blü-ten-blät-ter',
+    'buchenstamm': 'bu-chen-stamm', 'erfrieren': 'er-frie-ren', 'farnblatt': 'farn-blatt', 'frühstücken': 'früh-stü-cken',
+    'frühstücksei': 'früh-stücks-ei', 'gänseblümchenbrot': 'gän-se-blüm-chen-brot', 'geflochten': 'ge-floch-ten', 'geflogen': 'ge-flo-gen',
+    'gepflügt': 'ge-pflügt', 'geschlossen': 'ge-schlos-sen', 'geschlüpft': 'ge-schlüpft', 'geschneit': 'ge-schneit',
+    'geschwind': 'ge-schwind', 'gesponnen': 'ge-spon-nen', 'goldbraunes': 'gold-brau-nes', 'handbreit': 'hand-breit',
+    'haselstrauch': 'ha-sel-strauch', 'hellgrün': 'hell-grün', 'honigbrot': 'ho-nig-brot', 'honigschleuder': 'ho-nig-schleu-der',
+    'hummelflug': 'hum-mel-flug', 'kartoffelernte': 'kar-tof-fel-ern-te', 'kieselsteine': 'kie-sel-stei-ne', 'kirschzweige': 'kirsch-zwei-ge',
+    'kopfüber': 'kopf-über', 'kressebrot': 'kres-se-brot', 'krokusblüte': 'kro-kus-blü-te', 'laichschnüre': 'laich-schnü-re',
+    'löwenzahnblatt': 'lö-wen-zahn-blatt', 'löwenzahnblätter': 'lö-wen-zahn-blät-ter', 'maienabend': 'mai-en-a-bend', 'maienkranz': 'mai-en-kranz',
+    'maienplatz': 'mai-en-platz', 'maiglöckchen': 'mai-glöck-chen', 'mittagsschlaf': 'mit-tags-schlaf', 'netzstein': 'netz-stein',
+    'obendrauf': 'o-ben-drauf', 'obstblüten': 'obst-blü-ten', 'ostereier': 'os-ter-ei-er', 'osterfrühstück': 'os-ter-früh-stück',
+    'osterstrauß': 'os-ter-strauß', 'pflugacker': 'pflug-a-cker', 'pusteblume': 'pus-te-blu-me', 'rotbraun': 'rot-braun',
+    'samenstand': 'sa-men-stand', 'schellenglocke': 'schel-len-glo-cke', 'schirmständer': 'schirm-stän-der', 'schlehenblüten': 'schle-hen-blü-ten',
+    'schlüsselblume': 'schlüs-sel-blu-me', 'schlüsselblumen': 'schlüs-sel-blu-men', 'schneeflöckchen': 'schnee-flöck-chen',
+    'schneeglöckchen': 'schnee-glöck-chen', 'schneeschmelze': 'schnee-schmel-ze', 'schnittlauchbrot': 'schnitt-lauch-brot',
+    'sonnenblumen': 'son-nen-blu-men', 'sumpfdotterblumen': 'sumpf-dot-ter-blu-men', 'tagpfauenauge': 'tag-pfau-en-au-ge',
+    'tannenzweigen': 'tan-nen-zwei-gen', 'tomatenbrot': 'to-ma-ten-brot', 'verschreckt': 'ver-schreckt', 'vogeleltern': 'vo-gel-el-tern',
+    'vogelspur': 'vo-gel-spur', 'vogelstimme': 'vo-gel-stim-me', 'vogelstimmen': 'vo-gel-stim-men', 'waldstimme': 'wald-stim-me',
+    'weidenzweige': 'wei-den-zwei-ge', 'weintraube': 'wein-trau-be', 'wiesenschaumkraut': 'wie-sen-schaum-kraut', 'winterstarre': 'win-ter-star-re',
+    'zerknitterten': 'zer-knit-ter-ten', 'zitronen': 'zi-tro-nen', 'zitronenfalter': 'zi-tro-nen-fal-ter', 'zitronenmelisse': 'zi-tro-nen-me-lis-se',
+    'zufrieren': 'zu-frie-ren', 'zugleich': 'zu-gleich', 'straßenrand': 'stra-ßen-rand', 'sommerwiese': 'som-mer-wie-se',
+    'aufstehen': 'auf-ste-hen', 'sumpfdotterblume': 'sumpf-dot-ter-blu-me'
   };
-  Object.keys(X).forEach(function (k) {
-    if (X[k].replace(/-/g, '') === k && !L.syl.EXCEPTIONS[k]) L.syl.EXCEPTIONS[k] = X[k];
-  });
+  function merge(syl) {
+    if (!syl || !syl.EXCEPTIONS) return;
+    Object.keys(X).forEach(function (k) {
+      if (X[k].replace(/-/g, '') === k && !syl.EXCEPTIONS[k]) syl.EXCEPTIONS[k] = X[k];
+    });
+  }
+  if (L.syl) { merge(L.syl); return; }
+  // syllables.js kommt noch: beim Setzen von L.syl einmal ergänzen, danach ein gewöhnliches Feld
+  var held;
+  try {
+    Object.defineProperty(L, 'syl', {
+      configurable: true, enumerable: true,
+      get: function () { return held; },
+      set: function (v) {
+        held = v; merge(v);
+        Object.defineProperty(L, 'syl', { value: v, writable: true, configurable: true, enumerable: true });
+      }
+    });
+  } catch (e) { /* alte Browser: dann ohne Ergänzung */ }
 })(window.L = window.L || {});

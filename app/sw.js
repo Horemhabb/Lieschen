@@ -5,7 +5,7 @@
 var VERSION = 'lieschen-v9';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/tal.css', 'css/winter.css', 'css/jahr_ex.css', 'css/jahr.css',
-  'js/content.js', 'js/content_mehr.js', 'js/content_tal.js', 'js/jahr_fruehling.js', 'js/jahr_sommer.js', 'js/jahr_herbst.js', 'js/jahr_winter.js', 'js/syllables.js', 'js/store.js', 'js/speech.js', 'js/stimme.js', 'js/art.js', 'js/art_tal.js', 'js/art_jahr.js',
+  'js/content.js', 'js/content_mehr.js', 'js/content_tal.js', 'js/jahr_fruehling.js', 'js/jahr_sommer.js', 'js/jahr_herbst.js', 'js/jahr_winter.js', 'js/syllables.js', 'js/store.js', 'js/speech.js', 'js/stimme.js', 'js/art.js', 'js/art_tal.js', 'js/art_jahr.js', 'js/art_jahr2.js',
   'js/exercises.js', 'js/exercises_tal.js', 'js/exercises_jahr.js', 'js/ui.js', 'js/parents.js', 'js/winter.js', 'js/jahr.js', 'js/main.js',
   'fonts/andika-latin-400-normal.woff2', 'fonts/andika-latin-700-normal.woff2', 'fonts/eb-garamond-latin-500-normal.woff2', 'fonts/eb-garamond-latin-600-normal.woff2', 'fonts/eb-garamond-latin-400-italic.woff2',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'

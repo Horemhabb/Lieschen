@@ -226,7 +226,7 @@
     { id: 'hebild3', lvl: 1, s: 'Im Korb sind Äpfel.', opts: ['🧺🍎', '🧺🍐', '🧺🥔'], ok: 0 },
     { id: 'hebild4', lvl: 1, s: 'Ein Igel schläft.', opts: ['🦔💤', '🐿️💤', '🦔🍎'], ok: 0 },
     { id: 'hebild5', lvl: 1, s: 'Der Wurm ist im Apfel.', opts: ['🍎🐛', '🍐🐛', '🍎🐝'], ok: 0 },
-    { id: 'hebild6', lvl: 1, s: 'Die Sonne scheint.', opts: ['☀️🌳', '🌧️🌳', '🌙🌳'], ok: 0 },
+    { id: 'hebild6', lvl: 1, s: 'Die Sonne scheint auf den Baum.', opts: ['☀️🌳', '🌧️🌳', '🌙🌳'], ok: 0 },
     { id: 'hebild7', lvl: 1, s: 'Es regnet auf den Baum.', opts: ['🌧️🌳', '☀️🌳', '❄️🌳'], ok: 0 },
     { id: 'hebild8', lvl: 1, s: 'Die Biene sitzt am Apfel.', opts: ['🐝🍎', '🐞🍎', '🐝🍐'], ok: 0 },
     { id: 'hebild9', lvl: 2, s: 'Der Vogel pickt an einem Apfel.', opts: ['🐦🍎', '🐦🌰', '🐝🍎'], ok: 0 },
@@ -281,7 +281,7 @@
     { id: 'heanlaut4', lvl: 1, w: 'Pflug' },
     { id: 'heanlaut5', lvl: 1, w: 'Busch' },
     { id: 'heanlaut6', lvl: 1, w: 'Pelz' },
-    { id: 'heanlaut7', lvl: 1, w: 'Pfanne', e: '🍳' },
+    { id: 'heanlaut7', lvl: 1, w: 'Pappel' },
     { id: 'heanlaut8', lvl: 2, w: 'Buch|e|cker' },
     { id: 'heanlaut9', lvl: 2, w: 'Bus|sard' },
     { id: 'heanlaut10', lvl: 2, w: 'Birn|baum' },
@@ -356,7 +356,7 @@
     { id: 'hefolge9', lvl: 2, steps: ['Die Flaschen werden gespült.', 'Der Saft wird heiß gemacht.', 'Wir füllen ihn in die Flaschen.', 'Die Flaschen kommen in den Keller.'] },
     { id: 'hefolge10', lvl: 2, steps: ['Die Wespe findet einen Apfel.', 'Sie nascht vom süßen Saft.', 'Dann fliegt sie satt davon.'] },
     { id: 'hefolge11', lvl: 2, steps: ['Die Bäuerin dreht an der Spindel.', 'Die Presse drückt fest auf den Brei.', 'Golden tropft der Saft in den Eimer.'] },
-    { id: 'hefolge12', lvl: 3, steps: ['Im Frühling summen die Bienen in den Blüten.', 'Aus jeder Blüte wird ein kleiner, grüner Apfel.', 'Den ganzen Sommer lang wächst er in der Sonne.', 'Im Herbst ist er rot und süß und wird gepflückt.'] },
+    { id: 'hefolge12', lvl: 3, steps: ['Im Frühling summen Bienen in den Apfelblüten.', 'Aus jeder Blüte wird ein kleiner, grüner Apfel.', 'Den ganzen Sommer lang wächst er in der Sonne.', 'Im Herbst ist er rot und süß und wird gepflückt.'] },
     { id: 'hefolge13', lvl: 3, steps: ['Am Morgen holen wir die Kisten aus der Scheune.', 'Wir sammeln das Fallobst von der Wiese.', 'Mittags rattert die Mühle und mahlt die Äpfel.', 'Am Abend stehen viele volle Flaschen im Hof.'] },
     { id: 'hefolge14', lvl: 3, steps: ['Wir schälen die Äpfel und stechen das Kerngehäuse aus.', 'Dann schneiden wir sie in dünne Ringe.', 'Wir fädeln die Ringe auf eine Schnur.', 'Nach ein paar Tagen sind sie trocken und süß.'] },
     { id: 'hefolge15', lvl: 3, steps: ['Ein Erwachsener schneidet oben einen Deckel vom Apfel.', 'Wir füllen ihn mit Nüssen und Honig.', 'Der Apfel brät eine halbe Stunde im Ofen.', 'Dann duftet die ganze Küche.'] },
@@ -429,14 +429,14 @@
 
   /* ===== Haselhecke: ie oder ei ===== */
   add('ieei', 'he_hasel', [
-    { id: 'heieei1', lvl: 1, w: 'Spieß' }, { id: 'heieei2', lvl: 1, w: 'Tiefe' }, { id: 'heieei3', lvl: 1, w: 'Liebe' },
-    { id: 'heieei4', lvl: 1, w: 'Kiesel' }, { id: 'heieei5', lvl: 1, w: 'heiter' }, { id: 'heieei6', lvl: 1, w: 'leicht' },
-    { id: 'heieei7', lvl: 1, w: 'Pfeil' }, { id: 'heieei8', lvl: 1, w: 'Weile' }, { id: 'heieei9', lvl: 1, w: 'Seite' },
+    { id: 'heieei1', lvl: 1, w: 'Spieß' }, { id: 'heieei2', lvl: 1, w: 'Tiefe' }, { id: 'heieei3', lvl: 1, w: 'Heide' },
+    { id: 'heieei4', lvl: 1, w: 'Kiesel' }, { id: 'heieei5', lvl: 1, w: 'Weiher' }, { id: 'heieei6', lvl: 1, w: 'leicht' },
+    { id: 'heieei7', lvl: 1, w: 'Pfeil' }, { id: 'heieei8', lvl: 1, w: 'Schleife' }, { id: 'heieei9', lvl: 1, w: 'Seite' },
     { id: 'heieei10', lvl: 2, w: 'Rie|sen|kür|bis' }, { id: 'heieei11', lvl: 2, w: 'niedrig' }, { id: 'heieei12', lvl: 2, w: 'biegsam' },
     { id: 'heieei13', lvl: 2, w: 'Flie|gen|pilz' }, { id: 'heieei14', lvl: 2, w: 'Wein|re|be' }, { id: 'heieei15', lvl: 2, w: 'Wein|laub' },
     { id: 'heieei16', lvl: 2, w: 'Ei|chen|laub' }, { id: 'heieei17', lvl: 2, w: 'Weiß|kohl' }, { id: 'heieei18', lvl: 2, w: 'Kreisel' },
     { id: 'heieei19', lvl: 3, w: 'Nie|sel|re|gen' }, { id: 'heieei20', lvl: 3, w: 'Wie|gen|lied' }, { id: 'heieei21', lvl: 3, w: 'Zie|gel|dach' },
-    { id: 'heieei22', lvl: 3, w: 'Gum|mi|stie|fel' }, { id: 'heieei23', lvl: 3, w: 'Reisig' }, { id: 'heieei24', lvl: 3, w: 'Wein|le|se' },
+    { id: 'heieei22', lvl: 3, w: 'Gum|mi|stie|fel' }, { id: 'heieei23', lvl: 3, w: 'Kie|fern|zap|fen' }, { id: 'heieei24', lvl: 3, w: 'Wein|le|se' },
     { id: 'heieei25', lvl: 3, w: 'Holz|schei|te' }, { id: 'heieei26', lvl: 3, w: 'Ei|chel|hä|her' }
   ]);
 
@@ -451,7 +451,7 @@
     { id: 'hewfrage7', lvl: 2, text: 'Das Eichhörnchen hat einen buschigen Schwanz. Er ist rotbraun. Im Winter wird sein Fell dichter.', q: 'Welche Farbe hat der Schwanz?', a: ['rotbraun'] },
     { id: 'hewfrage8', lvl: 2, text: 'Im Herbst frisst der Igel viel. Er braucht ein dickes Fettpolster. Dann schläft er bis zum Frühling.', q: 'Bis wann schläft der Igel?', a: ['Frühling'] },
     { id: 'hewfrage9', lvl: 2, text: 'Die Haselnuss hat eine harte Schale. Oma knackt sie mit einem Nussknacker.', q: 'Womit knackt Oma die Nuss?', a: ['Nussknacker'] },
-    { id: 'hewfrage10', lvl: 2, text: 'Am Abend kommt eine Maus zur Hecke. Sie trägt eine Nuss in ihr Nest unter der Wurzel.', q: 'Wo ist das Nest der Maus?', a: ['Wurzel'] },
+    { id: 'hewfrage10', lvl: 2, text: 'Am Abend kommt eine Maus zur Hecke. Sie trägt eine Nuss in ihr Nest. Es liegt unter einer Wurzel.', q: 'Wo ist das Nest der Maus?', a: ['Wurzel'] },
     { id: 'hewfrage11', lvl: 3, text: 'Eichhörnchen halten keinen Winterschlaf. Sie ruhen viel in ihrem Kobel. So heißt ihr Nest aus Zweigen und Moos. An warmen Tagen suchen sie ihre Vorräte.', q: 'Wie heißt das Nest des Eichhörnchens?', a: ['Kobel'] },
     { id: 'hewfrage12', lvl: 3, text: 'Der Eichelhäher ist ein bunter Vogel. Er sammelt Eicheln und versteckt sie im Boden. Viele findet er nicht wieder. Daraus wachsen neue Eichen.', q: 'Was sammelt der Eichelhäher?', a: ['Eicheln'] },
     { id: 'hewfrage13', lvl: 3, text: 'Im Oktober wird die Hecke bunt. Die Blätter der Hasel werden gelb. Die Beeren des Weißdorns leuchten rot. Die Vögel fressen sie gern.', q: 'Welche Farbe haben die Beeren des Weißdorns?', a: ['rot'] },
@@ -461,7 +461,7 @@
   /* ===== Silberzaun: Reimvers ===== */
   // Paarreime (aabb); die Lücke steht am Ende der zweiten oder vierten Zeile.
   add('vers', 'he_tau', [
-    { id: 'hevers1', lvl: 1, lines: ['Die Katze ist braun,', 'sie sitzt auf dem _.'], ok: 'Zaun', no: ['Baum', 'Dach'] },
+    { id: 'hevers1', lvl: 1, lines: ['Die Katze ist braun,', 'sie sitzt auf dem _.'], ok: 'Zaun', no: ['Ast', 'Dach'] },
     { id: 'hevers2', lvl: 1, lines: ['Der Nebel ist grau,', 'die Wiese voll _.'], ok: 'Tau', no: ['Gras', 'Schnee'] },
     { id: 'hevers3', lvl: 1, lines: ['Der Wind, der weht,', 'das Blatt sich _.'], ok: 'dreht', no: ['fällt', 'fliegt'] },
     { id: 'hevers4', lvl: 1, lines: ['Ein Blatt fällt sacht,', 'ganz leis bei _.'], ok: 'Nacht', no: ['Tag', 'Licht'] },
@@ -479,7 +479,7 @@
     { id: 'hevers16', lvl: 3, lines: ['Der Nebel liegt auf Feld und Flur,', 'vom Hof sieht man die Dächer _.', 'Dann kräht der Hahn, die Sonne steigt,', 'bis sich der ganze Hof uns zeigt.'], ok: 'nur', no: ['kaum', 'noch'] },
     { id: 'hevers17', lvl: 3, lines: ['Im Garten blüht die Aster noch,', 'die Sonne wärmt sie mittags _.', 'Die Hummel kommt und trinkt sich satt,', 'solang sie noch die Blüte hat.'], ok: 'doch', no: ['auch', 'sehr'] },
     { id: 'hevers18', lvl: 3, lines: ['Die Kraniche ziehn übers Land,', 'wir winken ihnen mit der _.', 'Wir rufen: Kommt im Frühling her,', 'dann ist der Himmel nicht so leer.'], ok: 'Hand', no: ['Mütze', 'Fahne'] },
-    { id: 'hevers19', lvl: 3, lines: ['Die Blätter tanzen bunt im Wind,', 'sie wirbeln, wie die Kinder _.', 'Dann legen sie sich still zur Ruh', 'und decken alle Beete zu.'], ok: 'sind', no: ['spielen', 'laufen'] },
+    { id: 'hevers19', lvl: 3, lines: ['Die Blätter tanzen bunt im Wind,', 'sie wirbeln froh wie ein _.', 'Dann legen sie sich still zur Ruh', 'und decken alle Beete zu.'], ok: 'Kind', no: ['Hund', 'Ball'] },
     { id: 'hevers20', lvl: 3, lines: ['Die Spinne sitzt in ihrem Haus,', 'sie ruht sich nach der Arbeit _.', 'Der Wind, der schaukelt sacht ihr Netz,', 'doch keiner stört die Spinne jetzt.'], ok: 'aus', no: ['hin', 'ab'] }
   ]);
 
@@ -506,15 +506,15 @@
     { id: 'heblitz19', lvl: 2, w: 'Strauch', no: ['Strauß', 'Schlauch'] },
     { id: 'heblitz20', lvl: 2, w: 'Astern', no: ['Ostern', 'Asche'] },
     { id: 'heblitz21', lvl: 2, w: 'Eichel', no: ['Eiche', 'Esel'] },
-    { id: 'heblitz22', lvl: 3, w: 'Morgentau', no: ['Morgenrot', 'Morgenstern'] },
+    { id: 'heblitz22', lvl: 3, w: 'Mor|gen|tau', no: ['Mor|gen|rot', 'Mor|gen|stern'] },
     { id: 'heblitz23', lvl: 3, w: 'Gartenzaun', no: ['Gartentor', 'Bauzaun'] },
     { id: 'heblitz24', lvl: 3, w: 'Spinnennetz', no: ['Spinnenbein', 'Fischernetz'] },
-    { id: 'heblitz25', lvl: 3, w: 'Tautropfen', no: ['Regentropfen', 'Taucher'] },
+    { id: 'heblitz25', lvl: 3, w: 'Tau|trop|fen', no: ['Re|gen|trop|fen', 'Tau|cher'] },
     { id: 'heblitz26', lvl: 3, w: 'Herbstnebel', no: ['Herbstwind', 'Nebelhorn'] },
     { id: 'heblitz27', lvl: 3, w: 'Silberfaden', no: ['Silberpapier', 'Wollfaden'] },
     { id: 'heblitz28', lvl: 3, w: 'Rotkehlchen', no: ['Rotkäppchen', 'Rotkohl'] },
     { id: 'heblitz29', lvl: 3, w: 'Brombeerhecke', no: ['Brombeersaft', 'Dornenhecke'] },
-    { id: 'heblitz30', lvl: 3, w: 'Morgensonne', no: ['Morgenstunde', 'Abendsonne'] }
+    { id: 'heblitz30', lvl: 3, w: 'Mor|gen|son|ne', no: ['Mor|gen|stun|de', 'A|bend|son|ne'] }
   ]);
 
   /* ===== Silberzaun: Lese-Echo, Herbstgedichte und Stimmungsbilder ===== */
@@ -524,7 +524,7 @@
     { id: 'heecho3', lvl: 1, title: 'Ein Blatt', text: 'Ein Blatt fällt vom Baum. Es dreht sich im Wind. Leise legt es sich ins Gras.' },
     { id: 'heecho4', lvl: 2, title: 'Herbstwind', text: 'Der Wind geht durch den Garten, er schüttelt jeden Baum. Die Blätter fallen leise, man hört sie fallen kaum.' },
     { id: 'heecho5', lvl: 2, title: 'Die Spinne', text: 'Die Spinne webt die ganze Nacht, sie zieht die Fäden fein. Am Morgen glänzt ihr Silbernetz im ersten Sonnenschein.' },
-    { id: 'heecho6', lvl: 2, title: 'Das Rotkehlchen', text: 'Im Strauch sitzt ein Rotkehlchen. Seine Brust ist orange wie ein Herbstblatt. Es singt sein Lied, auch wenn es kalt wird.' },
+    { id: 'heecho6', lvl: 2, title: 'Das Rotkehlchen', text: 'Im Strauch sitzt ein Rotkehlchen. Seine Brust ist orange wie ein Herbstblatt. Es singt, auch wenn es kalt wird.' },
     { id: 'heecho7', lvl: 2, title: 'Herbstlied', text: 'Rot und gelb und braun, so bunt ist unser Baum. Der Wind kommt angeflogen und nimmt die Blätter mit. Sie tanzen über Wiesen und halten mit uns Schritt.' },
     { id: 'heecho8', lvl: 3, title: 'Der Silberzaun', text: 'Am alten Zaun im Garten hängen viele kleine Netze. Über Nacht hat sich der Tau darauf gesetzt. Jetzt sieht jedes Netz aus wie eine Kette aus Perlen. Wenn die Sonne kommt, glitzern sie, und bald sind sie wieder fast unsichtbar.' },
     { id: 'heecho9', lvl: 3, title: 'Die Schwalben ziehen', text: 'Die Schwalben sitzen auf der Leitung, eine neben der anderen. Sie zwitschern aufgeregt. Bald fliegen sie weit fort, über Berge und Meer bis nach Afrika. Im Frühling kommen sie zurück und bauen wieder ihr Nest unter unserem Dach.' },
@@ -534,7 +534,7 @@
   /* ===== Drachenhügel: Wortschlange ===== */
   add('schlange', 'he_drachen', [
     { id: 'heschlange1', lvl: 1, s: 'Der Drache fliegt.' },
-    { id: 'heschlange2', lvl: 1, s: 'Der Wind weht.' },
+    { id: 'heschlange2', lvl: 1, s: 'Der Wind pfeift.' },
     { id: 'heschlange3', lvl: 1, s: 'Das Band ist rot.' },
     { id: 'heschlange4', lvl: 1, s: 'Wir laufen schnell.' },
     { id: 'heschlange5', lvl: 1, s: 'Die Schnur ist lang.' },
@@ -619,7 +619,7 @@
     { id: 'hesortier7', lvl: 2, cats: [{ t: 'wächst unter der Erde', e: '🥔' }, { t: 'wächst über der Erde', e: '🌽' }],
       words: [{ w: 'Kartoffel', c: 0 }, { w: 'Möhre', c: 0 }, { w: 'Radieschen', c: 0 }, { w: 'Rote Bete', c: 0 }, { w: 'Kürbis', c: 1 }, { w: 'Mais', c: 1 }, { w: 'Kohl', c: 1 }, { w: 'Bohnen', c: 1 }] },
     { id: 'hesortier8', lvl: 2, cats: [{ t: 'Herbst', e: '🍂' }, { t: 'Frühling', e: '🌷' }],
-      words: [{ w: 'Kartoffelernte', c: 0 }, { w: 'Kastanien', c: 0 }, { w: 'Laternen', c: 0 }, { w: 'Drachen', c: 0 }, { w: 'Ostereier', c: 1 }, { w: 'Krokus', c: 1 }, { w: 'Kirschblüte', c: 1 }, { w: 'Kuckucksruf', c: 1 }] },
+      words: [{ w: 'Kar|tof|fel|ern|te', c: 0 }, { w: 'Kastanien', c: 0 }, { w: 'Laternen', c: 0 }, { w: 'Drachen', c: 0 }, { w: 'Os|ter|ei|er', c: 1 }, { w: 'Krokus', c: 1 }, { w: 'Kirsch|blü|te', c: 1 }, { w: 'Kuckucksruf', c: 1 }] },
     { id: 'hesortier9', lvl: 2, cats: [{ t: 'Vogel', e: '🐦' }, { t: 'kein Vogel', e: '🐾' }],
       words: [{ w: 'Krähe', c: 0 }, { w: 'Star', c: 0 }, { w: 'Kranich', c: 0 }, { w: 'Fasan', c: 0 }, { w: 'Maus', c: 1 }, { w: 'Hase', c: 1 }, { w: 'Maulwurf', c: 1 }, { w: 'Igel', c: 1 }] },
     { id: 'hesortier10', lvl: 2, cats: [{ t: 'für das Feuer', e: '🔥' }, { t: 'für die Suppe', e: '🍲' }],
@@ -633,9 +633,9 @@
     { id: 'hesortier14', lvl: 3, cats: [{ t: 'Getreide', e: '🌾' }, { t: 'Gemüse', e: '🥕' }, { t: 'Obst', e: '🍎' }],
       words: [{ w: 'Weizen', c: 0 }, { w: 'Roggen', c: 0 }, { w: 'Hafer', c: 0 }, { w: 'Lauch', c: 1 }, { w: 'Sellerie', c: 1 }, { w: 'Kürbis', c: 1 }, { w: 'Quitte', c: 2 }, { w: 'Pflaume', c: 2 }, { w: 'Birne', c: 2 }] },
     { id: 'hesortier15', lvl: 3, cats: [{ t: 'fliegt in den Süden', e: '🐦' }, { t: 'hält Winterschlaf', e: '💤' }, { t: 'bleibt wach', e: '🦊' }],
-      words: [{ w: 'Schwalbe', c: 0 }, { w: 'Kranich', c: 0 }, { w: 'Storch', c: 0 }, { w: 'Igel', c: 1 }, { w: 'Siebenschläfer', c: 1 }, { w: 'Fledermaus', c: 1 }, { w: 'Fuchs', c: 2 }, { w: 'Reh', c: 2 }, { w: 'Meise', c: 2 }] },
+      words: [{ w: 'Schwalbe', c: 0 }, { w: 'Kranich', c: 0 }, { w: 'Storch', c: 0 }, { w: 'Igel', c: 1 }, { w: 'Sie|ben|schlä|fer', c: 1 }, { w: 'Fledermaus', c: 1 }, { w: 'Fuchs', c: 2 }, { w: 'Reh', c: 2 }, { w: 'Meise', c: 2 }] },
     { id: 'hesortier16', lvl: 3, cats: [{ t: 'rot', e: '🍎' }, { t: 'gelb', e: '🌽' }, { t: 'orange', e: '🎃' }],
-      words: [{ w: 'Hagebutte', c: 0 }, { w: 'Vogelbeere', c: 0 }, { w: 'Tomate', c: 0 }, { w: 'Quitte', c: 1 }, { w: 'Mais', c: 1 }, { w: 'Zitrone', c: 1 }, { w: 'Kürbis', c: 2 }, { w: 'Möhre', c: 2 }, { w: 'Sanddorn', c: 2 }] }
+      words: [{ w: 'Hagebutte', c: 0 }, { w: 'Preiselbeere', c: 0 }, { w: 'Tomate', c: 0 }, { w: 'Quitte', c: 1 }, { w: 'Mais', c: 1 }, { w: 'Zi|tro|ne', c: 1 }, { w: 'Kürbis', c: 2 }, { w: 'Möhre', c: 2 }, { w: 'Sanddorn', c: 2 }] }
   ]);
 
   /* ===== Kartoffelacker: Was reimt sich nicht? ===== */
@@ -703,7 +703,7 @@
   /* ===== Erntescheune: Wörter-Werkstatt ===== */
   // parts.join('') ergibt genau das Wort ohne „|“; Fugen-n gehört zum ersten Teil.
   add('kompo', 'he_scheune', [
-    { id: 'hekompo1', lvl: 1, parts: ['Stroh', 'hut'], w: 'Stroh|hut', e: '👒' },
+    { id: 'hekompo1', lvl: 1, parts: ['Stroh', 'stern'], w: 'Stroh|stern', e: '⭐' },
     { id: 'hekompo2', lvl: 1, parts: ['Korn', 'feld'], w: 'Korn|feld', e: '🌾' },
     { id: 'hekompo3', lvl: 1, parts: ['Stroh', 'dach'], w: 'Stroh|dach' },
     { id: 'hekompo4', lvl: 1, parts: ['Brot', 'laib'], w: 'Brot|laib', e: '🍞' },
@@ -736,28 +736,28 @@
     { id: 'hemalen1', lvl: 1, steps: [{ s: 'Mal die Birne gelb.', obj: 'birne', color: 'gelb' }] },
     { id: 'hemalen2', lvl: 1, steps: [{ s: 'Mal das Blatt orange.', obj: 'blatt', color: 'orange' }] },
     { id: 'hemalen3', lvl: 1, steps: [{ s: 'Mal den Pilz braun.', obj: 'pilz', color: 'braun' }] },
-    { id: 'hemalen4', lvl: 1, steps: [{ s: 'Mal die Sonne gelb.', obj: 'sonne', color: 'gelb' }, { s: 'Mal den Apfel rot.', obj: 'apfel', color: 'rot' }] },
-    { id: 'hemalen5', lvl: 1, steps: [{ s: 'Mal das Tuch rot.', obj: 'tuch', color: 'rot' }] },
+    { id: 'hemalen4', lvl: 1, steps: [{ s: 'Mal die Herbstsonne gelb.', obj: 'sonne', color: 'gelb' }, { s: 'Mal den reifen Apfel rot.', obj: 'apfel', color: 'rot' }] },
+    { id: 'hemalen5', lvl: 1, steps: [{ s: 'Mal das Erntetuch rot.', obj: 'tuch', color: 'rot' }] },
     { id: 'hemalen6', lvl: 2, steps: [{ s: 'Das Blatt ist schon rot.', obj: 'blatt', color: 'rot' }, { s: 'Die Birne ist noch grün.', obj: 'birne', color: 'gruen' }] },
     { id: 'hemalen7', lvl: 2, steps: [{ s: 'Mal den Baum gelb, wie im Herbst.', obj: 'baum', color: 'gelb' }, { s: 'Der Vogel ist braun.', obj: 'vogel', color: 'braun' }] },
     { id: 'hemalen8', lvl: 2, steps: [{ s: 'Auf dem Tisch liegt ein lila Tuch.', obj: 'tuch', color: 'lila' }, { s: 'Darauf liegt ein gelber Apfel.', obj: 'apfel', color: 'gelb' }] },
     { id: 'hemalen9', lvl: 2, steps: [{ s: 'Die Blume am Feldrand ist blau.', obj: 'blume', color: 'blau' }, { s: 'Die Sonne scheint orange.', obj: 'sonne', color: 'orange' }] },
-    { id: 'hemalen10', lvl: 2, steps: [{ s: 'Mal das Haus braun wie eine Scheune.', obj: 'haus', color: 'braun' }, { s: 'Mal das Herz rot.', obj: 'herz', color: 'rot' }] },
+    { id: 'hemalen10', lvl: 2, steps: [{ s: 'Mal das Haus braun wie eine Scheune.', obj: 'haus', color: 'braun' }, { s: 'Mal das Herz orange.', obj: 'herz', color: 'orange' }] },
     { id: 'hemalen11', lvl: 3, steps: [{ s: 'Zu Erntedank liegt ein Tuch auf dem Tisch. Es ist gelb wie Weizen.', obj: 'tuch', color: 'gelb' }, { s: 'Die Birne darauf ist grün.', obj: 'birne', color: 'gruen' }, { s: 'Der Apfel ist rot wie die Abendsonne.', obj: 'apfel', color: 'rot' }] },
     { id: 'hemalen12', lvl: 3, steps: [{ s: 'Am Abend geht der Mond auf. Er leuchtet gelb.', obj: 'mond', color: 'gelb' }, { s: 'Im Haus brennt eine Kerze. Mal sie orange.', obj: 'kerze', color: 'orange' }] },
-    { id: 'hemalen13', lvl: 3, steps: [{ s: 'Unter dem Baum wächst ein Pilz mit braunem Hut.', obj: 'pilz', color: 'braun' }, { s: 'Der Baum hat schon orange Blätter.', obj: 'baum', color: 'orange' }, { s: 'Darin sitzt eine kleine Meise. Mal sie blau.', obj: 'vogel', color: 'blau' }] },
+    { id: 'hemalen13', lvl: 3, steps: [{ s: 'Unter dem Baum wächst ein Pilz mit braunem Hut.', obj: 'pilz', color: 'braun' }, { s: 'Der Baum hat schon orange Blätter.', obj: 'baum', color: 'orange' }, { s: 'Darin sitzt eine kleine Blaumeise. Mal sie blau.', obj: 'vogel', color: 'blau' }] },
     { id: 'hemalen14', lvl: 3, steps: [{ s: 'Das Herbstblatt ist nicht mehr grün. Es ist rot.', obj: 'blatt', color: 'rot' }, { s: 'Der Stern am Himmel leuchtet gelb.', obj: 'stern', color: 'gelb' }] }
   ]);
 
   /* ===== Erntescheune: Lies genau! ===== */
   add('genau', 'he_scheune', [
     { id: 'hegenau1', lvl: 1, ok: 'Im Stall steht eine Kuh.', no: ['Im Stall steht eine Ruh.', 'Im Stahl steht eine Kuh.'] },
-    { id: 'hegenau2', lvl: 1, ok: 'Das Korn ist reif.', no: ['Das Horn ist reif.', 'Das Korn ist steif.'] },
+    { id: 'hegenau2', lvl: 1, ok: 'Das Korn ist reif.', no: ['Das Horn ist reif.', 'Das Korn ist rief.'] },
     { id: 'hegenau3', lvl: 1, ok: 'Wir binden einen Kranz.', no: ['Wir binden einen Tanz.', 'Wir binden einen Kran.'] },
     { id: 'hegenau4', lvl: 1, ok: 'Die Maus frisst Korn.', no: ['Die Maus frisst Zorn.', 'Die Maus misst Korn.'] },
     { id: 'hegenau5', lvl: 1, ok: 'Das Brot ist frisch.', no: ['Das Boot ist frisch.', 'Das Brot ist Fisch.'] },
     { id: 'hegenau6', lvl: 1, ok: 'Der Hahn sitzt auf dem Dach.', no: ['Der Hahn sitzt auf dem Bach.', 'Der Zahn sitzt auf dem Dach.'] },
-    { id: 'hegenau7', lvl: 1, ok: 'Wir danken für die Ernte.', no: ['Wir tanken für die Ernte.', 'Wir danken für die Rente.'] },
+    { id: 'hegenau7', lvl: 1, ok: 'Wir danken für die Ernte.', no: ['Wir danken für die Ernde.', 'Wir dunken für die Ernte.'] },
     { id: 'hegenau8', lvl: 1, ok: 'Das Heu liegt im Stall.', no: ['Das Heu liegt im Ball.', 'Das Beu liegt im Stall.'] },
     { id: 'hegenau9', lvl: 2, ok: 'Der Bauer bindet die Garben.', no: ['Der Bauer bindet die Farben.', 'Der Bauer bindet die Narben.'] },
     { id: 'hegenau10', lvl: 2, ok: 'In der Scheune riecht es nach Stroh.', no: ['In der Scheune reicht es nach Stroh.', 'In der Scheune riecht es nach Stoh.'] },
@@ -785,14 +785,14 @@
     { id: 'hepaare6', lvl: 1, kind: 'gegenteil', pairs: [['nass', 'trocken'], ['hell', 'dunkel'], ['warm', 'kalt']] },
     { id: 'hepaare7', lvl: 2, kind: 'gegenteil', pairs: [['kommen', 'gehen'], ['oben', 'unten'], ['früh', 'spät'], ['viel', 'wenig']] },
     { id: 'hepaare8', lvl: 2, kind: 'reim', pairs: [['Flügel', 'Hügel'], ['Wiese', 'Riese'], ['Schnabel', 'Gabel'], ['Feder', 'Leder']] },
-    { id: 'hepaare9', lvl: 2, kind: 'bild', pairs: [['Pilz', '🍄'], ['Kastanie', '🌰'], ['Kürbis', '🎃'], ['Maiskolben', '🌽'], ['Ahornblatt', '🍁']] },
+    { id: 'hepaare9', lvl: 2, kind: 'bild', pairs: [['Pilz', '🍄'], ['Kastanie', '🌰'], ['Kürbis', '🎃'], ['Maiskolben', '🌽'], ['A|horn|blatt', '🍁']] },
     { id: 'hepaare10', lvl: 2, kind: 'gegenteil', pairs: [['fliegen', 'landen'], ['laut', 'still'], ['nah', 'fern'], ['zuerst', 'zuletzt']] },
     { id: 'hepaare11', lvl: 2, kind: 'reim', pairs: [['Zug', 'Flug'], ['Keil', 'Seil'], ['See', 'Klee'], ['Feld', 'Zelt']] },
     { id: 'hepaare12', lvl: 3, kind: 'gegenteil', pairs: [['Abschied', 'Wiedersehen'], ['Süden', 'Norden'], ['Herbst', 'Frühling'], ['ruhig', 'unruhig'], ['müde', 'munter']] },
-    { id: 'hepaare13', lvl: 3, kind: 'reim', pairs: [['rasten', 'Kasten'], ['Schwingen', 'singen'], ['Himmel', 'Schimmel'], ['Nebel', 'Säbel'], ['Wiese', 'Brise']] },
+    { id: 'hepaare13', lvl: 3, kind: 'reim', pairs: [['rasten', 'Kasten'], ['Schwingen', 'singen'], ['Himmel', 'Schimmel'], ['Nebel', 'Hebel'], ['Wiese', 'Brise']] },
     { id: 'hepaare14', lvl: 3, kind: 'bild', pairs: [['Laterne', '🏮'], ['Drachen', '🪁'], ['Igel', '🦔'], ['Eichhörnchen', '🐿️'], ['Kartoffel', '🥔']] },
     { id: 'hepaare15', lvl: 3, kind: 'gegenteil', pairs: [['zusammen', 'allein'], ['schnell', 'langsam'], ['mutig', 'ängstlich'], ['voll', 'leer'], ['vorne', 'hinten']] },
-    { id: 'hepaare16', lvl: 3, kind: 'gegenteil', pairs: [['säen', 'ernten'], ['blühen', 'welken'], ['aufwachen', 'einschlafen'], ['Anfang', 'Ende'], ['kahl', 'belaubt']] }
+    { id: 'hepaare16', lvl: 3, kind: 'gegenteil', pairs: [['säen', 'ernten'], ['blühen', 'welken'], ['aufwachen', 'ein|schla|fen'], ['Anfang', 'Ende'], ['kahl', 'belaubt']] }
   ]);
 
   /* ===== Kranichwiese: Satzpuzzle ===== */
@@ -852,11 +852,11 @@
   add('raetsel', 'he_pilz', [
     { id: 'heraetsel1', lvl: 1, lines: ['Ich habe einen Hut.', 'Ich habe einen Stiel.', 'Ich wachse im Wald.'], opts: [{ t: 'Pilz', e: '🍄' }, { t: 'Baum', e: '🌳' }, { t: 'Igel', e: '🦔' }], ok: 0 },
     { id: 'heraetsel2', lvl: 1, lines: ['Ich habe Stacheln.', 'Ich schlafe im Winter.'], opts: [{ t: 'Igel', e: '🦔' }, { t: 'Kastanie', e: '🌰' }, { t: 'Maus', e: '🐁' }], ok: 0 },
-    { id: 'heraetsel3', lvl: 1, lines: ['Ich trage mein Haus.', 'Ich bin langsam.'], opts: [{ t: 'Schnecke', e: '🐌' }, { t: 'Käfer', e: '🐞' }, { t: 'Frosch', e: '🐸' }], ok: 0 },
+    { id: 'heraetsel3', lvl: 1, lines: ['Ich trage mein Haus.', 'Ich krieche durch das Moos.'], opts: [{ t: 'Schnecke', e: '🐌' }, { t: 'Käfer', e: '🐞' }, { t: 'Frosch', e: '🐸' }], ok: 0 },
     { id: 'heraetsel4', lvl: 1, lines: ['Ich bin braun und glatt.', 'Ich falle vom Baum.', 'Kinder sammeln mich gern.'], opts: [{ t: 'Kastanie', e: '🌰' }, { t: 'Apfel', e: '🍎' }, { t: 'Pilz', e: '🍄' }], ok: 0 },
     { id: 'heraetsel5', lvl: 1, lines: ['Ich rufe in der Nacht.', 'Ich habe große Augen.'], opts: [{ t: 'Eule', e: '🦉' }, { t: 'Hahn', e: '🐓' }, { t: 'Fuchs', e: '🦊' }], ok: 0 },
     { id: 'heraetsel6', lvl: 2, lines: ['Ich bin rot mit weißen Punkten.', 'Ich sehe schön aus.', 'Aber essen darf man mich nicht.'], opts: [{ t: 'Fliegenpilz', e: '🍄' }, { t: 'Marienkäfer', e: '🐞' }, { t: 'Erdbeere', e: '🍓' }], ok: 0 },
-    { id: 'heraetsel7', lvl: 2, lines: ['Ich klopfe an den Baum.', 'Ich suche Käfer unter der Rinde.', 'Ich bin ein Vogel.'], opts: [{ t: 'Specht', e: '🐦' }, { t: 'Eichhörnchen', e: '🐿️' }, { t: 'Igel', e: '🦔' }], ok: 0 },
+    { id: 'heraetsel7', lvl: 2, lines: ['Ich trommle mit dem Schnabel.', 'Ich wohne in einer Baumhöhle.', 'Auf meinem Kopf leuchtet etwas Rot.'], opts: [{ t: 'Specht', e: '🐦' }, { t: 'Eichhörnchen', e: '🐿️' }, { t: 'Igel', e: '🦔' }], ok: 0 },
     { id: 'heraetsel8', lvl: 2, lines: ['Ich bin weich und grün.', 'Ich wachse auf Steinen und Baumstämmen.', 'Man kann gut auf mir sitzen.'], opts: [{ t: 'Moos', e: '🌿' }, { t: 'Pilz', e: '🍄' }, { t: 'Zapfen', e: '🌲' }], ok: 0 },
     { id: 'heraetsel9', lvl: 2, lines: ['Ich habe ein rotes Fell und einen buschigen Schwanz.', 'Ich wohne in einem Bau unter der Erde.', 'Ich bin sehr schlau.'], opts: [{ t: 'Fuchs', e: '🦊' }, { t: 'Eichhörnchen', e: '🐿️' }, { t: 'Hund', e: '🐕' }], ok: 0 },
     { id: 'heraetsel10', lvl: 2, lines: ['Ich hänge an der Fichte.', 'Ich bin braun und habe viele Schuppen.', 'In mir stecken Samen.'], opts: [{ t: 'Zapfen', e: '🌲' }, { t: 'Kastanie', e: '🌰' }, { t: 'Pilz', e: '🍄' }], ok: 0 },
@@ -911,7 +911,7 @@
     { id: 'heluecke1', lvl: 1, s: 'Im Wald wächst ein _.', ok: 'Pilz', no: ['Pelz', 'Filz'] },
     { id: 'heluecke2', lvl: 1, s: 'Der Pilz hat einen _.', ok: 'Hut', no: ['Hund', 'Hof'] },
     { id: 'heluecke3', lvl: 1, s: 'Die Schnecke ist _.', ok: 'langsam', no: ['schnell', 'laut'] },
-    { id: 'heluecke4', lvl: 1, s: 'Das Moos ist _.', ok: 'weich', no: ['Weg', 'weiß'] },
+    { id: 'heluecke4', lvl: 1, s: 'Das Moos ist _.', ok: 'weich', no: ['Weg', 'Weile'] },
     { id: 'heluecke5', lvl: 1, s: 'Ein Igel hat _.', ok: 'Stacheln', no: ['Federn', 'Flossen'] },
     { id: 'heluecke6', lvl: 1, s: 'Die Eule ruft in der _.', ok: 'Nacht', no: ['Nase', 'Nadel'] },
     { id: 'heluecke7', lvl: 1, s: 'Der Fuchs ist _.', ok: 'rot', no: ['rund', 'Brot'] },
@@ -1014,11 +1014,11 @@
     { id: 'hebild25', lvl: 1, s: 'Die Laterne leuchtet.', opts: ['🏮', '🧺', '🍂'], ok: 0 },
     { id: 'hebild26', lvl: 1, s: 'Der Mond scheint.', opts: ['🌙', '☀️', '🌧️'], ok: 0 },
     { id: 'hebild27', lvl: 1, s: 'Ein Stern ist am Himmel.', opts: ['⭐', '☁️', '🌈'], ok: 0 },
-    { id: 'hebild28', lvl: 1, s: 'Die Kerze brennt.', opts: ['🕯️', '🧤', '🍎'], ok: 0 },
+    { id: 'hebild28', lvl: 1, s: 'Eine Kerze brennt im Glas.', opts: ['🕯️', '🧤', '🍎'], ok: 0 },
     { id: 'hebild29', lvl: 1, s: 'Ich trage einen Mantel.', opts: ['🧥', '🧤', '👒'], ok: 0 },
     { id: 'hebild30', lvl: 1, s: 'Das Pferd läuft.', opts: ['🐎', '🐄', '🐑'], ok: 0 },
     { id: 'hebild31', lvl: 1, s: 'Es ist Nacht.', opts: ['🌙⭐', '☀️🌳', '🌈🌳'], ok: 0 },
-    { id: 'hebild32', lvl: 1, s: 'Wir singen ein Lied.', opts: ['🎶', '📖', '🍞'], ok: 0 },
+    { id: 'hebild32', lvl: 1, s: 'Wir singen zusammen.', opts: ['🎶', '📖', '🍞'], ok: 0 },
     { id: 'hebild33', lvl: 2, s: 'Der Reiter reitet durch die Nacht.', opts: ['🏇🌙', '🏇☀️', '🚶🌙'], ok: 0 },
     { id: 'hebild34', lvl: 2, s: 'Zwei Kinder teilen einen Apfel.', opts: ['🧒🍎🧒', '🧒🍐🧒', '🧒🍎'], ok: 0 },
     { id: 'hebild35', lvl: 2, s: 'Am Himmel stehen Mond und Sterne.', opts: ['🌙⭐⭐', '☀️☁️', '🌧️☁️'], ok: 0 },
