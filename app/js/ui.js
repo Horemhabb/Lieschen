@@ -18,7 +18,10 @@
   function companionSvg(stage, mood) {
     var c = S().companion;
     if (!c || !L.art || !L.art.companion) return '';
-    return L.art.companion(c.kind, c.color, stage || L.store.stage(), { mood: mood || 'happy' });
+    var svg = L.art.companion(c.kind, c.color, stage || L.store.stage(), { mood: mood || 'happy' });
+    // companionWear(kind, stage) -> SVG-Teil im Koordinatensystem des Begleiters (z. B. Jahreszeiten-Kleidung)
+    var wear = hook('companionWear', c.kind, stage || L.store.stage()).join('');
+    return wear ? svg.replace(/<\/svg>\s*$/, wear + '</svg>') : svg;
   }
   var COLORS_BASE = { krapp: 'var(--krapp)', wiese: 'var(--wiese-dunkel)', sonne: 'var(--sonne-dunkel)', erde: 'var(--erde)', indigo: 'var(--indigo)', lavendel: 'var(--lavendel, #8a7cb0)' };
   // unbekannte Farbnamen (neue Orte) werden direkt als CSS-Farbe benutzt
