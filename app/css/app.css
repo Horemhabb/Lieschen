@@ -1,31 +1,60 @@
 /* Lieschen – Gestaltung.
  * Layout: ruhige Aquarell-Landschaft, eine zentrale Spalte, große Tippflächen, viel Luft.
  * Bewusst nur ein helles Thema (Aquarellpapier), alle Farben explizit gesetzt.
+ * Jahreskreis (Dez. 2026): gedämpfte Pflanzenfarben, Papierkorn, feine Doppellinien wie alte Buchtafeln,
+ * EB Garamond für Überschriften. Farben/Rahmen als CSS-Variablen in :root – bitte die benutzen.
  */
 @font-face { font-family: 'Andika'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/andika-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Andika'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/andika-latin-700-normal.woff2) format('woff2'); }
+/* EB Garamond (SIL OFL 1.1, fonts/OFL-EBGaramond.txt): Antiqua für Überschriften */
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/eb-garamond-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/eb-garamond-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); }
 
 :root {
-  --papier: #f8f4ea;
-  --papier-2: #f1ebdc;
-  --papier-3: #e4dbc6;
-  --blatt: #fffdf7;
-  --tinte: #33382c;
-  --tinte-2: #66674f;
-  --wiese: #7da25f;
-  --wiese-dunkel: #4c7639;
-  --wiese-hell: #e4edd6;
-  --himmel: #9cc3dd;
-  --himmel-hell: #e4eff6;
-  --sonne: #f0c35a;
-  --sonne-dunkel: #a87a12;
-  --sonne-hell: #fbefcd;
-  --krapp: #b9533a;
-  --krapp-hell: #f6dfd6;
-  --indigo: #3d5a9e;
-  --erde: #8f6440;
+  /* Papier */
+  --papier: #f3ede0;
+  --papier-2: #e9e1cf;
+  --papier-3: #d8ccb2;
+  --blatt: #fbf8f0;
+  /* Tinte (Eisengallus, Sepia) */
+  --tinte: #2f2e27;
+  --tinte-2: #625d50;
+  --linie: rgba(70, 54, 34, .42);        /* feine Tuschlinie */
+  --linie-zart: rgba(70, 54, 34, .2);
+  /* Pflanzenfarben */
+  --krapp: #a4503a;  --krapp-hell: #f0dccf;  --krapp-dunkel: #7a3727;  --rose: #c48f86;
+  --waid: #4a5d80;   --waid-hell: #dfe3ea;
+  --indigo: #3f5279;
+  --reseda: #b0a24c; --reseda-hell: #efe9c8;
+  --ocker: #b88a3e;  --ocker-hell: #f1e3c3;
+  --walnuss: #5b4431; --erde: #86684a;
+  --moos: #55683d;   --moos-hell: #e3e6d0;
+  --lavendel: #8a7fa3;
+  /* bisherige Namen (werden überall benutzt), jetzt gedämpft */
+  --wiese: #8b9a64;
+  --wiese-dunkel: #55683d;
+  --wiese-hell: #e5e6d1;
+  --himmel: #a3b6c4;
+  --himmel-hell: #e6eaeb;
+  --sonne: #d6b064;
+  --sonne-dunkel: #87661f;
+  --sonne-hell: #f2e6c6;
+  /* Jahreszeiten */
+  --fruehling: #9aab6a; --sommer: #c9a04a; --herbst: #ad5f3d; --winter: #6c7f9a;
+  /* Schrift: Andika für alles, was gelesen wird; eine Antiqua für Überschriften */
   --font: 'Andika', 'Atkinson Hyperlegible', 'Trebuchet MS', system-ui, sans-serif;
-  --shadow: 0 2px 0 rgba(90, 76, 40, .10), 0 10px 26px rgba(90, 76, 40, .09);
+  --font-titel: 'EB Garamond', Garamond, 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  /* Licht und Rahmen */
+  --shadow: 0 1px 1px rgba(70, 54, 34, .07), 0 6px 18px rgba(70, 54, 34, .10);
+  --schatten-tief: 0 2px 3px rgba(60, 46, 28, .10), 0 16px 40px rgba(60, 46, 28, .18);
+  --rahmen: inset 0 0 0 1px var(--linie), inset 0 0 0 4px var(--blatt), inset 0 0 0 5px var(--linie-zart);   /* Buchtafel: Doppellinie innen */
+  --radius: 14px;
+  --radius-gross: 20px;
+  /* Papierstruktur (einmal gerastert, als Hintergrund wiederverwendbar) */
+  --korn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .27 0 0 0 0 .17 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23k)'/%3E%3C/svg%3E");
+  --wolken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .28 0 .5 0 0 -.18'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23w)'/%3E%3C/svg%3E");
+  --zier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cg fill='none' stroke='%235b4431' stroke-width='1' stroke-linecap='round' opacity='.6'%3E%3Cpath d='M4 7h56M100 7h56'/%3E%3Cpath d='M60 7c6-6 12-6 14 0c2 6 8 6 12 0c-4-6-10-6-12 0c-2 6-8 6-14 0z'/%3E%3C/g%3E%3Ccircle cx='80' cy='7' r='2' fill='%23a4503a' opacity='.7'/%3E%3Ccircle cx='4' cy='7' r='1.4' fill='%235b4431' opacity='.5'/%3E%3Ccircle cx='156' cy='7' r='1.4' fill='%235b4431' opacity='.5'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -506,3 +535,284 @@ input[type="range"] { min-height: 44px; }
   .greet-actions .btn { padding: 0 12px; font-size: 17px; max-width: 100%; white-space: normal; }
   .sheet-tab { padding: 8px 12px; font-size: .95rem; }
 }
+
+/* ======================================================================
+   Jahreskreis: neues Aussehen (idyllisch-romantisch, Ursprung erkennbar)
+   Papier mit Korn, feine Tuschlinien, Doppelrahmen wie alte Buchtafeln, Antiqua-Überschriften.
+   Leistung: keine CSS-Filter, keine Mischmodi; Papierstruktur ist ein einmal gerastertes Bild.
+   ====================================================================== */
+body {
+  background-color: var(--papier);
+  background-image:
+    var(--korn),
+    radial-gradient(ellipse 75% 45% at 6% -4%, rgba(163, 182, 196, .30), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 85% 30%, rgba(214, 176, 100, .10), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 20% 70%, rgba(196, 143, 134, .08), transparent 70%),
+    radial-gradient(ellipse 70% 55% at 104% 104%, rgba(139, 154, 100, .20), transparent 70%),
+    radial-gradient(ellipse 130% 95% at 50% 38%, transparent 62%, rgba(110, 84, 50, .10));
+  background-size: 180px 180px, auto, auto, auto, auto, auto;
+}
+::selection { background: var(--ocker-hell); }
+:focus-visible { outline: 3px solid var(--waid); outline-offset: 3px; }
+
+/* ---------- Schrift ---------- */
+h1, h2, .brand, .title-big, .book-part, .rad-title, .end-card h3, .pin-name, .wi-card h2, .wi-vhead h3, .modal h2 {
+  font-family: var(--font-titel); font-weight: 600; letter-spacing: .005em; font-variant-ligatures: common-ligatures;
+}
+h1 { font-size: clamp(34px, 7vw, 50px); line-height: 1.08; color: var(--walnuss); }
+h2 { font-size: 29px; line-height: 1.15; color: var(--walnuss); }
+h3 { color: var(--walnuss); }
+.end-card h3 { font-size: 24px; line-height: 1.15; margin-bottom: 4px; }
+/* Zierlinie unter großen Überschriften */
+.place-info h1::after, .end-top h1::after, .book > h1::after, .rest h1::after, .story h1::after, .rad-title::after {
+  content: ''; display: block; width: 150px; height: 14px; margin: 8px 0 2px; background: var(--zier) no-repeat left center / contain;
+}
+.rest h1::after, .story h1::after, .rad-title::after { margin-left: auto; margin-right: auto; background-position: center; }
+.lead { color: var(--tinte); }
+
+/* ---------- Knöpfe: Papier mit feiner Doppellinie ---------- */
+.btn {
+  border-radius: 13px 12px 14px 11px; border: 1px solid var(--linie);
+  background: linear-gradient(180deg, #fdfbf5, #f3ecdd);
+  box-shadow: inset 0 0 0 3px rgba(253, 251, 245, .9), inset 0 0 0 4px var(--linie-zart), var(--shadow);
+}
+.btn.primary {
+  background: linear-gradient(180deg, #627846, #4d6036); border-color: #3c4b2a; color: #fbf8ef;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 230, .22), inset 0 0 0 3px rgba(77, 96, 54, 0), inset 0 0 0 4px rgba(251, 248, 239, .22), var(--shadow);
+}
+.btn.primary:hover { background: linear-gradient(180deg, #5a6f40, #465831); }
+.btn.soft:hover { background: linear-gradient(180deg, #fbf7ee, #eee5d2); }
+.btn.danger { color: var(--krapp); border-color: rgba(164, 80, 58, .45); }
+.icon-btn {
+  border: 1px solid var(--linie); background: linear-gradient(180deg, #fdfbf5, #f3ecdd); color: var(--walnuss);
+  box-shadow: inset 0 0 0 3px rgba(253, 251, 245, .9), inset 0 0 0 4px var(--linie-zart), var(--shadow);
+}
+.icon-btn[aria-pressed="true"] { background: var(--ocker-hell); border-color: var(--ocker); }
+.ear-mini, .ear { border: 1px solid var(--linie); background: radial-gradient(circle at 40% 35%, #fbf3da, var(--sonne-hell)); color: var(--walnuss);
+  box-shadow: inset 0 0 0 3px rgba(251, 243, 218, .7), inset 0 0 0 4px var(--linie-zart), var(--shadow); }
+.dot-new { background: var(--krapp); border-color: var(--blatt); }
+.chip-btn { background: var(--ocker-hell); border: 1px solid var(--linie-zart); }
+.link { color: var(--tinte-2); }
+
+/* ---------- Flächen: Buchtafel-Rahmen ---------- */
+.card, .tile, .sent, .level, .choice, .chapter-btn, .wi-rate-btn, .wi-ans {
+  border-width: 1.5px; border-color: var(--linie-zart);
+  box-shadow: inset 0 0 0 3px var(--blatt), inset 0 0 0 4px rgba(70, 54, 34, .1), var(--shadow);
+}
+.card, .tile, .sent, .choice { border-radius: 16px 14px 17px 13px; }
+.level, .chapter-btn { border-radius: 14px 12px 15px 11px; }
+.greet-bubble, .bubble, .end-card, .wi-card, .wi-vcard, .kpi {
+  border: 1px solid var(--linie-zart); border-radius: 16px 14px 17px 13px;
+  box-shadow: inset 0 0 0 3px var(--blatt), inset 0 0 0 4px rgba(70, 54, 34, .1), var(--shadow);
+}
+.bubble.good { background: var(--moos-hell); }
+.bubble.soft { background: var(--sonne-hell); }
+.end-card.outdoor { background: var(--moos-hell); box-shadow: inset 0 0 0 3px var(--moos-hell), inset 0 0 0 4px rgba(70, 54, 34, .1), var(--shadow); }
+.end-card-icon, .ch-nr { background: transparent; border: 1px solid var(--linie); box-shadow: inset 0 0 0 3px var(--blatt), inset 0 0 0 4px var(--linie-zart); color: var(--walnuss); }
+.end-card-icon { background: var(--sonne-hell); }
+.end-card-art { border-radius: 50%; box-shadow: 0 0 0 1px var(--linie), 0 0 0 4px var(--blatt), 0 0 0 5px var(--linie-zart); }
+.right { background: var(--moos-hell) !important; }
+.glow { box-shadow: 0 0 0 4px rgba(214, 176, 100, .85), var(--shadow); animation: glow 2.4s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 4px rgba(214, 176, 100, .85), var(--shadow); } 50% { box-shadow: 0 0 0 8px rgba(214, 176, 100, .4), var(--shadow); } }
+mark { background: var(--ocker-hell); box-shadow: inset 0 -3px 0 var(--sonne); }
+.syl-on .w .s:nth-child(odd), .w.syl-show .s:nth-child(odd) { color: var(--waid); }
+
+/* ---------- Erster Start ---------- */
+.onboard .lead { color: var(--tinte-2); }
+.onb-art svg { border-radius: 50%; box-shadow: 0 0 0 1px var(--linie), 0 0 0 8px var(--blatt), 0 0 0 9px var(--linie-zart), var(--schatten-tief); }
+.title-big { font-size: clamp(60px, 15vw, 96px); color: var(--moos); font-weight: 600; letter-spacing: .01em; margin: 22px 0 0; }
+.title-big::after { content: ''; display: block; width: 180px; height: 16px; margin: 2px auto 10px; background: var(--zier) no-repeat center / contain; }
+.choice { background: var(--blatt); }
+.choice:hover { border-color: var(--ocker); }
+.choice-l { font-family: var(--font-titel); font-weight: 600; font-size: 1.25em; color: var(--walnuss); }
+.swatch { border: 2px solid var(--blatt); box-shadow: 0 0 0 1px var(--linie); }
+#name-in { border: 1.5px solid var(--linie); border-radius: 12px; box-shadow: inset 0 1px 3px rgba(70, 54, 34, .1); }
+#name-in:focus { border-color: var(--moos); }
+
+/* ---------- Karte ---------- */
+.brand { color: var(--moos); font-size: 34px; letter-spacing: .01em; }
+.chip { border: 1px solid var(--linie-zart); background: rgba(251, 248, 240, .85); box-shadow: none; }
+.chip svg { color: var(--ocker); }
+.greet-av svg { filter: none; }
+.map {
+  border-radius: 3px; background: var(--papier-2);
+  box-shadow: 0 0 0 1px var(--linie), 0 0 0 7px #f8f3e7, 0 0 0 8px var(--linie-zart), var(--schatten-tief);
+  margin: 9px 0 12px;
+}
+/* Papierkorn, Licht von oben und Vignette über dem Bild (eine Ebene, kein Filter) */
+.map::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    var(--korn),
+    linear-gradient(180deg, rgba(255, 246, 220, .22), rgba(255, 246, 220, 0) 30%),
+    radial-gradient(ellipse 78% 70% at 50% 46%, rgba(90, 70, 42, 0) 58%, rgba(90, 70, 42, .26) 100%);
+  background-size: 180px 180px, auto, auto;
+}
+.map-companion { z-index: 2; }
+.pin { z-index: 3; }
+.map-walk path { stroke: var(--ocker); stroke-width: 9; opacity: .55; }
+.pin-art {
+  position: relative; border: 0; border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--linie), 0 0 0 5px #f8f3e7, 0 0 0 6px var(--linie-zart), 0 8px 18px rgba(60, 46, 28, .24);
+}
+.pin-name {
+  font-size: clamp(15px, 2.9vw, 21px); line-height: 1.25; padding: 1px 12px 2px; color: var(--walnuss);
+  background: #f8f3e7; border: 1px solid var(--linie-zart); border-radius: 4px; box-shadow: 0 2px 6px rgba(60, 46, 28, .12);
+}
+.pin-stamps, .pin-lock { background: #f8f3e7; border: 1px solid var(--linie-zart); }
+.pin.locked .pin-art { filter: none; }
+.pin.locked .pin-art::after { content: ''; position: absolute; inset: 0; background: rgba(240, 233, 218, .58); }
+.pin.locked .pin-name { color: var(--tinte-2); }
+.pin.suggest::before { border-radius: 50%; box-shadow: 0 0 0 10px rgba(214, 176, 100, .5); animation-duration: 4s; }
+.map-companion { animation-duration: 4.5s; }
+
+/* Kartenblatt-Knopf (öffnet das Jahresrad) */
+.sheet-nav { display: flex; justify-content: center; width: 100%; }
+.rad-btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; max-width: 100%;
+  padding: 4px 14px 4px 6px; cursor: pointer;
+  font-family: var(--font-titel); font-size: 23px; font-weight: 600; line-height: 1.1; color: var(--walnuss);
+  border: 1px solid var(--linie); border-radius: 999px;
+  background: linear-gradient(180deg, #fdfbf5, #f3ecdd);
+  box-shadow: inset 0 0 0 3px rgba(253, 251, 245, .9), inset 0 0 0 4px var(--linie-zart), var(--shadow);
+}
+.rad-btn:active { transform: scale(.98); }
+.rad-btn-icon { width: 42px; height: 42px; flex: none; }
+.rad-btn-icon svg { width: 100%; height: 100%; }
+.rad-btn-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rad-btn-more { display: flex; color: var(--tinte-2); }
+.rad-btn-more svg { width: 20px; height: 20px; }
+@media (min-width: 900px) {
+  .sheet-nav + .map { width: min(100%, 660px, calc((100vh - 170px) * .6667)) !important; }
+}
+@supports (height: 100dvh) { @media (min-width: 900px) { .sheet-nav + .map { width: min(100%, 660px, calc((100dvh - 170px) * .6667)) !important; } } }
+
+/* Jahresrad (Dialog) */
+.modal.rad-modal { max-width: 580px; padding: 18px 16px 16px; }
+.rad-title { margin: 4px 0 6px; font-size: 32px; }
+.rad { position: relative; width: min(100%, 500px, 64vh); aspect-ratio: 1; margin: 4px auto 0; }
+@supports not (aspect-ratio: 1) { .rad { height: min(86vw, 500px, 64vh); } }
+.rad-art, .rad-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rad-center { position: absolute; left: 50%; top: 50%; width: 44%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rad-sheet {
+  font: inherit; font-family: var(--font-titel); font-weight: 600; font-size: clamp(15px, 3.8vw, 20px); line-height: 1.05; color: var(--tinte);
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-align: center;
+  min-height: 44px; min-width: 44px; padding: 3px 10px 4px; cursor: pointer;
+  background: rgba(251, 248, 240, .94); border: 1px solid var(--linie); border-radius: 11px;
+  box-shadow: inset 0 0 0 2px rgba(251, 248, 240, .9), inset 0 0 0 3px var(--linie-zart), 0 3px 8px rgba(60, 46, 28, .14);
+}
+.rad-mid { width: 100%; }
+.rad-ring { position: absolute; transform: translate(-50%, -50%); max-width: 31%; }
+.rad-sheet.on { background: var(--moos); color: #fbf8ef; border-color: #3c4b2a; box-shadow: inset 0 0 0 2px var(--moos), inset 0 0 0 3px rgba(251, 248, 239, .3), 0 3px 8px rgba(60, 46, 28, .2); }
+.rad-now:not(.locked):not(.on) { border-color: #b08a3a; box-shadow: 0 0 0 3px rgba(214, 176, 100, .45), 0 3px 8px rgba(60, 46, 28, .14); }
+.rad-sheet.locked { color: var(--tinte-2); background: rgba(251, 248, 240, .55); border-style: dashed; box-shadow: none; font-weight: 500; }
+.rad-lock { display: flex; opacity: .7; }
+.rad-lock svg { width: 14px; height: 14px; }
+.rad-hint { margin: 8px 0 0; font-family: var(--font-titel); font-style: italic; font-size: 21px; color: var(--tinte-2); }
+.rad-sheet.shake { animation: shakeRad .4s ease; }
+@keyframes shakeRad { 0%, 100% { translate: 0; } 25% { translate: -6px 0; } 50% { translate: 5px 0; } 75% { translate: -3px 0; } }
+
+/* ---------- Ort ---------- */
+.place-art {
+  position: relative; border-radius: 4px; background: var(--blatt);
+  box-shadow: 0 0 0 1px var(--linie), 0 0 0 7px #f8f3e7, 0 0 0 8px var(--linie-zart), var(--schatten-tief);
+  margin: 8px;
+}
+.place-art::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: var(--korn), radial-gradient(ellipse 80% 75% at 50% 45%, rgba(90, 70, 42, 0) 60%, rgba(90, 70, 42, .22) 100%);
+  background-size: 180px 180px, auto;
+}
+.level.on { border-color: var(--moos); background: var(--moos-hell); box-shadow: inset 0 0 0 3px var(--moos-hell), inset 0 0 0 4px rgba(85, 104, 61, .35), var(--shadow); }
+.level-l { font-size: 17px; }
+.stars { color: var(--ocker); }
+.level-tip { background: var(--ocker-hell); border: 1px solid var(--linie-zart); color: var(--walnuss); font-weight: 700; }
+.stampcard { padding-top: 6px; border-top: 1px solid var(--linie-zart); }
+.stampcard h2 { margin-top: 16px; }
+.stamp-slot { border: 1px dashed var(--linie); background: radial-gradient(circle, rgba(251, 248, 240, .7), rgba(251, 248, 240, 0) 70%); }
+.stamp-slot i { color: var(--ocker); }
+
+/* ---------- Runde ---------- */
+.dots li { width: 12px; height: 12px; background: transparent; border: 1px solid var(--linie); }
+.dots li.done { background: var(--sonne); border-color: var(--ocker); }
+.dots li.now { background: var(--moos); border-color: var(--moos); transform: scale(1.3); }
+.instr p { color: var(--tinte); }
+.round .stage { position: relative; }
+.basket-label { color: var(--walnuss); font-family: var(--font); }
+.basket.over { border-color: var(--ocker); background: var(--ocker-hell); }
+.basket-words span { border: 1px solid var(--linie-zart); }
+.pic { background: radial-gradient(circle at 40% 35%, #fbf3dc, var(--himmel-hell) 75%); box-shadow: 0 0 0 1px var(--linie-zart), 0 0 0 5px rgba(251, 248, 240, .8), 0 0 0 6px var(--linie-zart); }
+.slot { border: 2px dashed var(--erde); border-radius: 10px; background: var(--papier-2); }
+.slot.filled { color: var(--waid); background: var(--ocker-hell); }
+.rf-btn { border-width: 1.5px; border-radius: 16px 14px 17px 13px; }
+.rf-btn.yes { background: var(--moos-hell); border-color: rgba(85, 104, 61, .55); color: var(--moos); box-shadow: inset 0 0 0 3px var(--moos-hell), inset 0 0 0 4px rgba(85, 104, 61, .3), var(--shadow); }
+.rf-btn.no { background: var(--krapp-hell); border-color: rgba(164, 80, 58, .45); color: var(--krapp); box-shadow: inset 0 0 0 3px var(--krapp-hell), inset 0 0 0 4px rgba(164, 80, 58, .25), var(--shadow); }
+.sent .box { border: 2px solid var(--tinte-2); border-radius: 5px; }
+.sent.right .box { background: var(--moos); border-color: var(--moos); }
+mark.diff { background: var(--krapp-hell); box-shadow: inset 0 -3px 0 var(--krapp); }
+.struck .w { text-decoration-color: var(--krapp); text-decoration-thickness: 3px; }
+
+/* ---------- Rundenende ---------- */
+.stamp-big { filter: drop-shadow(0 1px 0 rgba(251, 248, 240, .6)); }
+.end-cards { gap: 16px; }
+
+/* ---------- Buch ---------- */
+.book-part { font-size: 27px; font-style: normal; margin-top: 28px; padding-bottom: 4px; border-bottom: 1px solid var(--linie-zart); max-width: 640px; }
+.chapter-btn.fresh { border-color: var(--ocker); }
+.ch-nr { font-family: var(--font-titel); font-weight: 600; font-size: 22px; background: var(--blatt); }
+.ch-new { background: var(--krapp); font-size: 14px; letter-spacing: .02em; }
+.soon { font-family: var(--font-titel); font-style: italic; font-size: 22px; }
+.story {
+  position: relative; border-radius: 4px; padding: 34px 30px 30px;
+  background: var(--blatt) var(--korn); background-size: 180px 180px;
+  box-shadow: inset 0 0 0 1px var(--linie), inset 0 0 0 7px var(--blatt), inset 0 0 0 8px var(--linie-zart), var(--schatten-tief);
+}
+.story h1 { text-align: center; font-size: clamp(32px, 6vw, 44px); }
+.ch-kicker { font-family: var(--font-titel); font-style: italic; text-transform: none; letter-spacing: .02em; font-size: 21px; text-align: center; color: var(--tinte-2); }
+.chunk.reading { background: var(--ocker-hell); }
+.reader-tip { font-family: var(--font-titel); font-style: italic; font-size: 19px; }
+
+/* ---------- Dialoge ---------- */
+.modal-back { background: rgba(47, 46, 39, .42); }
+.modal {
+  border-radius: 6px; background: var(--papier) var(--korn); background-size: 180px 180px;
+  box-shadow: inset 0 0 0 1px var(--linie), inset 0 0 0 6px var(--papier), inset 0 0 0 7px var(--linie-zart), 0 24px 60px rgba(40, 30, 20, .32);
+}
+.modal h2 { font-size: 30px; }
+.growth span { width: 14px; height: 14px; background: transparent; border: 1px solid var(--linie); }
+.growth .on { background: var(--sonne); border-color: var(--ocker); }
+.gate input { border: 1.5px solid var(--linie); border-radius: 12px; }
+
+/* ---------- Elternbereich ---------- */
+.parents h1 { font-size: clamp(32px, 6vw, 42px); }
+.tabs { border-bottom: 1px solid var(--linie); }
+.tab.on { background: var(--blatt); box-shadow: inset 0 1px 0 var(--linie-zart), inset 1px 0 0 var(--linie-zart), inset -1px 0 0 var(--linie-zart); }
+.table-scroll { border: 1px solid var(--linie-zart); box-shadow: none; }
+th, td { border-bottom: 1px solid var(--linie-zart); }
+.settings fieldset { border: 1px solid var(--linie); border-radius: 12px; }
+.settings legend { font-family: var(--font-titel); font-size: 22px; font-weight: 600; color: var(--walnuss); }
+select, input[type="text"] { border: 1.5px solid var(--linie-zart); border-radius: 10px; }
+.box-list li, .own-list li { border: 1px solid var(--linie-zart); }
+
+/* ---------- Ruhige Bewegung ---------- */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (max-width: 520px) {
+  .brand { font-size: 28px; }
+  .rad-btn { font-size: 20px; min-height: 48px; }
+  .rad-btn-icon { width: 36px; height: 36px; }
+  .story { padding: 26px 20px 22px; }
+  .map { margin: 9px 4px 12px; }
+  .place-art { margin: 7px 7px 4px; }
+}
+@media (max-width: 359px) { .rad-sheet { font-size: 14px; padding: 2px 6px; } }
+@media (max-width: 520px) {
+  .modal-back:has(.rad-modal) { padding-left: 6px; padding-right: 6px; }
+  .modal.rad-modal { padding: 14px 8px 12px; }
+  .rad-title { font-size: 28px; }
+  .rad-sheet { font-size: 14px; padding: 2px 6px 3px; border-radius: 9px; }
+  .rad-mid { font-size: 16px; }
+  .rad-ring { max-width: 33%; }
+  .rad-center { width: 46%; gap: 4px; }
+}
+@media (max-width: 520px) { .end-top h1::after { margin-left: auto; margin-right: auto; background-position: center; } }

@@ -18,11 +18,17 @@
   function companionSvg(stage, mood) {
     var c = S().companion;
     if (!c || !L.art || !L.art.companion) return '';
-    return L.art.companion(c.kind, c.color, stage || L.store.stage(), { mood: mood || 'happy' });
+    var svg = L.art.companion(c.kind, c.color, stage || L.store.stage(), { mood: mood || 'happy' });
+    // companionWear(kind, stage) -> SVG-Teil im Koordinatensystem des Begleiters (z. B. Jahreszeiten-Kleidung)
+    var wear = hook('companionWear', c.kind, stage || L.store.stage()).join('');
+    if (wear && L.art.muteAll) wear = L.art.muteAll(wear);   // Kleidung in denselben Pflanzenfarben
+    return wear ? svg.replace(/<\/svg>\s*$/, wear + '</svg>') : svg;
   }
   var COLORS_BASE = { krapp: 'var(--krapp)', wiese: 'var(--wiese-dunkel)', sonne: 'var(--sonne-dunkel)', erde: 'var(--erde)', indigo: 'var(--indigo)', lavendel: 'var(--lavendel, #8a7cb0)' };
   // unbekannte Farbnamen (neue Orte) werden direkt als CSS-Farbe benutzt
-  var COLORS = typeof Proxy === 'function' ? new Proxy(COLORS_BASE, { get: function (o, k) { return o[k] || k; } }) : COLORS_BASE;
+  // (Hex-Farben werden wie alle Bilder zu Pflanzenfarben gedämpft)
+  function muteCol(k) { return typeof k === 'string' && /^#[0-9a-fA-F]{6}$/.test(k) && L.art && L.art.mute ? L.art.mute(k) : k; }
+  var COLORS = typeof Proxy === 'function' ? new Proxy(COLORS_BASE, { get: function (o, k) { return o[k] || muteCol(k); } }) : COLORS_BASE;
 
   /* ---------- Erweiterungen (Winter, Jahreszeiten …) ----------
      Eine Erweiterung legt ein Objekt in L.ext ab. Mögliche Methoden:
@@ -188,7 +194,7 @@
       var cols = L.art.companionColors[pick.kind];
       screen('onboard', '<h1>Welche Farbe gefällt dir?</h1>' +
         '<div class="choose">' + cols.map(function (c) {
-          return '<button type="button" class="choice" data-c="' + c + '" aria-label="Farbe"><span class="choice-art">' + L.art.companion(pick.kind, c, 2, {}) + '</span><span class="swatch" style="background:' + c + '"></span></button>';
+          return '<button type="button" class="choice" data-c="' + c + '" aria-label="Farbe"><span class="choice-art">' + L.art.companion(pick.kind, c, 2, {}) + '</span><span class="swatch" style="background:' + muteCol(c) + '"></span></button>';
         }).join('') + '</div><button type="button" class="btn soft back">' + icon('zurueck') + '<span>Zurück</span></button>');
       L.speech.say('Welche Farbe gefällt dir?');
       qa('.choice').forEach(function (b) { b.addEventListener('click', function () { pick.color = b.dataset.c; stepName(); }); });
@@ -234,20 +240,38 @@
   }
   function unreadList() { return L.content.story.filter(function (c) { return L.store.chapterOpen(c) && !L.store.isRead(c); }); }
   function unreadChapters() { return unreadList().length; }
-  function sheetsOpen() { return L.content.sheets.filter(function (x) { return L.store.sheetOpen(x.id); }); }
+
+  function sheetById(id) { var r = null; L.content.sheets.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  function placesOnSheet(id) { return L.content.places.filter(function (p) { return (p.sheet || 'dorf') === id; }); }
+  // Bild eines Kartenblatts: eigene Kunst (L.art.sheets), sonst ein Aquarell-Ersatz in der Blattfarbe/Jahreszeit
+  // mit automatisch verteilten Punkten. Fehlt einem Ort ein Punkt, kommt er aus dem Ersatz.
+  function sheetArtFor(sheetId, places) {
+    var own = L.art && L.art.sheets && L.art.sheets[sheetId];
+    if (sheetId === 'dorf' && !own) own = { points: (L.art && L.art.mapPoints) || FALLBACK_POINTS, pathD: L.art && L.art.mapPathD, background: L.art && L.art.mapBackground };
+    var ids = places.slice().sort(function (a, b) { return (a.unlock || 0) - (b.unlock || 0); }).map(function (p) { return p.id; });
+    var fb = L.art && L.art.sheetFallback ? L.art.sheetFallback(sheetById(sheetId), ids) : null;
+    if (!own) return fb || { points: {}, pathD: '', background: null };
+    var pts = own.points || {};
+    if (fb && ids.some(function (pid) { return !pts[pid]; })) {
+      var merged = {}; Object.keys(fb.points).forEach(function (k) { merged[k] = pts[k] || fb.points[k]; });
+      return { points: merged, pathD: own.pathD, background: own.background || fb.background };
+    }
+    return own.background ? own : { points: pts, pathD: own.pathD || (fb && fb.pathD), background: fb && fb.background };
+  }
 
   function renderMap(first, sheetId) {
     var s = S(), total = L.store.totalStamps();
     if (sheetId) { s.sheet = sheetId; L.store.save(); }
     sheetId = s.sheet || 'dorf';
-    if (!L.store.sheetOpen(sheetId) || !(L.art && L.art.sheets && L.art.sheets[sheetId])) sheetId = 'dorf';
-    var sheetArt = (L.art && L.art.sheets && L.art.sheets[sheetId]) || { points: (L.art && L.art.mapPoints) || FALLBACK_POINTS, pathD: L.art && L.art.mapPathD, background: L.art && L.art.mapBackground };
+    if (!sheetById(sheetId) || !L.store.sheetOpen(sheetId) || !placesOnSheet(sheetId).length) sheetId = 'dorf';
+    var places = placesOnSheet(sheetId);
+    var sheetArt = sheetArtFor(sheetId, places);
     var pts = sheetArt.points;
-    var places = L.content.places.filter(function (p) { return (p.sheet || 'dorf') === sheetId; });
+    var curSheet = sheetById(sheetId) || { id: 'dorf', name: 'Das Dorf' };
     var sug = suggestedPlace(sheetId);
     var openCount = places.filter(L.store.isOpen).length;
     var walked = places.length > 1 ? Math.round((openCount - 1) / (places.length - 1) * 100) : 100;
-    var tabs = sheetsOpen();
+    var showRad = L.content.sheets.length > 1;
     var unread = unreadChapters();
     var greeting = first ? 'Hallo! Ich bin ' + cname() + '. Komm, wir gehen zuerst ' + sug.to + '.'
       : (unread ? 'In deinem Buch wartet ein neues Kapitel. Oder gehen wir ' + sug.to + '?'
@@ -264,7 +288,7 @@
         '</button>';
     };
     var lastP = L.content.place(s.lastPlace);
-    var here = (lastP && (lastP.sheet || 'dorf') === sheetId && pts[s.lastPlace]) || pts[places[0].id];
+    var here = (lastP && (lastP.sheet || 'dorf') === sheetId && pts[s.lastPlace]) || pts[places[0].id] || FALLBACK_POINTS[places[0].id] || [500, 1330];
     var greet2 = hook('greeting', sheetId)[0];
     if (greet2 && !first) greeting = greet2;
 
@@ -283,10 +307,10 @@
           (unread ? '<button type="button" class="btn soft go-book">' + icon('buch') + '<span>Weiterlesen</span></button>' : '') + '</div></div>' +
         '</aside>' +
         '<div class="map-wrap">' +
-          (tabs.length > 1 ? '<nav class="sheet-tabs" aria-label="Kartenblätter">' + tabs.map(function (x) {
-            return '<button type="button" class="sheet-tab' + (x.id === sheetId ? ' on' : '') + '" data-s="' + x.id + '" aria-pressed="' + (x.id === sheetId) + '">' + esc(x.name) + '</button>';
-          }).join('') + '</nav>' : '') +
-          '<div class="map map-' + sheetId + '">' +
+          (showRad ? '<nav class="sheet-nav" aria-label="Kartenblätter"><button type="button" class="rad-btn" aria-haspopup="dialog" aria-label="Jahresrad öffnen. Jetzt: ' + esc(curSheet.name) + '">' +
+            '<span class="rad-btn-icon">' + (L.art && L.art.wheelMini ? L.art.wheelMini(L.store.season ? L.store.season() : '') : '') + '</span>' +
+            '<span class="rad-btn-name">' + esc(curSheet.name) + '</span><span class="rad-btn-more" aria-hidden="true">' + icon('karte') + '</span></button></nav>' : '') +
+          '<div class="map map-' + sheetId + (curSheet.season ? ' map-zeit-' + curSheet.season : '') + (sheetArt.auto ? ' map-auto' : '') + '"' + (curSheet.color && /^#[0-9a-fA-F]{6}$/.test(curSheet.color) ? ' style="--blattfarbe:' + muteCol(curSheet.color) + '"' : '') + '>' +
           '<div class="map-bg">' + (sheetArt.background ? sheetArt.background() : '') + '</div>' +
           hook('mapOverlay', sheetId).map(function (h) { return '<div class="map-season" aria-hidden="true">' + h + '</div>'; }).join('') +
           (sheetArt.pathD ? '<svg class="map-walk" viewBox="0 0 1000 1500" aria-hidden="true" preserveAspectRatio="none"><path d="' + sheetArt.pathD + '" pathLength="100" style="stroke-dasharray:' + walked + ' 100"/></svg>' : '') +
@@ -301,7 +325,8 @@
         var p = L.content.place(b.dataset.id);
         if (!L.store.isOpen(p)) {
           // ohne Zähler (Stempel-Countdown); Stempel zählen nur auf dem eigenen Kartenblatt
-          L.speech.say(p.name + ' ist noch zu. Lies weiter ' + ((p.sheet || 'dorf') === 'dorf' ? 'im Dorf' : 'im Tal') + ', dann öffnet sich der Weg dorthin.');
+          var where = (p.sheet || 'dorf') === 'dorf' ? 'im Dorf' : (p.sheet === 'tal' ? 'im Tal' : 'auf diesem Blatt');
+          L.speech.say(p.name + ' ist noch zu. Lies weiter ' + where + ', dann öffnet sich der Weg dorthin.');
           b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
           return;
         }
@@ -310,13 +335,62 @@
     });
     q('.go-sug').addEventListener('click', function () { renderPlace(sug.id); });
     var gb = q('.go-book'); if (gb) gb.addEventListener('click', function () { var u = unreadList()[0]; openChapter(u ? L.content.story.indexOf(u) : 0); });
-    qa('.sheet-tab').forEach(function (b) { b.addEventListener('click', function () { L.speech.sound.tap(); renderMap(false, b.dataset.s); }); });
+    var rb = q('.rad-btn'); if (rb) rb.addEventListener('click', function () { L.speech.sound.tap(); yearWheel(sheetId); });
     q('.book-btn').addEventListener('click', renderBook);
     q('.adult').addEventListener('click', function () { gate().then(function (ok) { if (ok) L.parents.open(); }); });
     q('.greet-av').addEventListener('click', companionModal);
     q('.map-companion').addEventListener('click', companionModal);
     hook('afterMap', root.firstElementChild, sheetId);
     if (!greeted || first) { greeted = true; L.speech.say(greeting); }
+  }
+
+  /* ---------- Jahresrad: Kartenblätter wählen ----------
+     Vier Viertel für die Jahreszeiten (je bis zu zwei Blätter), Dorf und Tal in der Mitte.
+     Die aktuelle Jahreszeit leuchtet ruhig. Geschlossene Blätter sind zart sichtbar, aber gesperrt. */
+  function yearWheel(curId) {
+    var season = L.store.season ? L.store.season() : '';
+    var G = (L.art && L.art.wheelGeo) || { r0: 98, r1: 174, quarters: { fruehling: [180, 270], sommer: [270, 360], herbst: [0, 90], winter: [90, 180] } };
+    var labels = { fruehling: 'Frühling', sommer: 'Sommer', herbst: 'Herbst', winter: 'Winter' };
+    var btn = function (x, cls, style) {
+      var open = L.store.sheetOpen(x.id), on = x.id === curId;
+      return '<button type="button" class="rad-sheet ' + cls + (open ? '' : ' locked') + (on ? ' on' : '') + '" data-s="' + esc(x.id) + '"' + (style ? ' style="' + style + '"' : '') +
+        (open ? '' : ' aria-disabled="true"') + (on ? ' aria-current="true"' : '') +
+        ' aria-label="' + esc(x.name) + (x.season ? ', ' + labels[x.season] : '') + (open ? '' : ', noch geschlossen') + (on ? ', hier bist du' : '') + '">' +
+        (open ? '' : '<span class="rad-lock" aria-hidden="true">' + icon('schloss') + '</span>') + '<span class="rad-sheet-name">' + esc(x.name) + '</span></button>';
+    };
+    var center = L.content.sheets.filter(function (x) { return !x.season; });
+    var ring = '';
+    Object.keys(labels).forEach(function (sn) {
+      var list = L.content.sheets.filter(function (x) { return x.season === sn; });
+      list.sort(function (a, b) { return (a.first ? 0 : 1) - (b.first ? 0 : 1); });
+      var q2 = G.quarters[sn], mid = (q2[0] + q2[1]) / 2, rr = (G.r0 + G.r1) / 2 + 2;
+      list.slice(0, 2).forEach(function (x, i) {
+        var ang = list.length > 1 ? mid + (i ? 21 : -21) : mid, a = ang * Math.PI / 180;
+        var px = (200 + rr * Math.cos(a)) / 4, py = (200 + rr * Math.sin(a)) / 4;
+        ring += btn(x, 'rad-ring rad-' + sn + (sn === season ? ' rad-now' : ''), 'left:' + px.toFixed(2) + '%;top:' + py.toFixed(2) + '%');
+      });
+    });
+    var m = modal('<h2 class="rad-title">Das Jahresrad</h2>' +
+      '<div class="rad" role="group" aria-label="Kartenblätter im Jahreskreis">' +
+        '<div class="rad-art" aria-hidden="true">' + (L.art && L.art.wheel ? L.art.wheel(season) : '') + '</div>' +
+        '<div class="rad-center">' + center.map(function (x) { return btn(x, 'rad-mid', ''); }).join('') + '</div>' +
+        ring +
+      '</div>' +
+      '<p class="rad-hint">' + (season ? 'Jetzt ist ' + labels[season] + '.' : '') + '</p>' +
+      '<div class="row"><button type="button" class="btn soft close-m">Schließen</button></div>', 'rad-modal');
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('.rad-sheet');
+      if (b) {
+        if (b.classList.contains('locked')) {
+          L.speech.say('Dieses Blatt öffnet sich später im Jahr. Lies einfach weiter.');
+          b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+          return;
+        }
+        L.speech.sound.tap(); closeModal(); renderMap(false, b.dataset.s);
+        return;
+      }
+      if (e.target.closest('.close-m')) closeModal();
+    });
   }
 
   /* ======================================================================

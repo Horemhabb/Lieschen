@@ -13,8 +13,44 @@
   };
 
   /* ---------- Helfer ---------- */
+  // Alle Bilder laufen durch svg(): Dort werden die hellen, reinen Farben in gedämpfte Pflanzenfarben
+  // übersetzt (Krapp, Waid, Reseda, Ocker, Walnuss, Moos). So bleibt jede Zeichnung erkennbar, wirkt aber
+  // wie mit Pflanzenfarben auf altes Papier gemalt. Eigene Bilder (js/art_jahr.js) bekommen das automatisch.
   function svg(vb, inner) {
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" aria-hidden="true" focusable="false">' + inner + '</svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" aria-hidden="true" focusable="false">' + muteAll(inner) + '</svg>';
+  }
+  var HEX_RE = /#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_-])/g, muteCache = {};
+  // Farbtöne der Pflanzenfarben (Grad): Krapp, Ocker, Reseda, Moos, Waid, Lavendel
+  var HUES = [10, 38, 62, 92, 212, 262];
+  function muteAll(str) { return String(str).replace(HEX_RE, function (m) { return mute(m); }); }
+  function mute(hex) {
+    if (muteCache[hex]) return muteCache[hex];
+    var h = hex.replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, s = 0, hu = 0, d = mx - mn;
+    if (d > 0.0001) {
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      hu = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      hu *= 60;
+    }
+    // Farbton sanft zur nächsten Pflanzenfarbe ziehen
+    var best = HUES[0], bd = 999;
+    HUES.forEach(function (a) { var dd = ((a - hu + 540) % 360) - 180; if (Math.abs(dd) < Math.abs(bd)) { bd = dd; best = a; } });
+    hu = (hu + bd * 0.35 + 360) % 360;
+    s *= l > 0.86 ? 0.55 : 0.64;
+    if (l < 0.5) l = l * 0.96;
+    var out = hslHex(hu, s, l);
+    // ein Hauch Papier (helle Töne) oder Walnuss (mittlere Töne) darüber: Lasur auf getöntem Grund
+    out = l > 0.86 ? mix(out, '#f4ecda', 0.16) : mix(out, '#b9a47e', 0.1);
+    muteCache[hex] = out;
+    return out;
+  }
+  function hslHex(hu, s, l) {
+    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((hu / 60) % 2 - 1)), m = l - c / 2, r = 0, g = 0, b = 0;
+    if (hu < 60) { r = c; g = x; } else if (hu < 120) { r = x; g = c; } else if (hu < 180) { g = c; b = x; }
+    else if (hu < 240) { g = x; b = c; } else if (hu < 300) { r = x; b = c; } else { r = c; b = x; }
+    return '#' + [r, g, b].map(function (v) { return ('0' + Math.round(Math.max(0, Math.min(1, v + m)) * 255).toString(16)).slice(-2); }).join('');
   }
   function rgb(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
   function mix(a, b, t) {
@@ -151,7 +187,7 @@
     s += '<path d="M156 65C164 65 170 68 174 72C169 75 162 77 156 77Z" fill="' + beak + '"/>';
     s += '<path d="M157 71.5L168 72" stroke="' + mix(beak, C.tinte, 0.4) + '" stroke-width="1.2" stroke-linecap="round"/>';
     s += '<path d="M152 78C148 86 150 96 156 96C162 96 162 86 158 78Z" fill="' + comb + '"/>';
-    s += '<ellipse cx="139" cy="78" rx="5" ry="3.4" fill="' + C.krapp + '" opacity=".28"/>';
+    s += '<ellipse cx="139" cy="78" rx="5" ry="3.4" fill="' + C.krapp + '" opacity=".14"/>';
     s += mood === 'sleep' ? eyeShut(147, 66, 4.5) : eyeOpen(147, 66, 3.5);
     // Flügel
     s += '<path d="M72 118C82 100 114 100 124 118C120 136 98 146 78 136C72 132 70 124 72 118Z" fill="' + dark + '" opacity=".55"/>';
@@ -182,7 +218,7 @@
     s += '<path d="M124 116C148 114 168 134 182 148C185 153 181 158 175 158C160 160 140 164 124 160C112 150 112 126 124 116Z" fill="' + face + '" stroke="' + faceD + '" stroke-opacity=".4" stroke-width="1.5"/>';
     s += '<circle cx="136" cy="116" r="6.5" fill="' + faceD + '"/>';
     s += '<circle cx="178" cy="150" r="5" fill="' + C.tinte + '"/>';
-    s += '<ellipse cx="152" cy="147" rx="5" ry="3.4" fill="' + C.krapp + '" opacity=".25"/>';
+    s += '<ellipse cx="152" cy="147" rx="5" ry="3.4" fill="' + C.krapp + '" opacity=".13"/>';
     s += mood === 'sleep' ? eyeShut(153, 134, 4.2) : eyeOpen(153, 134, 3.3);
     s += '<ellipse cx="82" cy="181" rx="9" ry="3.6" fill="' + faceD + '"/><ellipse cx="140" cy="180" rx="8" ry="3.4" fill="' + faceD + '"/>';
     return s;
@@ -210,7 +246,7 @@
       s += eyeOpen(82, 88, 5.8) + eyeOpen(118, 88, 5.8);
     }
     s += '<path d="M95 99L105 99L100 111Z" fill="#d9a14a"/>';
-    s += '<ellipse cx="72" cy="104" rx="5" ry="3" fill="' + C.krapp + '" opacity=".22"/><ellipse cx="128" cy="104" rx="5" ry="3" fill="' + C.krapp + '" opacity=".22"/>';
+    s += '<ellipse cx="72" cy="104" rx="5" ry="3" fill="' + C.krapp + '" opacity=".12"/><ellipse cx="128" cy="104" rx="5" ry="3" fill="' + C.krapp + '" opacity=".12"/>';
     s += '<path d="M84 177l0 5M89 177l0 5M94 177l0 5M106 177l0 5M111 177l0 5M116 177l0 5" stroke="#d9973a" stroke-width="4" stroke-linecap="round"/>';
     return s;
   }
@@ -237,7 +273,7 @@
       s += '<circle cx="160" cy="88" r="3.8" fill="#f8f4ea"/><circle cx="160.8" cy="88.4" r="2.1" fill="' + C.tinte + '"/>';
     }
     s += '<path d="M149 103q4 3 8 0" fill="none" stroke="#efe6d6" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>';
-    s += '<ellipse cx="143" cy="98" rx="4" ry="2.6" fill="' + C.krapp + '" opacity=".3"/>';
+    s += '<ellipse cx="143" cy="98" rx="4" ry="2.6" fill="' + C.krapp + '" opacity=".15"/>';
     s += '<g fill="' + c + '"><circle cx="144" cy="69" r="9"/><circle cx="156" cy="67" r="9"/><circle cx="150" cy="60" r="8"/></g>';
     return s;
   }
@@ -492,11 +528,11 @@
   };
 
   function place(pid) {
-    if (!SCENES[pid]) pid = 'hof';
+    if (!SCENES[pid]) return fallbackScene(pid);
     if (SCENES[pid].full) return SCENES[pid].full();
     var skyId = id('sky'), fid = id('wcp');
     return svg('0 0 240 160', '<defs>' + skyDef(skyId) + wcFilter(fid, 1.6, 0.05, hash(pid) % 50) + '</defs>' +
-      '<g filter="url(#' + fid + ')">' + sceneBase(hash(pid) % 1000, skyId) + SCENES[pid]() + '</g>');
+      '<g filter="url(#' + fid + ')">' + sceneBase(hash(pid) % 1000, skyId) + SCENES[pid]() + '</g>' + light(240, 160));
   }
 
   /* ---------- Karte (1000×1500) ---------- */
@@ -602,7 +638,7 @@
     }
   };
   function stamp(pid) {
-    if (!STAMP[pid]) pid = 'hof';
+    if (!STAMP[pid]) return fallbackStamp(pid);
     if (STAMP[pid].full) return STAMP[pid].full();
     var r = rng(hash('stempel-' + pid)), mid = id('sm'), spots = '';
     for (var i = 0; i < 16; i++) {
@@ -639,7 +675,7 @@
   };
   function icon(name) {
     if (!ICONS[name]) return '';
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>';
   }
 
   /* ---------- Korb (160×120) ---------- */
@@ -691,6 +727,391 @@
     return svg('0 0 512 512', g);
   }
 
+
+  /* ======================================================================
+     Neuer Stil „Jahreskreis“: Lasuren, feine Tuschlinien, Jahreszeiten.
+     Grundsätze (auch für js/art_jahr.js):
+     - Farben einfach hell und klar wählen: svg() dämpft sie zu Pflanzenfarben.
+     - Flächen als Lasur: wash() legt Fleck, dunklere Pigmentkante und helles Inneres übereinander.
+     - Konturen nur fein und halb durchsichtig: ink(); keine dicken, dunklen Umrisse.
+     - Weiche Ränder: wcFilter() höchstens einmal pro Bild auf eine Gruppe legen, nie auf viele Elemente.
+     - Licht kommt von oben (light()), Ränder werden zart dunkler (vignette()).
+     ====================================================================== */
+  var SEASON = {
+    fruehling: { id: 'fruehling', label: 'Frühling', color: '#9aab6a', sky: ['#dce6e6', '#f6f0e0'], far: '#cbd6b2',
+      hills: ['#bccb98', '#a9bc86', '#cad3a2'], flower: ['#e6b3b0', '#f6efe2', '#c4b4da', '#e8d27c'], sun: '#efd58c', tree: 'bluete' },
+    sommer: { id: 'sommer', label: 'Sommer', color: '#d2a94e', sky: ['#cde0ea', '#f7efdc'], far: '#c4d0a6',
+      hills: ['#b9c47e', '#a8b56c', '#d9cc8c'], flower: ['#c4553c', '#e8c55a', '#f6efe2', '#8f80b4'], sun: '#f0c35a', tree: 'laub' },
+    herbst: { id: 'herbst', label: 'Herbst', color: '#b0603d', sky: ['#e2dccf', '#f5ecd9'], far: '#d6c69e',
+      hills: ['#c4c088', '#c9ab72', '#d8c28c'], flower: ['#b8623e', '#d89c4a', '#8a5a3a', '#e2c270'], sun: '#e8b867', tree: 'herbst' },
+    winter: { id: 'winter', label: 'Winter', color: '#6f819c', sky: ['#d6dde6', '#f3f1ea'], far: '#dfe4e8',
+      hills: ['#eaedee', '#dde4e7', '#f4f4ef'], flower: ['#ffffff', '#e8eef3'], sun: '#f3e2b0', tree: 'schnee' }
+  };
+  var SEASON_ORDER = ['fruehling', 'sommer', 'herbst', 'winter'];
+
+  /* Lasur: Fleck + dunklere Pigmentkante + helleres Inneres (ohne Filter, billig) */
+  function wash(x, y, rx, ry, col, seed, op, sw) {
+    op = op === undefined ? 0.8 : op; sw = sw || Math.max(1, Math.min(rx, ry) * 0.04);
+    var d = blob(x, y, rx, ry, seed, 0.22, 11);
+    return '<path d="' + d + '" fill="' + col + '" opacity="' + n1(op * 0.7) + '"/>' +
+      '<path d="' + d + '" fill="none" stroke="' + mix(col, C.tinte, 0.25) + '" stroke-width="' + n1(sw) + '" opacity="' + n1(op * 0.3) + '"/>' +
+      '<path d="' + blob(x - rx * 0.12, y - ry * 0.16, rx * 0.62, ry * 0.55, seed + 3, 0.3, 9) + '" fill="' + mix(col, '#ffffff', 0.35) + '" opacity="' + n1(op * 0.4) + '"/>';
+  }
+  /* feine Tuschlinie */
+  function ink(d, w, op, col) {
+    return '<path d="' + d + '" fill="none" stroke="' + (col || C.tinte) + '" stroke-width="' + (w || 1.2) + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + (op || 0.45) + '"/>';
+  }
+  /* Oberkante eines Hügels (gleiche Zufallsfolge wie hill()), für feine Linien */
+  function hillLine(y, amp, seed, w, n) {
+    var r = rng(seed), pts = [];
+    n = n || 7;
+    for (var i = 0; i <= n; i++) pts.push([i / n * w, y + (r() - 0.5) * 2 * amp]);
+    pts[0][0] = -10; pts[n][0] = w + 10;
+    return smoothOpen(pts);
+  }
+  /* Licht von oben und zarte Vignette (je ein Verlauf, kein Filter) */
+  function light(w, h, col) {
+    var gid = id('licht');
+    return '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (col || '#fff6dc') + '" stop-opacity=".45"/>' +
+      '<stop offset=".45" stop-color="' + (col || '#fff6dc') + '" stop-opacity="0"/></linearGradient></defs><rect width="' + w + '" height="' + h + '" fill="url(#' + gid + ')"/>';
+  }
+  function vignette(w, h, strength) {
+    var gid = id('vig');
+    return '<defs><radialGradient id="' + gid + '" cx=".5" cy=".48" r=".75"><stop offset=".6" stop-color="#5a4a30" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#5a4a30" stop-opacity="' + (strength || 0.22) + '"/></radialGradient></defs><rect width="' + w + '" height="' + h + '" fill="url(#' + gid + ')"/>';
+  }
+  /* Bäume der Jahreszeiten */
+  function blossomTree(x, y, s, seed) {
+    var g = '<path d="M' + n1(x - 3 * s) + ' ' + n1(y) + 'C' + n1(x - 2 * s) + ' ' + n1(y - 16 * s) + ' ' + n1(x - 5 * s) + ' ' + n1(y - 24 * s) + ' ' + n1(x - 1 * s) + ' ' + n1(y - 34 * s) + 'L' + n1(x + 2 * s) + ' ' + n1(y - 34 * s) + 'C' + n1(x + 1 * s) + ' ' + n1(y - 20 * s) + ' ' + n1(x + 4 * s) + ' ' + n1(y - 12 * s) + ' ' + n1(x + 3 * s) + ' ' + n1(y) + 'Z" fill="#7d6450"/>';
+    g += wash(x, y - 50 * s, 30 * s, 24 * s, '#ecd2cf', seed, 0.95);
+    g += '<path d="' + blob(x + 8 * s, y - 56 * s, 16 * s, 12 * s, seed + 5, 0.3, 8) + '" fill="#f7ece6" opacity=".8"/>';
+    var r = rng(seed + 9), dots = '';
+    for (var i = 0; i < 14; i++) dots += '<circle cx="' + n1(x + (r() - 0.5) * 52 * s) + '" cy="' + n1(y - 50 * s + (r() - 0.5) * 38 * s) + '" r="' + n1((1 + r() * 1.4) * s) + '"/>';
+    return g + '<g fill="#d48f94" opacity=".7">' + dots + '</g>';
+  }
+  function autumnTree(x, y, s, seed) {
+    var g = '<path d="M' + n1(x - 3.5 * s) + ' ' + n1(y) + 'L' + n1(x - 2 * s) + ' ' + n1(y - 32 * s) + 'L' + n1(x + 2 * s) + ' ' + n1(y - 32 * s) + 'L' + n1(x + 3.5 * s) + ' ' + n1(y) + 'Z" fill="#7a5a42"/>';
+    g += wash(x, y - 50 * s, 30 * s, 26 * s, '#d89a4a', seed, 0.95);
+    g += '<path d="' + blob(x - 10 * s, y - 44 * s, 17 * s, 14 * s, seed + 1, 0.3, 8) + '" fill="#c2643c" opacity=".6"/>';
+    g += '<path d="' + blob(x + 11 * s, y - 58 * s, 14 * s, 11 * s, seed + 2, 0.3, 8) + '" fill="#e8c06a" opacity=".6"/>';
+    return g;
+  }
+  function snowFir(x, y, s) {
+    var g = fir(x, y, s, '#5f7a62', 0.9);
+    [[0, 26, 30], [-18, 21, 26], [-34, 15, 22]].forEach(function (t) {
+      var by = y - 8 * s + t[0] * s, hw = t[1] * s, h = t[2] * s;
+      g += '<path d="M' + n1(x - hw * 0.8) + ' ' + n1(by - 2 * s) + 'Q' + n1(x - hw * 0.3) + ' ' + n1(by - h * 0.5) + ' ' + n1(x) + ' ' + n1(by - h) + 'Q' + n1(x + hw * 0.3) + ' ' + n1(by - h * 0.5) + ' ' + n1(x + hw * 0.8) + ' ' + n1(by - 2 * s) + 'Q' + n1(x) + ' ' + n1(by - h * 0.3) + ' ' + n1(x - hw * 0.8) + ' ' + n1(by - 2 * s) + 'Z" fill="#ffffff" opacity=".85"/>';
+    });
+    return g;
+  }
+  function wheat(x, y, s, seed) {
+    var r = rng(seed), g = '';
+    for (var i = 0; i < 7; i++) {
+      var wx = x + (r() - 0.5) * 30 * s, hgt = (22 + r() * 10) * s, lean = (r() - 0.5) * 6 * s;
+      g += '<path d="M' + n1(wx) + ' ' + n1(y) + 'q' + n1(lean * 0.5) + ' ' + n1(-hgt * 0.5) + ' ' + n1(lean) + ' ' + n1(-hgt) + '" stroke="#b89a52" stroke-width="' + n1(1.1 * s) + '" fill="none"/>';
+      g += '<ellipse cx="' + n1(wx + lean) + '" cy="' + n1(y - hgt - 4 * s) + '" rx="' + n1(2 * s) + '" ry="' + n1(5.5 * s) + '" fill="#d9b860" transform="rotate(' + n1(lean * 3) + ' ' + n1(wx + lean) + ' ' + n1(y - hgt - 4 * s) + ')"/>';
+    }
+    return g;
+  }
+  function seasonTree(season, x, y, s, seed) {
+    if (season === 'fruehling') return blossomTree(x, y, s, seed);
+    if (season === 'herbst') return autumnTree(x, y, s, seed);
+    if (season === 'winter') return snowFir(x, y, s * 0.9);
+    return tree(x, y, s, seed);
+  }
+  function seasonOf(sheetId) {
+    var list = (L.content && L.content.sheets) || [], r = null;
+    list.forEach(function (x) { if (x.id === sheetId) r = x; });
+    return r;
+  }
+  function placeInfo(pid) {
+    var p = null;
+    try { p = L.content && L.content.place ? L.content.place(pid) : null; } catch (e) { p = null; }
+    var sh = p ? seasonOf(p.sheet || 'dorf') : null;
+    return { p: p, sheet: sh, season: sh && sh.season, color: (p && /^#[0-9a-fA-F]{6}$/.test(p.color || '') && p.color) || (sh && sh.color) || C.krapp };
+  }
+
+  /* kleine Motive für Ersatz-Szenen (Boden auf y, Breite etwa 70) */
+  var MOTIFS = [
+    function (x, y, col) { return house(x, y, 1.25, col); },
+    function (x, y, col) {   // Kapelle mit Türmchen
+      var g = '<path d="M' + (x - 22) + ' ' + y + 'V' + (y - 34) + 'H' + (x + 22) + 'V' + y + 'Z" fill="#efe5cf"/>';
+      g += '<path d="M' + (x - 27) + ' ' + (y - 32) + 'L' + x + ' ' + (y - 56) + 'L' + (x + 27) + ' ' + (y - 32) + 'Z" fill="' + col + '"/>';
+      g += '<path d="M' + (x - 6) + ' ' + (y - 52) + 'V' + (y - 70) + 'H' + (x + 6) + 'V' + (y - 52) + 'Z" fill="#efe5cf"/><path d="M' + (x - 9) + ' ' + (y - 68) + 'L' + x + ' ' + (y - 84) + 'L' + (x + 9) + ' ' + (y - 68) + 'Z" fill="' + col + '"/>';
+      g += '<path d="M' + (x - 6) + ' ' + y + 'V' + (y - 14) + 'Q' + x + ' ' + (y - 22) + ' ' + (x + 6) + ' ' + (y - 14) + 'V' + y + 'Z" fill="#6e4a32"/><circle cx="' + x + '" cy="' + (y - 40) + '" r="4" fill="#e9d9a8"/>';
+      return g + ink('M' + x + ' ' + (y - 84) + 'v-6M' + (x - 3) + ' ' + (y - 88) + 'h6', 1.2, 0.6);
+    },
+    function (x, y, col) {   // Scheune mit Tor
+      var g = '<path d="M' + (x - 30) + ' ' + y + 'V' + (y - 28) + 'L' + x + ' ' + (y - 50) + 'L' + (x + 30) + ' ' + (y - 28) + 'V' + y + 'Z" fill="' + mix(col, '#efe5cf', 0.45) + '"/>';
+      g += '<path d="M' + (x - 34) + ' ' + (y - 26) + 'L' + x + ' ' + (y - 52) + 'L' + (x + 34) + ' ' + (y - 26) + '" fill="none" stroke="' + mix(col, C.tinte, 0.3) + '" stroke-width="5" stroke-linejoin="round"/>';
+      g += '<path d="M' + (x - 12) + ' ' + y + 'V' + (y - 22) + 'H' + (x + 12) + 'V' + y + 'Z" fill="#7a5238"/>' + ink('M' + (x - 12) + ' ' + (y - 22) + 'L' + (x + 12) + ' ' + y + 'M' + (x + 12) + ' ' + (y - 22) + 'L' + (x - 12) + ' ' + y, 1, 0.5, '#efe5cf');
+      return g + '<path d="M' + (x + 40) + ' ' + y + 'c0 -10 4 -16 12 -16s12 6 12 16Z" fill="#d9b860"/>';
+    },
+    function (x, y, col) {   // Brunnen mit Dach
+      var g = '<path d="M' + (x - 16) + ' ' + y + 'V' + (y - 14) + 'H' + (x + 16) + 'V' + y + 'Z" fill="#cbbfa8"/>' + ink('M' + (x - 16) + ' ' + (y - 7) + 'H' + (x + 16) + 'M' + (x - 6) + ' ' + (y - 14) + 'V' + (y - 7) + 'M' + (x + 6) + ' ' + (y - 7) + 'V' + y, 1, 0.4);
+      g += '<path d="M' + (x - 13) + ' ' + (y - 14) + 'V' + (y - 40) + 'M' + (x + 13) + ' ' + (y - 14) + 'V' + (y - 40) + '" stroke="#7a5238" stroke-width="3"/>';
+      g += '<path d="M' + (x - 22) + ' ' + (y - 38) + 'L' + x + ' ' + (y - 54) + 'L' + (x + 22) + ' ' + (y - 38) + 'Z" fill="' + col + '"/>';
+      return g + ink('M' + x + ' ' + (y - 38) + 'V' + (y - 24), 1, 0.6) + '<rect x="' + (x - 4) + '" y="' + (y - 26) + '" width="8" height="7" rx="1.5" fill="#9a7048"/>';
+    },
+    function (x, y, col, season) {   // Bach mit Steinbrücke
+      var g = '<path d="M' + (x - 70) + ' ' + (y + 30) + 'C' + (x - 30) + ' ' + (y + 6) + ' ' + (x + 20) + ' ' + (y + 16) + ' ' + (x + 90) + ' ' + (y - 2) + 'L' + (x + 90) + ' ' + (y + 12) + 'C' + (x + 20) + ' ' + (y + 30) + ' ' + (x - 30) + ' ' + (y + 22) + ' ' + (x - 70) + ' ' + (y + 40) + 'Z" fill="' + (season === 'winter' ? '#d3dee6' : C.himmel) + '" opacity=".85"/>';
+      g += '<path d="M' + (x - 30) + ' ' + (y + 14) + 'Q' + x + ' ' + (y - 14) + ' ' + (x + 30) + ' ' + (y + 12) + 'L' + (x + 24) + ' ' + (y + 14) + 'Q' + x + ' ' + (y - 2) + ' ' + (x - 24) + ' ' + (y + 16) + 'Z" fill="#c9bca2"/>';
+      g += ink('M' + (x - 30) + ' ' + (y + 14) + 'Q' + x + ' ' + (y - 14) + ' ' + (x + 30) + ' ' + (y + 12), 1.2, 0.45);
+      return g + '<path d="M' + (x - 30) + ' ' + (y + 6) + 'q30 -22 60 -2" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linecap="round"/>';
+    },
+    function (x, y, col, season) {   // Bank unter einem Baum
+      var g = seasonTree(season || 'sommer', x - 8, y, 1.3, 77);
+      g += '<path d="M' + (x + 8) + ' ' + (y - 10) + 'H' + (x + 44) + '" stroke="' + col + '" stroke-width="4" stroke-linecap="round"/>';
+      g += '<path d="M' + (x + 8) + ' ' + (y - 18) + 'H' + (x + 44) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>';
+      return g + ink('M' + (x + 12) + ' ' + (y - 10) + 'V' + y + 'M' + (x + 40) + ' ' + (y - 10) + 'V' + y + 'M' + (x + 12) + ' ' + (y - 18) + 'V' + (y - 10) + 'M' + (x + 40) + ' ' + (y - 18) + 'V' + (y - 10), 1.6, 0.6);
+    }
+  ];
+
+  /* ---------- Ersatz-Szene für Orte ohne eigenes Bild (240×160) ---------- */
+  function fallbackScene(pid) {
+    var info = placeInfo(pid), P = SEASON[info.season] || null, seed = hash(pid), col = info.color;
+    var skyId = id('sky'), fid = id('wcp'), g = '';
+    var sky = P ? P.sky : ['#d6e6ef', C.papier], hills = P ? P.hills : ['#c3d8ab', '#a9c98b', '#93b878'];
+    g += '<linearGradient id="' + skyId + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset=".7" stop-color="' + sky[1] + '"/></linearGradient>';
+    var body = '<rect width="240" height="160" fill="url(#' + skyId + ')"/>';
+    body += '<circle cx="200" cy="28" r="22" fill="' + (P ? P.sun : C.sonne) + '" opacity=".3"/><circle cx="200" cy="28" r="11" fill="' + (P ? P.sun : C.sonne) + '" opacity=".8"/>';
+    body += '<path d="' + hill(92, 9, seed, 240, 160, 5) + '" fill="' + (P ? P.far : '#c3d8ab') + '" opacity=".9"/>';
+    body += '<path d="' + hill(108, 6, seed + 7, 240, 160, 6) + '" fill="' + hills[0] + '"/>';
+    body += '<path d="' + hill(126, 5, seed + 3, 240, 160, 6) + '" fill="' + hills[1] + '" opacity=".85"/>';
+    var season = info.season || 'sommer', r = rng(seed + 11);
+    // Ort: ein Motiv (Haus, Kapelle, Scheune, Brunnen, Brücke, Bank unterm Baum) mit Ortsfarbe, Bäume der Jahreszeit
+    var hx = 120 + (r() - 0.5) * 40;
+    body += seasonTree(season, hx - 70, 128, 1.1, seed + 1) + seasonTree(season, hx + 78, 124, 0.9, seed + 2);
+    body += MOTIFS[seed % MOTIFS.length](hx, 124, col, season);
+    if (season === 'winter') {
+      body += '<path d="' + hill(130, 4, seed + 5, 240, 160, 6) + '" fill="#f6f6f2"/>';
+      body += '<rect x="' + n1(hx + 12.5) + '" y="' + n1(124 - 32.5) + '" width="10" height="10" fill="#f3cf7a" opacity=".9"/>';
+      body += snowFir(26, 150, 0.8) + snowFir(214, 152, 0.75);
+    } else if (season === 'herbst') {
+      body += '<path d="' + hill(134, 4, seed + 5, 240, 160, 6) + '" fill="' + hills[2] + '"/>';
+      var lv = '';
+      for (var i = 0; i < 9; i++) lv += '<ellipse cx="' + n1(20 + r() * 200) + '" cy="' + n1(60 + r() * 90) + '" rx="3" ry="1.6" transform="rotate(' + Math.round(r() * 180) + ' 0 0)"/>';
+      body += '<g fill="#c2643c" opacity=".55">' + lv + '</g>';
+      body += smallBasket(196, 150, false);
+    } else if (season === 'sommer') {
+      body += '<path d="' + hill(134, 4, seed + 5, 240, 160, 6) + '" fill="' + hills[2] + '"/>';
+      body += wheat(30, 156, 1, seed + 3) + wheat(70, 158, 0.9, seed + 4) + flowers(190, 146, seed + 6, 6, 1);
+    } else {
+      body += '<path d="' + hill(134, 4, seed + 5, 240, 160, 6) + '" fill="' + hills[2] + '"/>';
+      body += flowers(40, 146, seed + 6, 7, 1) + flowers(196, 148, seed + 7, 6, 1);
+    }
+    body += grass(14, 152, 1) + grass(150, 154, 0.9);
+    return svg('0 0 240 160', '<defs>' + g + wcFilter(fid, 1.6, 0.05, seed % 50) + '</defs><g filter="url(#' + fid + ')">' + body + '</g>' + light(240, 160));
+  }
+
+  /* ---------- Ersatz-Stempel: Siegel mit Anfangsbuchstabe und Zweigen ---------- */
+  function fallbackStamp(pid) {
+    var info = placeInfo(pid), name = info.p ? String(info.p.name || '') : String(pid);
+    var word = name.split(/\s+/).filter(function (x) { return x && !/^(der|die|das|am|im|auf|zum|zur|beim|an|in|bei|und|vom|von)$/i.test(x); })[0] || name;
+    var letter = (word.charAt(0) || '').toUpperCase();
+    if (!/^[A-ZÄÖÜ]$/.test(letter)) letter = '';
+    var r = rng(hash('stempel-' + pid)), mid = id('sm'), spots = '';
+    for (var i = 0; i < 16; i++) {
+      var a = r() * Math.PI * 2, d = 10 + r() * 36;
+      spots += '<circle cx="' + n1(50 + Math.cos(a) * d) + '" cy="' + n1(50 + Math.sin(a) * d) + '" r="' + n1(0.8 + r() * 1.6) + '"/>';
+    }
+    var mask = '<mask id="' + mid + '" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><g fill="#000">' + spots + '</g></mask>';
+    var ring = '<path d="' + blob(50, 50, 44, 44, hash(pid), 0.035, 18) + '" fill="none" stroke="currentColor" stroke-width="4"/>';
+    ring += '<circle cx="50" cy="50" r="37.5" fill="none" stroke="currentColor" stroke-width="1.2"/>';
+    var sprig = function (sx, dir) {
+      var g2 = '<path d="M' + sx + ' 78Q' + (sx + dir * 8) + ' 64 ' + (sx + dir * 6) + ' 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
+      [[78, 70], [72, 62], [66, 55], [60, 50]].forEach(function (lf, k) {
+        var ly = lf[0] - 8 - k * 2, lx = sx + dir * (3 + k * 1.6);
+        g2 += '<ellipse cx="' + n1(lx + dir * 4) + '" cy="' + ly + '" rx="4.6" ry="2" transform="rotate(' + (dir * -40) + ' ' + n1(lx + dir * 4) + ' ' + ly + ')"/>';
+        g2 += '<ellipse cx="' + n1(lx - dir * 1) + '" cy="' + (ly - 3) + '" rx="4.2" ry="1.8" transform="rotate(' + (dir * -100) + ' ' + n1(lx - dir * 1) + ' ' + (ly - 3) + ')"/>';
+      });
+      return g2;
+    };
+    var mono = letter ? '<text x="50" y="61" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-weight="600" font-size="38">' + letter + '</text>'
+      : '<circle cx="50" cy="48" r="7"/>';
+    return svg('0 0 100 100', '<defs>' + mask + '</defs><g mask="url(#' + mid + ')" fill="currentColor" opacity=".92">' + ring + sprig(24, 1) + sprig(76, -1) + mono + '</g>');
+  }
+
+  /* ---------- Ersatz-Kartenblatt für Jahreszeiten-Blätter ohne eigene Kunst (1000×1500) ---------- */
+  var fbCache = {};
+  function autoPoints(ids, seed) {
+    var r = rng(seed), n = ids.length, pts = {};
+    ids.forEach(function (pid, i) {
+      var t = n > 1 ? i / (n - 1) : 0;
+      // oben rechts endet der Weg (oben links liegt oft ein Knopf, z. B. der Jahreszeitentisch)
+      pts[pid] = [n === 1 ? 500 : Math.round(((n - 1 - i) % 2 ? 320 : 660) + (r() - 0.5) * 70), Math.round(1330 - t * 1010)];
+    });
+    return pts;
+  }
+  function sheetFallback(sheet, ids) {
+    sheet = sheet || { id: 'x' };
+    ids = ids || [];
+    var key = sheet.id + '|' + ids.join(',');
+    if (fbCache[key]) return fbCache[key];
+    var seed = hash(sheet.id), pts = autoPoints(ids, seed);
+    var line = ids.map(function (pid) { return pts[pid]; });
+    var pathD = line.length > 1 ? smoothOpen(line) : '';
+    var cached = null;
+    var res = {
+      points: pts, pathD: pathD, auto: true,
+      background: function () { if (!cached) cached = seasonBackground(sheet, line, pathD); return cached; }
+    };
+    fbCache[key] = res;
+    return res;
+  }
+  function nearAny(x, y, line, dmin) {
+    for (var i = 0; i < line.length; i++) { var dx = line[i][0] - x, dy = line[i][1] - y; if (dx * dx + dy * dy < dmin * dmin) return true; }
+    return false;
+  }
+  function seasonBackground(sheet, line, pathD) {
+    var P = SEASON[sheet.season] || SEASON.sommer, seed = hash(sheet.id), r = rng(seed + 1);
+    var col = /^#[0-9a-fA-F]{6}$/.test(sheet.color || '') ? sheet.color : P.color;
+    var sky = id('fsky'), sun = id('fsun');
+    var g = '<defs><linearGradient id="' + sky + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + P.sky[0] + '"/><stop offset=".26" stop-color="' + P.sky[1] + '"/></linearGradient>' +
+      '<radialGradient id="' + sun + '"><stop offset="0" stop-color="' + P.sun + '" stop-opacity=".6"/><stop offset="1" stop-color="' + P.sun + '" stop-opacity="0"/></radialGradient></defs>';
+    g += '<rect width="1000" height="1500" fill="url(#' + sky + ')"/>';
+    var sx = 160 + r() * 680;
+    g += '<circle cx="' + n1(sx) + '" cy="110" r="120" fill="url(#' + sun + ')"/><circle cx="' + n1(sx) + '" cy="110" r="40" fill="' + P.sun + '" opacity=".8"/>';
+    for (var c = 0; c < 3; c++) g += '<path d="' + blob(120 + c * 330 + r() * 80, 70 + r() * 120, 70 + r() * 30, 16 + r() * 6, seed + c, 0.3, 9) + '" fill="#ffffff" opacity=".55"/>';
+    g += ink('M' + n1(sx - 300) + ' 170q10 -10 20 0q10 -10 20 0M' + n1(sx - 250) + ' 140q8 -8 16 0q8 -8 16 0', 2.4, 0.35);
+    // Hügel in Schichten, dazwischen Baumreihen
+    g += '<path d="' + hill(250, 32, seed + 2, 1000, 1500, 6) + '" fill="' + P.far + '"/>';
+    for (var t = 0; t < 9; t++) g += seasonTree(P.id, 40 + t * 120 + r() * 40, 300 + r() * 20, 1.8 + r() * 0.8, seed + 20 + t);
+    g += '<path d="' + hill(340, 26, seed + 3, 1000, 1500, 7) + '" fill="' + P.hills[0] + '"/>';
+    g += ink(hillLine(340, 26, seed + 3, 1000, 7), 2, 0.18);
+    g += '<path d="' + hill(480, 32, seed + 4, 1000, 1500, 6) + '" fill="' + P.hills[1] + '"/>';
+    g += '<path d="' + hill(760, 36, seed + 5, 1000, 1500, 6) + '" fill="' + P.hills[2] + '" opacity=".85"/>';
+    g += ink(hillLine(760, 36, seed + 5, 1000, 6), 2, 0.14);
+    g += '<path d="' + hill(1010, 34, seed + 6, 1000, 1500, 7) + '" fill="' + P.hills[0] + '" opacity=".8"/>';
+    g += '<path d="' + hill(1250, 30, seed + 7, 1000, 1500, 6) + '" fill="' + P.hills[1] + '" opacity=".75"/>';
+    // Lasur in der Blattfarbe
+    g += '<path d="' + hill(900, 60, seed + 8, 1000, 1500, 5) + '" fill="' + col + '" opacity=".12"/>';
+    // Wasser
+    var creek = 'M1010 520C880 600 870 700 880 820C890 940 820 1040 840 1160C860 1280 920 1400 960 1510';
+    g += '<path d="' + creek + '" fill="none" stroke="' + (P.id === 'winter' ? '#c9d6e0' : C.himmel) + '" stroke-width="36" stroke-linecap="round" opacity=".8"/>';
+    g += '<path d="' + creek + '" fill="none" stroke="#e2ecf0" stroke-width="12" stroke-linecap="round" opacity=".8"/>';
+    // Bäume, Blumen, Blätter, Schnee – nicht auf den Orten
+    var deco = '';
+    for (var k = 0; k < 16; k++) {
+      var x = 40 + r() * 920, y = 440 + r() * 1020;
+      if (nearAny(x, y, line, 210) || (x > 780 && x < 960 && y > 560)) continue;
+      deco += seasonTree(P.id, x, y, 1.3 + r() * 0.6, seed + 40 + k);
+    }
+    for (var f = 0; f < 22; f++) {
+      var fx = 40 + r() * 920, fy = 480 + r() * 1000;
+      if (nearAny(fx, fy, line, 170)) continue;
+      if (P.id === 'winter') deco += '<path d="' + blob(fx, fy, 40, 9, seed + 90 + f, 0.3, 8) + '" fill="#ffffff" opacity=".7"/>';
+      else if (P.id === 'herbst') deco += '<ellipse cx="' + n1(fx) + '" cy="' + n1(fy) + '" rx="9" ry="4.5" fill="' + P.flower[f % 4] + '" opacity=".6" transform="rotate(' + Math.round(r() * 180) + ' ' + n1(fx) + ' ' + n1(fy) + ')"/>';
+      else if (P.id === 'sommer' && f % 3 === 0) deco += wheat(fx, fy, 2.2, seed + f);
+      else deco += flowers(fx, fy, seed + 100 + f, 7, 2.2);
+      if (P.id !== 'winter' && f % 2) deco += grass(fx + 40, fy + 20, 2.2);
+    }
+    g += deco;
+    // Weg
+    if (pathD) {
+      g += '<path d="' + pathD + '" fill="none" stroke="#d6c39c" stroke-width="40" stroke-linecap="round" opacity=".55"/>';
+      g += '<path d="' + pathD + '" fill="none" stroke="#efe3c6" stroke-width="22" stroke-linecap="round" opacity=".9"/>';
+      g += '<path d="' + pathD + '" fill="none" stroke="' + C.erde + '" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 22" opacity=".4"/>';
+    }
+    // Lichtungen
+    line.forEach(function (p, i) {
+      g += '<path d="' + blob(p[0], p[1], 138, 102, 300 + i, 0.12, 12) + '" fill="' + mix(P.hills[2], '#ffffff', 0.4) + '" opacity=".7"/>';
+      g += '<path d="' + blob(p[0], p[1], 124, 92, 400 + i, 0.1, 12) + '" fill="#f6f2e6" opacity=".9"/>';
+    });
+    return svg('0 0 1000 1500', g + light(1000, 1500) + vignette(1000, 1500, 0.18));
+  }
+
+  /* ---------- Jahresrad (400×400) ----------
+     Viertel: Frühling oben links, Sommer oben rechts, Herbst unten rechts, Winter unten links.
+     current = aktuelle Jahreszeit (leuchtet). Knöpfe legt js/ui.js darüber. */
+  var WHEEL = { r0: 98, r1: 174, r2: 198, quarters: { fruehling: [180, 270], sommer: [270, 360], herbst: [0, 90], winter: [90, 180] } };
+  function polar(cx, cy, r, deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+  function sector(r0, r1, a0, a1) {
+    var p0 = polar(200, 200, r1, a0), p1 = polar(200, 200, r1, a1), p2 = polar(200, 200, r0, a1), p3 = polar(200, 200, r0, a0);
+    return 'M' + n1(p0[0]) + ' ' + n1(p0[1]) + 'A' + r1 + ' ' + r1 + ' 0 0 1 ' + n1(p1[0]) + ' ' + n1(p1[1]) +
+      'L' + n1(p2[0]) + ' ' + n1(p2[1]) + 'A' + r0 + ' ' + r0 + ' 0 0 0 ' + n1(p3[0]) + ' ' + n1(p3[1]) + 'Z';
+  }
+  function emblem(season, x, y) {
+    if (season === 'fruehling') {
+      var g = '';
+      for (var i = 0; i < 5; i++) { var a = i * 72 - 90, p = polar(x, y, 8, a); g += '<ellipse cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" rx="5.5" ry="7.5" transform="rotate(' + (a + 90) + ' ' + n1(p[0]) + ' ' + n1(p[1]) + ')"/>'; }
+      return '<g fill="#e6b9b4">' + g + '</g><circle cx="' + x + '" cy="' + y + '" r="4" fill="#e3c46a"/>';
+    }
+    if (season === 'sommer') {
+      var rays = '';
+      for (var j = 0; j < 12; j++) { var q0 = polar(x, y, 13, j * 30), q1 = polar(x, y, 19, j * 30); rays += 'M' + n1(q0[0]) + ' ' + n1(q0[1]) + 'L' + n1(q1[0]) + ' ' + n1(q1[1]); }
+      return ink(rays, 1.6, 0.6, '#c79a3a') + '<circle cx="' + x + '" cy="' + y + '" r="10" fill="#e8c260"/>';
+    }
+    if (season === 'herbst') {
+      return '<path d="M' + x + ' ' + (y + 16) + 'C' + (x - 16) + ' ' + (y + 6) + ' ' + (x - 14) + ' ' + (y - 12) + ' ' + x + ' ' + (y - 18) + 'C' + (x + 14) + ' ' + (y - 12) + ' ' + (x + 16) + ' ' + (y + 6) + ' ' + x + ' ' + (y + 16) + 'Z" fill="#c8743f"/>' +
+        ink('M' + x + ' ' + (y + 20) + 'L' + x + ' ' + (y - 12) + 'M' + x + ' ' + (y + 2) + 'l-7 -6M' + x + ' ' + (y + 8) + 'l7 -6', 1.2, 0.5, '#7a4026');
+    }
+    var fl = '';
+    for (var k = 0; k < 6; k++) {
+      var e = polar(x, y, 16, k * 60), m = polar(x, y, 10, k * 60);
+      fl += 'M' + x + ' ' + y + 'L' + n1(e[0]) + ' ' + n1(e[1]);
+      var b1 = polar(m[0], m[1], 5, k * 60 + 135), b2 = polar(m[0], m[1], 5, k * 60 - 135);
+      fl += 'M' + n1(m[0]) + ' ' + n1(m[1]) + 'L' + n1(b1[0]) + ' ' + n1(b1[1]) + 'M' + n1(m[0]) + ' ' + n1(m[1]) + 'L' + n1(b2[0]) + ' ' + n1(b2[1]);
+    }
+    return ink(fl, 1.8, 0.75, '#5d7090');
+  }
+  function wheel(current) {
+    var W = WHEEL, g = '';
+    g += '<defs>';
+    SEASON_ORDER.forEach(function (sn) {
+      var q = W.quarters[sn], top = sn === 'fruehling' || sn === 'sommer';
+      var a0 = top ? q[0] + 8 : q[1] - 8, a1 = top ? q[1] - 8 : q[0] + 8, rr = top ? 181 : 193;
+      var p0 = polar(200, 200, rr, a0), p1 = polar(200, 200, rr, a1);
+      g += '<path id="rad-arc-' + sn + '" d="M' + n1(p0[0]) + ' ' + n1(p0[1]) + 'A' + rr + ' ' + rr + ' 0 0 ' + (top ? 1 : 0) + ' ' + n1(p1[0]) + ' ' + n1(p1[1]) + '"/>';
+    });
+    g += '</defs>';
+    // Leuchten der aktuellen Jahreszeit (ruhig, ohne Blinken)
+    if (W.quarters[current]) {
+      var qa0 = polar(200, 200, W.r2 - 2, W.quarters[current][0] + 2), qa1 = polar(200, 200, W.r2 - 2, W.quarters[current][1] - 2);
+      var arc = 'M' + n1(qa0[0]) + ' ' + n1(qa0[1]) + 'A' + (W.r2 - 2) + ' ' + (W.r2 - 2) + ' 0 0 1 ' + n1(qa1[0]) + ' ' + n1(qa1[1]);
+      g += '<path d="' + arc + '" fill="none" stroke="#f0d68a" stroke-width="18" stroke-linecap="round" opacity=".55"/>';
+      g += '<path d="' + arc + '" fill="none" stroke="#f0d68a" stroke-width="9" stroke-linecap="round" opacity=".4"/>';
+    }
+    g += '<circle cx="200" cy="200" r="' + W.r2 + '" fill="#f7f1e2"/>';
+    SEASON_ORDER.forEach(function (sn, i) {
+      var q = W.quarters[sn], on = sn === current, P = SEASON[sn];
+      g += '<path d="' + sector(W.r0, W.r2, q[0], q[1]) + '" fill="' + P.color + '" opacity="' + (on ? 0.5 : 0.2) + '"/>';
+      g += '<path d="' + sector(W.r1, W.r2, q[0], q[1]) + '" fill="' + P.color + '" opacity="' + (on ? 0.38 : 0.16) + '"/>';
+      // zarte Lasurflecken im Viertel
+      var m2 = polar(200, 200, 140, (q[0] + q[1]) / 2);
+      g += '<path d="' + blob(m2[0], m2[1], 46, 30, 70 + i, 0.4, 9) + '" fill="' + mix(P.color, '#ffffff', 0.3) + '" opacity=".35"/>';
+      g += '<text font-family="EB Garamond, Garamond, Georgia, serif" font-style="italic" font-size="19" letter-spacing="1.5" fill="' + mix(P.color, C.tinte, 0.55) + '"><textPath href="#rad-arc-' + sn + '" xlink:href="#rad-arc-' + sn + '" startOffset="50%" text-anchor="middle">' + P.label + (on ? ' · jetzt' : '') + '</textPath></text>';
+      var ce = [[34, 34], [366, 34], [366, 366], [34, 366]][i];
+      g += emblem(sn, ce[0], ce[1]);
+    });
+    // feine Ringe und Speichen
+    var sp = '';
+    [0, 90, 180, 270].forEach(function (a) { var p0 = polar(200, 200, W.r0, a), p1 = polar(200, 200, W.r2, a); sp += 'M' + n1(p0[0]) + ' ' + n1(p0[1]) + 'L' + n1(p1[0]) + ' ' + n1(p1[1]); });
+    g += ink(sp, 1.2, 0.45);
+    g += '<circle cx="200" cy="200" r="' + W.r2 + '" fill="none" stroke="' + C.tinte + '" stroke-width="1.6" opacity=".55"/>';
+    g += '<circle cx="200" cy="200" r="' + (W.r2 - 4) + '" fill="none" stroke="' + C.tinte + '" stroke-width=".8" opacity=".35"/>';
+    g += '<circle cx="200" cy="200" r="' + W.r1 + '" fill="none" stroke="' + C.tinte + '" stroke-width=".8" opacity=".3" stroke-dasharray="2 4"/>';
+    if (W.quarters[current]) {
+      var q2 = W.quarters[current], e0 = polar(200, 200, W.r2 + 1, q2[0] + 1), e1 = polar(200, 200, W.r2 + 1, q2[1] - 1);
+      g += '<path d="M' + n1(e0[0]) + ' ' + n1(e0[1]) + 'A' + (W.r2 + 1) + ' ' + (W.r2 + 1) + ' 0 0 1 ' + n1(e1[0]) + ' ' + n1(e1[1]) + '" fill="none" stroke="#c9a24a" stroke-width="4" stroke-linecap="round" opacity=".8"/>';
+    }
+    // Mitte: Dorf und Tal
+    g += '<circle cx="200" cy="200" r="' + W.r0 + '" fill="#fbf7ec"/>';
+    g += '<circle cx="200" cy="200" r="' + W.r0 + '" fill="none" stroke="' + C.tinte + '" stroke-width="1.4" opacity=".5"/>';
+    g += '<circle cx="200" cy="200" r="' + (W.r0 - 5) + '" fill="none" stroke="' + C.tinte + '" stroke-width=".7" opacity=".3"/>';
+    return svg('0 0 400 400', g);
+  }
+  // kleines Rad für den Knopf auf der Karte (24×24, currentColor + Jahreszeitenfarben)
+  function wheelMini(current) {
+    var g = '';
+    SEASON_ORDER.forEach(function (sn) {
+      var q = WHEEL.quarters[sn], a0 = q[0] * Math.PI / 180, a1 = q[1] * Math.PI / 180;
+      g += '<path d="M12 12L' + n1(12 + 10 * Math.cos(a0)) + ' ' + n1(12 + 10 * Math.sin(a0)) + 'A10 10 0 0 1 ' + n1(12 + 10 * Math.cos(a1)) + ' ' + n1(12 + 10 * Math.sin(a1)) + 'Z" fill="' + SEASON[sn].color + '" opacity="' + (sn === current ? 0.95 : 0.4) + '"/>';
+    });
+    g += '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/><circle cx="12" cy="12" r="4.2" fill="#fbf7ec" stroke="currentColor" stroke-width="1"/>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + muteAll(g) + '</svg>';
+  }
+
   L.art = {
     companionKinds: [{ id: 'huhn', label: 'Huhn' }, { id: 'igel', label: 'Igel' }, { id: 'eule', label: 'Eule' }, { id: 'schaf', label: 'Schaf' }],
     companionColors: companionColors,
@@ -708,7 +1129,23 @@
     kit: { C: C, id: id, svg: svg, mix: mix, rng: rng, hash: hash, n1: n1, blob: blob, hill: hill, wcFilter: wcFilter,
       frame: frame, tree: tree, fir: fir, flowers: flowers, grass: grass, house: house, hen: hen, hedgehog: hedgehog,
       owl: owl, sheep: sheep, smallBasket: smallBasket, lanternAt: lanternAt, sceneBase: sceneBase, skyDef: skyDef,
-      smoothClosed: smoothClosed, smoothOpen: smoothOpen, eyeOpen: eyeOpen, eyeShut: eyeShut },
+      smoothClosed: smoothClosed, smoothOpen: smoothOpen, eyeOpen: eyeOpen, eyeShut: eyeShut,
+      // neuer Stil (Jahreskreis)
+      mute: mute, muteAll: muteAll, wash: wash, ink: ink, hillLine: hillLine, light: light, vignette: vignette,
+      blossomTree: blossomTree, autumnTree: autumnTree, snowFir: snowFir, wheat: wheat, seasonTree: seasonTree,
+      seasons: SEASON, autoPoints: autoPoints, placeInfo: placeInfo },
+    // Jahreszeiten: Farben, Himmel, Hügel (für Ersatzbilder und eigene Blätter)
+    seasons: SEASON,
+    mute: mute,
+    muteAll: muteAll,
+    // Ersatz für Blätter/Orte ohne eigene Kunst (js/ui.js benutzt das automatisch)
+    sheetFallback: sheetFallback,
+    fallbackScene: fallbackScene,
+    fallbackStamp: fallbackStamp,
+    hasScene: function (pid) { return !!SCENES[pid]; },
+    hasStamp: function (pid) { return !!STAMP[pid]; },
+    // Jahresrad
+    wheel: wheel, wheelMini: wheelMini, wheelGeo: WHEEL,
     stamp: stamp,
     icon: icon,
     basket: basket,

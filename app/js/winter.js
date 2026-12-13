@@ -440,6 +440,9 @@
 
     mapOverlay: function (sheetId) {
       if (!isWinter() || !decoOn()) return '';
+      // Schnee nur auf Dorf, Tal und den Winterblättern – nicht auf Frühlings-, Sommer- oder Herbstblättern
+      var shDef = L.store.sheetDef && L.store.sheetDef(sheetId);
+      if (shDef && shDef.season && shDef.season !== 'winter') return '';
       var snow = '';
       if (hasArt('snow')) { try { snow = L.art.winter.snow(sheetId) || ''; } catch (e) { snow = ''; } }
       if (!snow) snow = snowFallback(sheetId);

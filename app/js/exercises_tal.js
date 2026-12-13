@@ -67,6 +67,7 @@
     return esc(e || '');
   }
 
+  // Einträge für diesen Ort und Einträge ohne place; fremde Orte nie (U.byLevel zieht die eigenen zuerst)
   function poolOf(typ, placeId) {
     return (C()[typ] || []).filter(function (x) { return !x.place || x.place === placeId; });
   }
@@ -82,7 +83,7 @@
       var t = C().tasks && C().tasks[typ];
       var n = (t && t.n) || 6;
       var pool = poolOf(typ, placeId);
-      var items = U.byLevel(pool, level, n).slice(0, n).map(function (x) { return fresh(x, level); });
+      var items = U.byLevel(pool, level, n, placeId).slice(0, n).map(function (x) { return fresh(x, level); });
       // Kisten-Einträge immer frisch aus den Inhalten holen (Korrekturen kommen an, Unbekanntes fällt weg)
       return U.withBox(placeId, items, n, function (it) { return it.key; }, typ, function (key) {
         var id = String(key).slice(typ.length + 1);

@@ -18,11 +18,23 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function byLevel(pool, level, n) {
-    var same = shuffle(pool.filter(function (x) { return x.lvl === level; }));
+  // placeId (optional): Einträge mit place === placeId kommen innerhalb jeder Stufe zuerst, dann Einträge ohne place;
+  // Einträge für einen anderen Ort werden nie gezogen. Ohne placeId bleibt alles wie früher.
+  function byLevel(pool, level, n, placeId) {
+    var mine = false;
+    if (placeId !== undefined && placeId !== null) {
+      pool = pool.filter(function (x) { return !x.place || x.place === placeId; });
+      mine = pool.some(function (x) { return !!x.place; });
+    }
+    function group(test) {
+      var a = pool.filter(test);
+      if (!mine) return shuffle(a);
+      return shuffle(a.filter(function (x) { return !!x.place; })).concat(shuffle(a.filter(function (x) { return !x.place; })));
+    }
+    var same = group(function (x) { return x.lvl === level; });
     if (same.length >= n) return same;
-    var lower = shuffle(pool.filter(function (x) { return x.lvl < level; }));
-    var higher = shuffle(pool.filter(function (x) { return x.lvl > level; }));
+    var lower = group(function (x) { return x.lvl < level; });
+    var higher = group(function (x) { return x.lvl > level; });
     return same.concat(lower, higher);
   }
   // Mischt bis zu zwei Wörter aus der Wiederholungskiste nach vorn
@@ -125,7 +137,7 @@
   var reim = {
     pick: function (level, placeId) {
       var n = C().tasks.reim.n;
-      var items = byLevel(C().reim, level, n).map(function (r) {
+      var items = byLevel(C().reim, level, n, placeId).map(function (r) {
         var oddWord = r.words[r.odd];
         var words = shuffle(r.words);
         return { key: 'reim:' + r.id, id: r.id, words: words, odd: words.indexOf(oddWord), rime: r.rime };
@@ -186,7 +198,7 @@
   var ieei = {
     pick: function (level, placeId) {
       var n = C().tasks.ieei.n;
-      var pool = byLevel(C().ieei, level, 99);
+      var pool = byLevel(C().ieei, level, 99, placeId);
       var ie = pool.filter(function (x) { return ieeiOf(x.w) === 'ie'; }).slice(0, n / 2);
       var ei = pool.filter(function (x) { return ieeiOf(x.w) === 'ei'; }).slice(0, n / 2);
       var own = shuffle(ownWords(function (w) { return !!ieeiOf(w); })).slice(0, 2);
@@ -253,7 +265,7 @@
   var anlaut = {
     pick: function (level, placeId) {
       var n = C().tasks.anlaut.n;
-      var pool = byLevel(C().anlaut, level, n);
+      var pool = byLevel(C().anlaut, level, n, placeId);
       var own = shuffle(ownWords(function (w) { return /^[bpBP]/.test(w); })).slice(0, 2).map(function (o) { return { w: o.w, own: true }; });
       var items = own.concat(pool).slice(0, n).map(function (x) {
         var w = L.syl.clean(x.w);
@@ -339,7 +351,7 @@
   var genau = {
     pick: function (level, placeId) {
       var n = C().tasks.genau.n;
-      var items = byLevel(C().genau, level, n).map(function (g) {
+      var items = byLevel(C().genau, level, n, placeId).map(function (g) {
         var no = g.lvl === 1 && level === 1 ? [g.no[0]] : g.no;
         return { key: 'genau:' + g.id, ok: g.ok, options: shuffle([g.ok].concat(no)) };
       });
@@ -394,7 +406,7 @@
   var rf = {
     pick: function (level, placeId) {
       var n = C().tasks.rf.n;
-      var pool = byLevel(C().rf, level, n);
+      var pool = byLevel(C().rf, level, n, placeId);
       var yes = pool.filter(function (x) { return x.r; }), no = pool.filter(function (x) { return !x.r; });
       var take = shuffle(yes.slice(0, Math.ceil(n / 2)).concat(no.slice(0, Math.floor(n / 2))));
       if (take.length < n) take = take.concat(pool.filter(function (x) { return take.indexOf(x) < 0; })).slice(0, n);
