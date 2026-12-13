@@ -12,7 +12,7 @@ let files = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
 for (const f of ['js/exercises_jahr.js', 'js/jahr_fruehling.js', 'js/jahr_sommer.js', 'js/jahr_herbst.js', 'js/jahr_winter.js']) {
   if (!files.includes(f) && fs.existsSync(path.join(root, f))) files.splice(files.indexOf('js/ui.js'), 0, f);
 }
-files = files.filter(f => !/(ui|parents|main|winter|jahr)\.js$/.test(f) || /jahr_/.test(f));
+files = files.filter(f => !['js/ui.js', 'js/parents.js', 'js/main.js', 'js/winter.js', 'js/jahr.js'].includes(f));
 const noop = () => {};
 const el = () => ({ style: {}, classList: { add: noop, remove: noop, toggle: noop, contains: () => false }, addEventListener: noop, appendChild: noop, setAttribute: noop, querySelector: () => null, querySelectorAll: () => [] });
 const store = {};
