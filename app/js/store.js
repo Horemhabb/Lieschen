@@ -409,11 +409,41 @@
     return n;
   }
   function sheetDef(sheetId) { var r = null; L.content.sheets.forEach(function (x) { if (x.id === sheetId) r = x; }); return r; }
+  /* ----- Jahreszeiten -----
+     Datum für Tests: ?datum=2026-04-10 an die Adresse hängen oder localStorage 'lieschen-datum' (wie js/winter.js). */
+  var SEASONS = ['fruehling', 'sommer', 'herbst', 'winter'];
+  function now() {
+    var f = null;
+    try { var m = /[?&]datum=(\d{4}-\d{2}-\d{2})/.exec(location.search); if (m) f = m[1]; } catch (e) {}
+    if (!f) { try { f = localStorage.getItem('lieschen-datum'); } catch (e) {} }
+    if (f && DATE_RE.test(f)) { var p = f.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2], 12); if (!isNaN(d)) return d; }
+    return new Date();
+  }
+  // März–Mai Frühling, Juni–August Sommer, September–November Herbst, Dezember–Februar Winter
+  function season(d) { var m = (d || now()).getMonth(); return SEASONS[Math.floor(((m + 10) % 12) / 3)]; }
+  function placesOn(sheetId) { return L.content.places.filter(function (p) { return sheetOf(p) === sheetId; }); }
+  function sheetDone(sheetId) { var pl = placesOn(sheetId); return pl.length > 0 && pl.every(isOpen); }
+  function firstSheetOf(seasonId) { var r = null; L.content.sheets.forEach(function (x) { if (!r && x.season === seasonId && x.first) r = x; }); return r; }
   // Ein Blatt geht auf, wenn alle Orte des Blatts davor offen sind (oder „alle Orte offen“).
+  // Jahreszeiten-Blätter (season + first): Das erste Blatt der aktuellen Jahreszeit geht auf, sobald das Dorf
+  // ganz offen ist. Die anderen Jahreszeiten folgen im Lauf des Jahres: Das erste Blatt einer Jahreszeit geht
+  // auch auf, wenn das erste Blatt der Jahreszeit davor ganz offen ist. So ist nie ein Kind gesperrt, weil
+  // gerade die „falsche“ Jahreszeit ist, und die aktuelle Jahreszeit steht immer vorne.
   function sheetOpen(sheetId) {
     var sh = sheetDef(sheetId); if (!sh) return false;
-    if (get().settings.allOpen || !sh.after) return true;
-    return L.content.places.filter(function (p) { return sheetOf(p) === sh.after; }).every(isOpen);
+    if (get().settings.allOpen) return true;
+    if (sh.season && sh.first) {
+      if (!sheetDone('dorf')) return false;
+      // von der aktuellen Jahreszeit aus vorwärts durchs Jahr: jede Jahreszeit davor muss ihr erstes Blatt ganz geöffnet haben
+      var i = SEASONS.indexOf(season()), target = SEASONS.indexOf(sh.season);
+      for (var n = 0; n < 4 && i !== target; n++, i = (i + 1) % 4) {
+        var fs = firstSheetOf(SEASONS[i]);
+        if (!fs || !placesOn(fs.id).every(function (p) { return unlockCount(p) >= p.unlock; })) return false;
+      }
+      return true;
+    }
+    if (!sh.after) return true;
+    return placesOn(sh.after).every(isOpen);
   }
   // Freischalt-Stempel zählen auf dem Dorf-Blatt alle Stempel, auf weiteren Blättern nur die dortigen.
   function unlockCount(place) { return sheetOf(place) === 'dorf' ? totalStamps() : sheetStamps(sheetOf(place)); }
@@ -512,6 +542,7 @@
     chapterOpen: chapterOpen, chapterMissing: chapterMissing, markRead: markRead, isRead: isRead,
     totalStamps: totalStamps, stampsAt: stampsAt, isOpen: isOpen, stage: stage, nextGrowth: nextGrowth,
     suggestLevel: suggestLevel, practiceToday: practiceToday, addPractice: addPractice, timeUp: timeUp,
-    finishRound: finishRound, boxAdd: boxAdd, boxGood: boxGood, boxFor: boxFor
+    finishRound: finishRound, boxAdd: boxAdd, boxGood: boxGood, boxFor: boxFor,
+    season: season, seasons: SEASONS, now: now, sheetDone: sheetDone
   };
 })(window.L = window.L || {});
