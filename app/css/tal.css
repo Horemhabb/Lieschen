@@ -242,3 +242,35 @@ mark.pron { background: var(--sonne); border-radius: 8px; padding: 0 .12em; }
 /* Karte lange gedrückt: kurz aufleuchten, während sie vorgelesen wird */
 .bau-piece.long, .tal-opt.long { box-shadow: 0 0 0 4px var(--sonne); }
 .spur-start2 { opacity: .85; }
+
+/* ---------- Jahreskreis: feine Linien und Buchtafel-Rahmen (siehe app.css :root) ---------- */
+.bau-tray { border: 1.5px dashed var(--linie); border-radius: 16px 14px 17px 13px; background: rgba(233, 225, 207, .55); }
+.bau-tray.over { border-color: var(--ocker); background: var(--ocker-hell); }
+.bau.done .bau-tray { border-color: rgba(85, 104, 61, .55); background: var(--moos-hell); }
+.bau-slot { border-radius: 12px; background: rgba(251, 248, 240, .6); }
+.bau-slot:empty::before { color: var(--linie); font-family: var(--font-titel); }
+.bau-piece, .blitz-card, .echo-face {
+  border-width: 1.5px; border-color: var(--linie-zart); border-radius: 14px 12px 15px 11px;
+  box-shadow: inset 0 0 0 3px var(--blatt), inset 0 0 0 4px rgba(70, 54, 34, .1), var(--shadow);
+}
+.bau-piece.placed { border-color: rgba(85, 104, 61, .55); box-shadow: inset 0 0 0 3px var(--blatt), inset 0 0 0 4px rgba(85, 104, 61, .2); }
+.bau-piece.hint { border-color: var(--ocker); }
+.bau-word .bau-slot:nth-child(odd) .bau-piece.placed { color: var(--waid); }
+.bau-col .bau-slot::after { background: transparent; border: 1px solid var(--linie); font-family: var(--font-titel); font-size: 19px; color: var(--walnuss); }
+.treppe-step, .wf-text, .echo-text, .spur-svg {
+  border: 1px solid var(--linie-zart); border-radius: 16px 14px 17px 13px;
+  box-shadow: inset 0 0 0 3px var(--blatt), inset 0 0 0 4px rgba(70, 54, 34, .1), var(--shadow);
+}
+.echo-text { background: var(--blatt) var(--korn); background-size: 180px 180px; }
+.tu-scene { border-radius: 6px; background: linear-gradient(180deg, var(--himmel-hell) 0%, var(--blatt) 55%, var(--moos-hell) 100%);
+  box-shadow: inset 0 0 0 1px var(--linie), inset 0 0 0 5px rgba(251, 248, 240, .7), inset 0 0 0 6px var(--linie-zart); }
+.tu-thing { border-width: 1.5px; border-radius: 14px; }
+.tu-thing.picked { border-color: var(--ocker); background: var(--ocker-hell); }
+.tu-target { border: 1.5px dashed var(--erde); border-radius: 16px; }
+.tu-target.over { background: var(--ocker-hell); border-color: var(--ocker); }
+.wf-q-row { background: var(--ocker-hell); border: 1px solid var(--linie-zart); border-radius: 14px; }
+.wf-text .w.wf-right { background: var(--moos-hell); box-shadow: inset 0 -3px 0 var(--moos); }
+mark.neu { background: var(--ocker-hell); box-shadow: inset 0 -3px 0 var(--sonne); }
+mark.pron { background: var(--ocker-hell); box-shadow: inset 0 -3px 0 var(--ocker); }
+.echo-title { font-family: var(--font-titel); font-weight: 600; color: var(--walnuss); }
+.tal-pic { box-shadow: 0 0 0 1px var(--linie-zart), 0 0 0 5px rgba(251, 248, 240, .8), 0 0 0 6px var(--linie-zart); }
