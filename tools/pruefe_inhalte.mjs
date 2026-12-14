@@ -89,8 +89,10 @@ for (const t of TYPES) {
     if (it.id !== undefined) { if (ids.has(it.id)) E(`${where}: id doppelt`); ids.add(it.id); }
     else if (!['ieei', 'anlaut'].includes(t)) E(`${where}: id fehlt`);
     if (it.lvl !== undefined && ![1, 2, 3].includes(it.lvl)) E(`${where}: lvl ${it.lvl}`);
+    if (it.season !== undefined && !['fruehling', 'sommer', 'herbst', 'winter'].includes(it.season)) E(`${where}: season ${it.season}`);
+    if (it.season !== undefined && !it.place) E(`${where}: season ohne place`);
     if (it.place !== undefined) { if (!placeIds.has(it.place)) E(`${where}: Ort ${it.place} unbekannt`); else perPlace[it.place] = (perPlace[it.place] || 0) + 1;
-      const pl = placeIds.get(it.place); if (pl) { const mix = pl.mix || { [pl.type]: 0 }; if (!(t in mix)) W(`${where}: Ort ${it.place} hat ${t} nicht im mix`); } }
+      const pl = placeIds.get(it.place); if (pl) { const mix = Object.assign({}, pl.mix || { [pl.type]: 0 }, it.season && pl.seasonMix ? pl.seasonMix[it.season] : {}); if (!(t in mix)) W(`${where}: Ort ${it.place} hat ${t} nicht im mix`); } }
     for (const k of NEED[t] || []) if (it[k] === undefined) E(`${where}: Feld ${k} fehlt`);
     walkStrings(it, (s, p) => { if (/[<>]/.test(s)) E(`${where}${p}: < oder >`); const b = badEmoji(s); if (b) E(`${where}${p}: Emoji ${b} zu neu (nach Unicode 12)`); });
     // Formen-Details

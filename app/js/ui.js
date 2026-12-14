@@ -445,7 +445,12 @@
   // Aufgaben einer Runde: ein Ort kann mehrere Übungsformen mischen (place.mix = {typ: Anzahl}).
   // Die Übungsformen kommen in Blöcken, damit die Aufgabenstellung nicht ständig wechselt.
   function pickItems(place, level) {
-    var mix = place.mix || {}; if (!place.mix) mix[place.type] = 0;
+    var mix = {}, base = place.mix || {};
+    Object.keys(base).forEach(function (t) { mix[t] = base[t]; });
+    if (!place.mix) mix[place.type] = 0;
+    // Gast-Übungsform der Jahreszeit (js/heimat_*.js): Dorf und Tal bekommen je Jahreszeit eine andere dazu
+    var se = L.store.season ? L.store.season() : '', extra = place.seasonMix && place.seasonMix[se];
+    if (extra) Object.keys(extra).forEach(function (t) { if (!(t in mix)) mix[t] = extra[t]; });
     var items = [];
     Object.keys(mix).forEach(function (t) {
       if (!L.ex[t]) return;
