@@ -2,7 +2,7 @@
    Strategie: Alle Dateien einer Version liegen gemeinsam in einem Cache (cache-first), damit nie
    alte und neue Dateien gemischt werden. Eine neue Version wird beim Installieren komplett am
    HTTP-Cache vorbei geladen; die Seite (js/main.js) lädt danach einmal neu, sobald das Kind auf der Karte ist. */
-var VERSION = 'lieschen-v9';
+var VERSION = 'lieschen-v10';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/tal.css', 'css/winter.css', 'css/jahr_ex.css', 'css/jahr.css',
   'js/content.js', 'js/content_mehr.js', 'js/content_tal.js', 'js/jahr_fruehling.js', 'js/jahr_sommer.js', 'js/jahr_herbst.js', 'js/jahr_winter.js', 'js/syllables.js', 'js/store.js', 'js/speech.js', 'js/stimme.js', 'js/art.js', 'js/art_tal.js', 'js/art_jahr.js', 'js/art_jahr2.js',
