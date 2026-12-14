@@ -31,7 +31,9 @@ def save_bank(files):
         "(function (L) {\n  'use strict';\n  L.audioBank = { name: 'Carlotta', base: 'audio/carlotta/', files: " + body + "\n  };\n})(window.L = window.L || {});\n")
 
 def pauses(mp3):
-    out = subprocess.run(['ffmpeg', '-hide_banner', '-i', mp3, '-af', 'silencedetect=noise=-40dB:d=0.25', '-f', 'null', '-'],
+    # Für Wortlisten (kurze Pausen) feiner suchen: STILLE="-30dB:0.08" – das Zuordnen wählt dann die passenden Pausen
+    noise, d = os.environ.get('STILLE', '-40dB:0.25').split(':')
+    out = subprocess.run(['ffmpeg', '-hide_banner', '-i', mp3, '-af', 'silencedetect=noise=%s:d=%s' % (noise, d), '-f', 'null', '-'],
                          capture_output=True, text=True).stderr
     ends = [(float(a), float(b)) for a, b in re.findall(r'silence_end: ([\d.]+) \| silence_duration: ([\d.]+)', out)]
     dur = float(re.search(r'Duration: (\d+):(\d+):([\d.]+)', out).groups()[2]) + 60 * float(re.search(r'Duration: (\d+):(\d+)', out).group(2))
@@ -144,30 +146,48 @@ def main(batch_path, mp3, words_path=None):
         save_bank(files)
         print(len(batch), 'Sätze geschnitten;', len(files), 'Aufnahmen insgesamt')
         return
-    words = [w for w in json.load(open(words_path, encoding='utf-8')) if w.get('type', 'word') == 'word']
+    words = json.load(open(words_path, encoding='utf-8'))
+    words = [w for w in (words['words'] if isinstance(words, dict) else words) if w.get('type', 'word') == 'word']
     os.makedirs(OUT, exist_ok=True)
     files = load_bank()
-    i = 0
-    for n, item in enumerate(batch):
+    # Wort-Zeitstempel (z. B. aus der ElevenLabs-Transkription) geben die grobe Lage; geschnitten wird
+    # in der Stille, die der Mitte zwischen zwei Einträgen am nächsten liegt.
+    out = subprocess.run(['ffmpeg', '-hide_banner', '-i', mp3, '-af', 'silencedetect=noise=-35dB:d=0.06', '-f', 'null', '-'],
+                         capture_output=True, text=True).stderr
+    sil = [(float(e) - float(d), float(e)) for e, d in re.findall(r'silence_end: ([\d.]+) \| silence_duration: ([\d.]+)', out)]
+    total = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3],
+                                 capture_output=True, text=True).stdout)
+    norm = lambda t: re.sub(r'[^\wäöüß]', '', t.lower())
+    i, firsts, lasts = 0, [], []
+    for item in batch:
         toks = item.get('say', item['text']).split()
         seg = words[i:i + len(toks)]
-        if len(seg) != len(toks):
-            sys.exit('Zu wenige Wörter bei: ' + item['text'])
-        # Plausibel? erster und letzter Token müssen passen (ohne Satzzeichen)
-        norm = lambda t: re.sub(r'[^\wäöüß]', '', t.lower())
-        if norm(seg[0]['text']) != norm(toks[0]) or norm(seg[-1]['text']) != norm(toks[-1]):
+        if len(seg) != len(toks) or norm(seg[0]['text']) != norm(toks[0]) or norm(seg[-1]['text']) != norm(toks[-1]):
             sys.exit('Zeitstempel passen nicht bei: %r / %r' % (item['text'], [w['text'] for w in seg]))
-        start = max(0, seg[0]['start'] - 0.06)
-        nxt = words[i + len(toks)]['start'] if i + len(toks) < len(words) else seg[-1]['end'] + 0.5
-        end = min(seg[-1]['end'] + 0.25, (seg[-1]['end'] + nxt) / 2)
+        firsts.append(seg[0]); lasts.append(seg[-1]); i += len(toks)
+    if i != len(words):
+        sys.exit('Mehr Wörter in der Aufnahme als erwartet: %d statt %d' % (len(words), i))
+    cuts = []   # (ende des vorigen, anfang des nächsten)
+    for n in range(len(batch) - 1):
+        a, b = lasts[n]['end'], firsts[n + 1]['start']
+        mid = (a + b) / 2
+        near = [x for x in sil if x[1] > a - 0.5 and x[0] < b + 0.5]
+        if not near:
+            sys.exit('Keine Pause zwischen %r und %r' % (batch[n]['text'], batch[n + 1]['text']))
+        x = min(near, key=lambda x: 0 if x[0] <= mid <= x[1] else min(abs(x[0] - mid), abs(x[1] - mid)))
+        cuts.append(x)
+    lead = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0
+    for n, item in enumerate(batch):
+        st = lead if n == 0 else cuts[n - 1][1]
+        en = total if n == len(batch) - 1 else cuts[n][0]
+        st, en = max(0, st - 0.05), min(total, en + 0.15)
+        if en - st < 0.25:
+            sys.exit('Zu kurz: %r (%.2f s)' % (item['text'], en - st))
         name = hashlib.sha1(item['key'].encode()).hexdigest()[:10] + '.mp3'
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '%.3f' % start, '-to', '%.3f' % end, '-i', mp3,
-                        '-af', 'afade=t=in:d=0.02,areverse,afade=t=in:d=0.06,areverse', '-ac', '1', '-b:a', '64k',
-                        os.path.join(OUT, name)], check=True)
+        cut(mp3, st, en, name)
         files[item['key']] = name
-        i += len(toks)
     save_bank(files)
-    print(len(batch), 'Sätze geschnitten;', len(files), 'Aufnahmen insgesamt')
+    print(len(batch), 'Einträge geschnitten;', len(files), 'Aufnahmen insgesamt')
 
 if __name__ == '__main__':
     main(*sys.argv[1:4])
