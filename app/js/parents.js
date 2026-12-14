@@ -171,6 +171,7 @@
       '</fieldset>' +
       '<fieldset><legend>Jahreszeiten</legend>' +
         check('set-season', 'Jahreszeiten-Schmuck (Schnee und Lichter auf der Karte im Winter)', st.season !== false) +
+        check('set-tagesfund', 'Tagesgeheimnis (jeden Tag ein kleines Rätsel, auf der Karte versteckt)', st.tagesfund !== false) +
         check('set-advent', 'Advent: Lichtspirale mit Versen und Nikolausstiefel', st.advent !== false) +
         '<p class="note small">Die Lichtspirale zählt Lesetage, nicht Leistung. Verpasste Tage sind kein Problem.</p>' +
         (L.winter && L.winter.forced && L.winter.forced() ? '<p class="note warn">Ein Testdatum ist aktiv: ' + esc(L.winter.forced()) + '. Schnee, Lichtspirale und Stiefel richten sich danach.' +
@@ -199,6 +200,7 @@
     body.querySelector('#set-sounds').addEventListener('change', function (e) { st.sounds = e.target.checked; done(); });
     body.querySelector('#set-open').addEventListener('change', function (e) { st.allOpen = e.target.checked; done(); });
     body.querySelector('#set-season').addEventListener('change', function (e) { st.season = e.target.checked; done(); });
+    body.querySelector('#set-tagesfund').addEventListener('change', function (e) { st.tagesfund = e.target.checked; done(); });
     body.querySelector('#set-advent').addEventListener('change', function (e) { st.advent = e.target.checked; done(); });
     body.querySelector('.new-comp').addEventListener('click', function () { L.ui.onboarding(); });
     body.querySelector('.reset').addEventListener('click', function () {

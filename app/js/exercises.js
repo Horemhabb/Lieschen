@@ -20,16 +20,27 @@
   }
   // placeId (optional): Einträge mit place === placeId kommen innerhalb jeder Stufe zuerst, dann Einträge ohne place;
   // Einträge für einen anderen Ort werden nie gezogen. Ohne placeId bleibt alles wie früher.
+  // Jahreszeiten-Aufgaben für Dorf und Tal (Feld season, js/heimat_*.js): nur in ihrer Jahreszeit.
+  // Sie kommen abwechselnd mit den festen Aufgaben, damit eine Runde halb neu und halb vertraut ist.
+  function curSeason() { try { return L.store && L.store.season ? L.store.season() : ''; } catch (e) { return ''; } }
+  function interleave(a, b) {
+    var out = [], i = 0;
+    while (i < a.length || i < b.length) { if (i < a.length) out.push(a[i]); if (i < b.length) out.push(b[i]); i++; }
+    return out;
+  }
   function byLevel(pool, level, n, placeId) {
-    var mine = false;
+    var mine = false, se = curSeason();
+    pool = pool.filter(function (x) { return !x.season || x.season === se; });
     if (placeId !== undefined && placeId !== null) {
       pool = pool.filter(function (x) { return !x.place || x.place === placeId; });
-      mine = pool.some(function (x) { return !!x.place; });
+      mine = pool.some(function (x) { return !!x.place && !x.season; });
     }
     function group(test) {
       var a = pool.filter(test);
-      if (!mine) return shuffle(a);
-      return shuffle(a.filter(function (x) { return !!x.place; })).concat(shuffle(a.filter(function (x) { return !x.place; })));
+      var zeit = shuffle(a.filter(function (x) { return !!x.season; }));
+      a = a.filter(function (x) { return !x.season; });
+      var base = !mine ? shuffle(a) : shuffle(a.filter(function (x) { return !!x.place; })).concat(shuffle(a.filter(function (x) { return !x.place; })));
+      return zeit.length ? interleave(zeit, base) : base;
     }
     var same = group(function (x) { return x.lvl === level; });
     if (same.length >= n) return same;
