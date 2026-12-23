@@ -72,6 +72,19 @@
 .jx-ans-t { font-size: clamp(20px, 5vw, 26px); font-weight: 700; }
 .jx-answers.no-pic .jx-ans-e { opacity: 0; height: 0; min-height: 0; overflow: hidden; }
 .jx-answers.no-pic .jx-ans { min-height: 88px; justify-content: center; }
+@media (min-width: 740px) {
+  .jx-answers { max-width: 780px; }
+  .jx-ans-t { font-size: 22px; }
+  .jx-answers.no-pic .jx-ans { min-height: 100px; padding-top: 34px; }
+}
+@media (max-width: 340px) { .jx-ans-t { font-size: 18px; } }
+/* Schmal: eine Antwort je Zeile, Bild links, Wort rechts */
+@media (max-width: 739px) {
+  .jx-answers, .jx-answers:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); max-width: 440px; gap: 12px; }
+  .jx-ans, .jx-answers.no-pic .jx-ans { flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 68px; padding: 8px 44px 8px 16px; text-align: left; }
+  .jx-ans-e { font-size: 34px; min-width: 44px; text-align: center; }
+  .jx-answers.no-pic .jx-ans-e { min-width: 0; width: 0; margin-right: -14px; }
+}
 
 /* ---------- Vers ---------- */
 .jx-gedicht {

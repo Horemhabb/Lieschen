@@ -123,7 +123,12 @@
     var i = 0;
     function step() {
       if (i >= list.length || navigator.onLine === false) return;
-      fetch(list[i++]).catch(function () {}).then(function () { setTimeout(step, 150); });
+      var u = list[i++];
+      // schon aufgehoben? Dann nicht noch einmal lesen
+      (window.caches ? caches.match(u) : Promise.resolve(null)).catch(function () { return null; }).then(function (hit) {
+        if (hit) { setTimeout(step, 5); return; }
+        fetch(u).catch(function () {}).then(function () { setTimeout(step, 150); });
+      });
     }
     setTimeout(step, 8000);
   }

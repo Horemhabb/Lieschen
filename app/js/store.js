@@ -474,7 +474,7 @@
     var n = Math.min(WEEKS, Math.floor(day / 7) + 1);
     var ws = addDays(st, (n - 1) * 7), we = n >= WEEKS ? addDays(next, -1) : addDays(ws, 6);
     var se = season(d);
-    return { season: se, week: n, start: ws, end: we, daysLeft: Math.max(1, dayDiff(d, we) + 1), day: day, id: weekSheetId(se, n) };
+    return { season: se, week: n, start: ws, end: we, daysLeft: Math.max(1, dayDiff(d, we) + 1), day: day, id: weekSheetId(se, n, d) };
   }
   // { season (die nächste), start, daysUntil (mindestens 1), weeksUntil (ganze Wochen), weeks, days (Rest-Tage),
   //   passed (vergangene Tage dieser Jahreszeit), total (Tage dieser Jahreszeit) }
@@ -485,7 +485,68 @@
       passed: Math.max(0, dayDiff(st, d)), total: dayDiff(st, next) };
   }
   var SEASON_SHORT = { fruehling: 'fr', sommer: 'so', herbst: 'he', winter: 'wi' };
-  function weekSheetId(se, n) { return 'wk_' + SEASON_SHORT[se] + (n < 10 ? '0' : '') + n; }
+  // Blatt-id der n-ten Woche; d (optional) sagt, um welches Jahr es geht
+  function weekSheetId(se, n, d) {
+    var nr = order(se, seasonYear(se, d))[n - 1] || n;
+    return 'wk_' + SEASON_SHORT[se] + (nr < 10 ? '0' : '') + nr;
+  }
+
+  /* ----- Bewegliche Feste -----
+     Fasching, Ostern und Pfingsten wandern mit dem Osterdatum. Ihre Wochenblätter (wk_wi11, wk_fr05, wk_fr12)
+     wandern mit, die Nachbarn rücken auf. Wochen mit festem Datum (Lichtmess, Maibaum …) bleiben, wo sie sind.
+     Die Blatt-ids ändern sich nie, also bleibt jeder Stempel bei seinem Blatt. */
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+      g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    return noon(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+  }
+  // Jahr, in dem die Jahreszeit se beginnt: die laufende, sonst die nächste
+  function seasonYear(se, d) {
+    d = d || now();
+    if (season(d) === se) return seasonStart(d).getFullYear();
+    var y = d.getFullYear();
+    return noon(y, SEASON_MONTH[se], 1) < d ? y + 1 : y;
+  }
+  // Woche eines Festtags. Fällt er auf den ersten Tag einer Woche, gilt die Woche davor (sie bereitet das Fest vor).
+  function festWeek(d, st) { var t = dayDiff(st, d); if (t % 7 === 0) t--; return Math.floor(t / 7) + 1; }
+  function move(list, from, to) { var x = list.splice(from - 1, 1)[0]; list.splice(to - 1, 0, x); }
+  var orders = {};
+  // Blatt-Nummern in der Reihenfolge der Wochen 1–13
+  function order(se, y) {
+    var k = se + y; if (orders[k]) return orders[k];
+    var o = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], st = noon(y, SEASON_MONTH[se], 1), n;
+    if (se === 'winter') {
+      n = Math.max(10, Math.min(WEEKS, festWeek(addDays(easter(y + 1), -47), st)));   // Faschingsdienstag
+      if (n === 10) { o[8] = 10; o[9] = 11; o[10] = 9; }       // sehr früh: Lichtmess eine Woche vor, Spinnstube danach
+      else move(o, 11, n);
+    } else if (se === 'fruehling') {
+      n = festWeek(easter(y), st);
+      if (n <= 4) { o[2] = 4; o[3] = 5; o[4] = 3; }            // früh: Tagundnachtgleiche in die 3. Woche (20. März)
+      else move(o, 5, Math.min(8, n));                         // spätestens vor der Maibaum-Woche
+      n = festWeek(addDays(easter(y), 49), st);
+      move(o, 12, Math.max(11, Math.min(WEEKS, n)));           // im Juni: letzte Frühlingswoche, dann heißt es „Bald ist Pfingsten“
+    }
+    return (orders[k] = o);
+  }
+  // sheet.week der Wochenblätter richtet sich nach dem Jahr; Begrüßungen, die einen Tag nennen, passen sich an
+  function setupWeeks() {
+    var C = L.content, W = (C && C.wochen) || {};
+    ((C && C.sheets) || []).forEach(function (sh) {
+      var m = /^wk_(fr|so|he|wi)(\d\d)$/.exec(sh.id || '');
+      if (!m || typeof sh.week !== 'number') return;
+      Object.defineProperty(sh, 'week', { enumerable: true, configurable: true, get: function () { return order(sh.season, seasonYear(sh.season)).indexOf(+m[2]) + 1; } });
+    });
+    function gruss(id, passt, sonst) {
+      var w = W[id]; if (!w || typeof w.gruss !== 'string') return;
+      var normal = w.gruss, sh = sheetDef(id);
+      Object.defineProperty(w, 'gruss', { enumerable: true, configurable: true, get: function () { return passt(sh.week, seasonYear(sh.season)) ? normal : sonst; } });
+    }
+    gruss('wk_wi10', function (n) { return n === 10; }, 'Bald ist Lichtmess. Wir ziehen Kerzen aus Bienenwachs, und die Tage sind schon spürbar länger.');
+    gruss('wk_wi11', function (n, y) { return addDays(easter(y + 1), -52) < noon(y + 1, 2, 1); }, 'Bald ist Fasching. Wir basteln schon Masken, spielen Theater und treiben mit Trommeln den Winter aus.');
+    gruss('wk_wi13', function (n) { return n === 13; }, 'Der Winter geht langsam zu Ende. Am Fenster keimt die Saat, und draußen rufen die ersten Vögel schon nach dem Frühling.');
+    gruss('wk_fr12', function (n, y) { return addDays(easter(y), 49) < noon(y, 5, 1); }, 'Der Holunder blüht wie weiße Teller voller Sterne. Bald ist Pfingsten, und die Leute holen schon frisches Birkengrün ins Dorf.');
+  }
   function isWeekSheet(sh) { return !!sh && typeof sh.week === 'number' && SEASONS.indexOf(sh.season) >= 0; }
 
   function placesOn(sheetId) { return L.content.places.filter(function (p) { return sheetOf(p) === sheetId; }); }
@@ -652,8 +713,9 @@
     finishRound: finishRound, boxAdd: boxAdd, boxGood: boxGood, boxFor: boxFor,
     season: season, seasons: SEASONS, now: now, sheetDone: sheetDone,
     // Wochenkreis
-    week: week, nextSeason: nextSeason, weekStart: weekStart, seasonStart: seasonStart, weekSheetId: weekSheetId, isWeekSheet: isWeekSheet,
+    easter: easter, week: week, nextSeason: nextSeason, weekStart: weekStart, seasonStart: seasonStart, weekSheetId: weekSheetId, isWeekSheet: isWeekSheet,
     weekSheets: weekSheets, currentWeekSheet: currentWeekSheet, homeSheet: homeSheet, sheetPreview: sheetPreview, sheetVisible: sheetVisible,
     placesOn: placesOn, askPersist: function () { persistAsked = false; persist(); }
   };
+  setupWeeks();
 })(window.L = window.L || {});

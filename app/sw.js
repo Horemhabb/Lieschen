@@ -7,8 +7,10 @@
    geladen, sondern beim ersten Ansehen aufgehoben (cache-first). js/main.js holt die Bilder der laufenden
    Jahreszeit einmal im Hintergrund. Ändert sich ein Bild, bekommt es einen neuen Dateinamen – oder BILDER
    wird hochgezählt (dann werden alle Bilder neu geholt). */
-var VERSION = 'lieschen-v16';
+var VERSION = 'lieschen-v17';
 var BILDER = 'lieschen-bilder-v1';
+// Aufnahmen (audio/…) ebenso: eigener Speicher, der Updates übersteht. Neue Aufnahme = neuer Dateiname, sonst TON hochzählen.
+var TON = 'lieschen-ton-v1';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/tal.css', 'css/winter.css', 'css/jahr_ex.css', 'css/jahr.css', 'css/tagesfund.css', 'css/neu_ex.css', 'css/wochen.css', 'css/lieschen3.css',
   'js/content.js', 'js/content_mehr.js', 'js/content_tal.js', 'js/jahr_fruehling.js', 'js/jahr_sommer.js', 'js/jahr_herbst.js', 'js/jahr_winter.js', 'js/heimat_fruehling.js', 'js/heimat_sommer.js', 'js/heimat_herbst.js', 'js/heimat_winter.js', 'js/syllables.js', 'js/store.js', 'js/speech.js', 'js/stimme.js', 'js/wochen_winter.js', 'js/wochen_fruehling.js', 'js/wochen_sommer.js', 'js/wochen_herbst.js',
@@ -31,17 +33,35 @@ function load(c, f, optional) {
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
     return Promise.all(FILES.map(function (f) { return load(c, f, false); }).concat(OPTIONAL.map(function (f) { return load(c, f, true); })));
-  }).then(function () { return self.skipWaiting(); }));
+  }).then(retteTon).then(function () { return self.skipWaiting(); }));
 });
+// Bis v16 lagen die Aufnahmen im Speicher der Programmversion: einmal umziehen, statt 17 MB neu zu laden.
+// Ein Fehler dabei hält das Update nicht auf.
+function retteTon() {
+  return caches.keys().then(function (keys) {
+    return caches.open(TON).then(function (ziel) {
+      return keys.filter(function (k) { return /^lieschen-v\d+$/.test(k) && k !== VERSION; }).reduce(function (p, k) {
+        return p.then(function () { return caches.open(k); }).then(function (alt) {
+          return alt.keys().then(function (reqs) {
+            return reqs.filter(function (r) { return isTon(new URL(r.url)); }).reduce(function (q, r) {
+              return q.then(function () { return alt.match(r); }).then(function (res) { return res ? ziel.put(r, res) : null; });
+            }, Promise.resolve());
+          });
+        });
+      }, Promise.resolve());
+    });
+  }).catch(function () {});
+}
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k.indexOf('lieschen-') === 0 && k !== VERSION && k !== BILDER; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k.indexOf('lieschen-') === 0 && k !== VERSION && k !== BILDER && k !== TON; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 // Die Seite kann eine wartende Version sofort übernehmen lassen (falls skipWaiting beim Installieren nicht griff)
 self.addEventListener('message', function (e) {
   if (e.data === 'skipWaiting' || (e.data && e.data.type === 'skipWaiting')) self.skipWaiting();
 });
+function isTon(url) { return /\/audio\/.+\.(mp3|m4a|ogg)$/i.test(url.pathname); }
 function isImage(url) { return /\/img\/.+\.(webp|png|jpe?g|avif|svg)$/i.test(url.pathname); }
 self.addEventListener('fetch', function (e) {
   var req = e.request;
@@ -49,6 +69,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (isImage(url)) { e.respondWith(image(req)); return; }
+  if (isTon(url)) { e.respondWith(ton(req)); return; }
   var nav = req.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname);
   e.respondWith(caches.open(VERSION).then(function (c) {
     // Seitenaufrufe (auch mit ?datum=…) bekommen immer die index.html dieser Version
@@ -71,6 +92,19 @@ function image(req) {
   return caches.open(BILDER).then(function (c) {
     return c.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res && res.status === 200 && res.type === 'basic') c.put(req, res.clone()).catch(function () {});
+        return res;
+      });
+    });
+  }).catch(function () { return fetch(req); });
+}
+
+// Aufnahmen: aus dem Ton-Speicher, sonst aus dem Netz holen und aufheben
+function ton(req) {
+  return caches.open(TON).then(function (c) {
+    return c.match(req, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return req.headers.get('range') ? partial(hit, req.headers.get('range')) : hit;
       return fetch(req).then(function (res) {
         if (res && res.status === 200 && res.type === 'basic') c.put(req, res.clone()).catch(function () {});
         return res;
