@@ -1,0 +1,111 @@
+/* Lieschen – Jahreszeitentisch: Knopf auf der Karte, Tisch mit Tuch, Jahreskiste, Fundstück-Karte. */
+
+/* ---------- Knopf auf der Karte (oben links, wo meist Himmel ist) ---------- */
+.jt-map-btn {
+  position: absolute; z-index: 3; left: 3%; top: 2.2%;
+  width: 15%; min-width: 58px; max-width: 96px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--tinte, #33382c);
+}
+.jt-map-art {
+  display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--blatt, #fffdf7); background: var(--papier, #f8f4ea);
+  box-shadow: 0 0 0 1px var(--linie, rgba(70, 54, 34, .42)), var(--shadow, 0 2px 0 rgba(90, 76, 40, .10), 0 10px 26px rgba(90, 76, 40, .09));
+}
+.jt-map-art svg { width: 100%; height: 100%; }
+.jt-btn-name {
+  background: var(--blatt, #fffdf7); border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+  font-family: var(--font-titel, Georgia, serif); font-size: clamp(12px, 2.2vw, 16px); font-weight: 600; letter-spacing: .01em;
+  box-shadow: var(--shadow, 0 2px 8px rgba(90, 76, 40, .12));
+}
+.jt-map-btn:active { transform: scale(.95); }
+
+/* ---------- Bildschirm Jahreszeitentisch ---------- */
+.jahr-tisch { --jt-cloth: #b7cd94; --jt-deep: #86a466; }
+.jahr-tisch.jt-sommer { --jt-cloth: #e1c063; --jt-deep: #9c7a24; }
+.jahr-tisch.jt-herbst { --jt-cloth: #b4613e; --jt-deep: #83402a; }
+.jahr-tisch.jt-winter { --jt-cloth: #6d6ba2; --jt-deep: #4c4a7c; }
+.jahr-tisch .sub-head .btn svg { width: 24px; height: 24px; }
+.jt-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.jt-head h1 { margin-bottom: 4px; font-family: var(--font-titel, Georgia, 'Times New Roman', serif); font-weight: 600; letter-spacing: .01em; }
+.jt-season { margin: 0; color: var(--jt-deep); font-size: 1.05em; font-style: italic; letter-spacing: .04em; }
+.jt-lead { color: var(--tinte-2, #66674f); margin-bottom: 14px; }
+
+.jt-scene {
+  position: relative; margin: 0 auto; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  width: min(100%, calc((100vh - 250px) * 1.5)); min-width: min(100%, 300px); aspect-ratio: 3 / 2;
+  border-radius: var(--radius-gross, 20px);
+  box-shadow: var(--schatten-tief, 0 2px 3px rgba(60, 46, 28, .10), 0 16px 40px rgba(60, 46, 28, .18));
+  background: #f1e9d6;
+}
+.jt-scene::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; box-shadow: var(--rahmen, inset 0 0 0 1px rgba(70, 54, 34, .3)); }
+@supports (height: 100dvh) { .jt-scene { width: min(100%, calc((100dvh - 250px) * 1.5)); } }
+@media (orientation: portrait) and (max-width: 700px) { .jt-scene { aspect-ratio: 4 / 5; width: 100%; } }
+.jt-wall, .jt-cloth { position: absolute; left: 0; right: 0; }
+.jt-wall { top: 0; height: 62%; }
+.jt-cloth { bottom: 0; height: 56%; }
+.jt-wall svg, .jt-cloth svg { width: 100%; height: 100%; }
+.jt-vase { position: absolute; left: 6%; bottom: 46%; width: 21%; z-index: 1; }
+.jt-candle { position: absolute; right: 9%; bottom: 47%; width: 8%; z-index: 1; }
+.jt-vase svg, .jt-candle svg { width: 100%; height: auto; }
+@media (orientation: portrait) and (max-width: 700px) {
+  .jt-wall { height: 52%; } .jt-cloth { height: 62%; }
+  .jt-vase { width: 30%; bottom: 52%; left: 4%; } .jt-candle { width: 11%; bottom: 53%; }
+}
+.jt-flame { transform-origin: 50px 54px; animation: jtFlicker 3.2s ease-in-out infinite; }
+@keyframes jtFlicker { 0%, 100% { transform: scale(1, 1); } 40% { transform: scale(.96, 1.05); } 70% { transform: scale(1.03, .97); } }
+
+/* Fläche, auf der die Fundstücke liegen (oberer Teil des Tuchs) */
+.jt-zone { position: absolute; left: 8%; right: 8%; top: 53%; bottom: 17%; z-index: 2; }
+@media (orientation: portrait) and (max-width: 700px) { .jt-zone { top: 46%; bottom: 18%; left: 9%; right: 9%; } }
+.jt-piece {
+  position: absolute; width: clamp(56px, 15%, 118px); aspect-ratio: 1; padding: 0; margin: 0;
+  border: 0; background: none; cursor: grab; touch-action: none;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  transition: transform .18s ease, filter .18s ease;
+  -webkit-touch-callout: none;
+}
+@media (orientation: portrait) and (max-width: 700px) { .jt-piece { width: clamp(56px, 21%, 88px); } }
+.jt-piece svg { position: relative; width: 100%; height: 100%; pointer-events: none; }
+.jt-shadow { position: absolute; left: 14%; right: 14%; bottom: 4%; height: 16%; border-radius: 50%; background: rgba(50, 36, 20, .18); filter: blur(4px); pointer-events: none; }
+.jt-piece.lift { cursor: grabbing; transform: translate(-50%, -56%) rotate(var(--r, 0deg)) scale(1.1); filter: drop-shadow(0 8px 10px rgba(50, 36, 20, .22)); transition: none; }
+.jt-piece.lift .jt-shadow { opacity: .5; }
+.jt-piece:focus-visible { outline: 3px solid var(--indigo, #3d5a9e); outline-offset: 2px; border-radius: 50%; }
+.jt-say { text-align: center; min-height: 1.6em; margin: 12px 0 0; font-size: 22px; font-weight: 700; color: var(--tinte, #33382c); }
+
+/* ---------- Jahreskiste ---------- */
+.jt-modal { max-width: 640px; max-height: calc(100vh - 32px); overflow: auto; background: #f6efe0; }
+.jt-k-title { margin-top: 4px; font-family: var(--font-titel, Georgia, 'Times New Roman', serif); font-weight: 600; }
+.jt-k-lead { color: var(--tinte-2, #66674f); font-size: 18px; }
+.jt-kiste { display: grid; gap: 12px; text-align: left; margin: 6px 0 10px; }
+.jt-fach {
+  border-radius: 18px 16px 20px 14px; padding: 10px 12px 12px;
+  background: linear-gradient(180deg, rgba(255, 253, 247, .85), rgba(240, 230, 210, .85));
+  box-shadow: inset 0 0 0 2px rgba(143, 100, 64, .18), inset 0 6px 10px rgba(90, 60, 30, .06);
+  border-top: 5px solid var(--jt-f, #b7cd94);
+}
+.jt-fach.jt-sommer { --jt-f: #e1c063; } .jt-fach.jt-herbst { --jt-f: #b4613e; } .jt-fach.jt-winter { --jt-f: #6d6ba2; }
+.jt-fach h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: .04em; color: var(--tinte-2, #66674f); }
+.jt-fach-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+.jt-k-item { font: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px 6px; min-height: 44px;
+  background: none; border: 0; border-radius: 14px; cursor: pointer; color: var(--tinte, #33382c); }
+.jt-k-item:active { background: rgba(255, 255, 255, .6); }
+.jt-k-art { display: block; width: 62px; height: 62px; }
+.jt-k-art svg { width: 100%; height: 100%; }
+.jt-k-name { font-size: 15px; line-height: 1.2; text-align: center; }
+
+/* ---------- Karte am Rundenende ---------- */
+.end-card.jt-end { background: linear-gradient(160deg, var(--blatt, #fffdf7), #f4ecdb); }
+.jt-end-art { background: radial-gradient(circle at 50% 60%, #f6efe0 0, #efe4cc 70%); padding: 6px; border-radius: 50% !important; aspect-ratio: 1; }
+.jt-end-art svg { width: 100%; height: 100%; }
+.jt-end-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.jt-end-row .btn svg { width: 22px; height: 22px; }
+.jt-end-row .ear-mini { width: 44px; height: 44px; }
+
+/* ---------- Begleiter-Kleidung ---------- */
+.jt-wear { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jt-flame { animation: none; }
+  .jt-piece { transition: none; }
+}

@@ -1,0 +1,262 @@
+/* Lieschen – Wochenkreis: Perlenkette der 13 Wochen, Vorschau auf die nächste Jahreszeit, Wochenspruch,
+   Bilder (gemalt/gerendert) mit Ersatz, die Karte „Etwas hat geklemmt“. Markup: js/wochen.js und js/ui.js.
+   Farben und Rahmen kommen aus den Variablen in css/app.css (:root). */
+
+:root {
+  --wk-perle: 15.5%;             /* Größe einer Perle im Kreis (Anteil an der Kreisbreite) */
+  --wk-zeit: var(--winter);      /* Farbe der Jahreszeit (wird unten je Jahreszeit gesetzt) */
+}
+.wk-zeit-fruehling, .vs-zeit-fruehling { --wk-zeit: var(--fruehling); --wk-zeit-hell: #e6ecd3; --wk-zeit-tief: #5f7340; }
+.wk-zeit-sommer, .vs-zeit-sommer { --wk-zeit: var(--sommer); --wk-zeit-hell: #f3e6c2; --wk-zeit-tief: #8a6a22; }
+.wk-zeit-herbst, .vs-zeit-herbst { --wk-zeit: var(--herbst); --wk-zeit-hell: #f1dccf; --wk-zeit-tief: #7c3f26; }
+.wk-zeit-winter, .vs-zeit-winter { --wk-zeit: var(--winter); --wk-zeit-hell: #dfe5ee; --wk-zeit-tief: #44546e; }
+
+/* ---------- Bilder statt gezeichneter Szenen ---------- */
+.map-bg img, .map-bg .bild-ersatz, .map-bg .bild-ersatz svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.map-bg img { object-fit: cover; }
+.pin-art img, .pin-art .bild-ersatz, .pin-art .bild-ersatz svg { display: block; width: 100%; height: 100%; }
+.pin-art img { object-fit: cover; }
+.place-art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.place-art .bild-ersatz { display: block; }
+.place-art .bild-ersatz svg { display: block; width: 100%; height: auto; }
+.end-card-art img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.end-card-art .bild-ersatz svg { display: block; width: 100%; height: auto; }
+/* auf gemalten Karten: Namensschilder etwas kräftiger, damit sie vor dem Bild gut lesbar bleiben */
+.map-bild .pin-name { background: rgba(250, 245, 233, .96); box-shadow: 0 2px 8px rgba(50, 38, 22, .28); }
+
+/* ---------- Knopf über der Karte: Name des Blatts, darunter Jahreszeit und Woche ---------- */
+.rad-btn-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.rad-btn-text .rad-btn-name { max-width: 100%; }
+.rad-btn-sub { font-family: var(--font); font-size: 13px; font-weight: 400; letter-spacing: .03em; color: var(--tinte-2); line-height: 1.2; white-space: nowrap; }
+
+/* ---------- Unter der Begrüßung: Wochenspruch und Vorschau-Karte ---------- */
+@media (max-width: 899px) {
+  .greet { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .home-extra { grid-column: 1 / -1; }
+}
+.home-extra { display: flex; gap: 8px; align-items: stretch; min-width: 0; }
+.ws-btn, .vs-karte {
+  font: inherit; color: var(--walnuss); cursor: pointer; min-height: 48px; min-width: 0;
+  display: inline-flex; align-items: center; gap: 8px; text-align: left;
+  border: 1px solid var(--linie-zart); border-radius: 14px 12px 15px 11px;
+  background: linear-gradient(180deg, #fdfbf5, #f4eddd);
+  box-shadow: inset 0 0 0 3px rgba(253, 251, 245, .9), inset 0 0 0 4px rgba(70, 54, 34, .08), var(--shadow);
+}
+.ws-btn:active, .vs-karte:active { transform: scale(.98); }
+.ws-btn { flex: 0 0 auto; padding: 4px 14px 4px 10px; font-family: var(--font-titel); font-weight: 600; font-size: 19px; }
+.ws-btn svg { width: 22px; height: 22px; flex: none; color: var(--ocker); }
+.vs-karte { flex: 1 1 0; padding: 5px 12px 5px 8px; position: relative; overflow: hidden; }
+.vs-karte::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, var(--wk-zeit-hell, #e6ecd3), rgba(255, 255, 255, 0) 62%); opacity: .8; pointer-events: none; }
+.vs-karte > * { position: relative; }
+.vs-karte-e { font-size: 26px; line-height: 1; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px var(--linie-zart); }
+.vs-karte-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.vs-karte-wer { font-family: var(--font-titel); font-weight: 600; font-size: 19px; color: var(--walnuss); }
+.vs-karte-wann { font-size: 15px; color: var(--tinte-2); }
+.vs-mini { display: none; }
+@media (min-width: 900px) {
+  .home-extra { flex-direction: column; text-align: left; }
+  .ws-btn { justify-content: center; }
+  .vs-karte { flex: 0 0 auto; flex-wrap: wrap; padding: 8px 12px 10px 8px; }
+  .vs-mini { display: flex; flex: 1 1 100%; gap: 4px; justify-content: space-between; padding: 6px 4px 0; }
+  .vs-mini i { width: 9px; height: 9px; border-radius: 50%; background: var(--papier-3); box-shadow: inset 0 0 0 1px rgba(70, 54, 34, .12); }
+  .vs-mini i.an { background: var(--wk-zeit, var(--ocker)); }
+  .vs-mini i.heute { box-shadow: 0 0 0 3px rgba(214, 176, 100, .5); }
+}
+@media (max-width: 520px) {
+  .ws-btn { font-size: 17px; padding: 4px 10px 4px 8px; }
+  .vs-karte-wer { font-size: 17px; }
+  .vs-karte-wann { font-size: 14px; }
+}
+
+/* ======================================================================
+   Der Wochenkreis (Dialog)
+   ====================================================================== */
+.modal.wk-modal { max-width: 560px; padding: 16px 14px 14px; }
+.wk-title { margin: 2px 0 0; font-size: 32px; }
+.wk-zeit { margin: 0 0 4px; font-family: var(--font-titel); font-style: italic; font-size: 20px; color: var(--tinte-2); }
+.wk-grid { display: grid; gap: 10px; justify-items: center; }
+/* nie schmaler als 270px: sonst berühren sich die Perlen (Tippfläche 44px); der Dialog rollt dann */
+.wk-kreis { position: relative; min-width: min(100%, 270px); width: min(100%, 310px, 40vh); aspect-ratio: 1; margin: 4px auto 0; }
+@supports not (aspect-ratio: 1) { .wk-kreis { height: min(80vw, 340px, 46vh); } }
+.wk-faden { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wk-faden circle { fill: none; stroke: var(--walnuss); stroke-width: .9; opacity: .5; stroke-dasharray: 1.2 1.4; stroke-linecap: round; }
+
+/* Perle: Holzkugel in der Farbe der Jahreszeit */
+.wk-perle {
+  position: absolute; transform: translate(-50%, -50%);
+  width: var(--wk-perle); min-width: 44px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: none; font: inherit; color: var(--walnuss); -webkit-tap-highlight-color: transparent;
+}
+@supports not (aspect-ratio: 1) { .wk-perle { height: 44px; } }
+.wk-perle-in {
+  position: absolute; inset: 9%; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 36% 30%, #fffaf0 0, var(--wk-zeit-hell, #e8e2d2) 34%, var(--wk-zeit, #9a8d6e) 100%);
+  box-shadow: inset 0 -3px 5px rgba(60, 44, 24, .22), 0 0 0 1px var(--linie), 0 3px 6px rgba(60, 46, 28, .22);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.wk-perle-nr { font-family: var(--font-titel); font-weight: 600; font-size: clamp(16px, 4.4vw, 21px); line-height: 1; color: var(--wk-zeit-tief, var(--walnuss)); }
+.wk-perle-e { font-size: clamp(18px, 5vw, 25px); line-height: 1; }
+/* vergangene Woche ohne Stempel: etwas stiller; mit Fundstück oder ganz erwandert: warm */
+.wk-past .wk-perle-in { opacity: .92; }
+.wk-ganz .wk-perle-in { box-shadow: inset 0 -3px 5px rgba(60, 44, 24, .18), 0 0 0 2px #c9a24a, 0 0 0 4px rgba(201, 162, 74, .25), 0 3px 6px rgba(60, 46, 28, .22); }
+/* die laufende Woche leuchtet ruhig */
+.wk-now .wk-perle-in { inset: 2%; box-shadow: inset 0 -3px 5px rgba(60, 44, 24, .18), 0 0 0 2px #b08a3a, 0 0 0 7px rgba(214, 176, 100, .45), 0 4px 10px rgba(60, 46, 28, .25); animation: wkLeuchten 3.6s ease-in-out infinite; }
+@keyframes wkLeuchten { 0%, 100% { box-shadow: inset 0 -3px 5px rgba(60, 44, 24, .18), 0 0 0 2px #b08a3a, 0 0 0 6px rgba(214, 176, 100, .5), 0 4px 10px rgba(60, 46, 28, .25); } 50% { box-shadow: inset 0 -3px 5px rgba(60, 44, 24, .18), 0 0 0 2px #b08a3a, 0 0 0 11px rgba(214, 176, 100, .22), 0 4px 10px rgba(60, 46, 28, .25); } }
+/* künftige Woche: wie hinter einem Seidentuch */
+.wk-future:not(.wk-offen) .wk-perle-in { background: radial-gradient(circle at 36% 30%, #fffdf8 0, #efe9dc 60%, #ddd5c2 100%); box-shadow: inset 0 0 0 1px rgba(70, 54, 34, .16); opacity: .85; }
+.wk-future:not(.wk-offen) .wk-perle-nr { color: var(--tinte-2); opacity: .55; font-weight: 500; }
+/* Woche ohne eigenes Blatt: kleine schlichte Perle */
+.wk-leer .wk-perle-in { inset: 24%; }
+.wk-leer .wk-perle-nr { font-size: 13px; }
+/* ausgewählt */
+.wk-sel .wk-perle-in { transform: scale(1.12); }
+.wk-sel:not(.wk-now) .wk-perle-in { box-shadow: inset 0 -3px 5px rgba(60, 44, 24, .18), 0 0 0 2px var(--walnuss), 0 0 0 5px rgba(91, 68, 49, .16), 0 4px 10px rgba(60, 46, 28, .25); }
+.wk-perle:focus-visible { outline: 3px solid var(--waid); outline-offset: 1px; }
+.wk-wackel .wk-perle-in, .wk-blatt.wk-wackel { animation: wkWackel .4s ease; }
+@keyframes wkWackel { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-3px); } 70% { transform: translateX(3px); } }
+/* oben in der Kette: die Knospe der nächsten Jahreszeit */
+.wk-knospe .wk-perle-in { inset: 6%; background: radial-gradient(circle at 40% 32%, #fffdf6, var(--wk-zeit-hell, #e6ecd3)); box-shadow: 0 0 0 1px var(--linie), 0 0 0 4px rgba(253, 251, 245, .9), 0 0 0 5px var(--linie-zart), 0 3px 8px rgba(60, 46, 28, .2); }
+
+/* Mitte: rundes Bild der gewählten Woche */
+.wk-mitte {
+  position: absolute; left: 50%; top: 50%; width: 52%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  padding: 0; border: 0; border-radius: 50%; overflow: hidden; cursor: pointer; background: var(--papier-2);
+  box-shadow: 0 0 0 1px var(--linie), 0 0 0 5px #f8f3e7, 0 0 0 6px var(--linie-zart), 0 8px 18px rgba(60, 46, 28, .22);
+}
+@supports not (aspect-ratio: 1) { .wk-mitte { height: 52%; } }
+.wk-mitte:disabled { cursor: default; }
+.wk-mitte-offen:active { transform: translate(-50%, -50%) scale(.98); }
+.wk-bild { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--wk-zeit-hell, var(--papier-2)); }
+.wk-bild img, .wk-bild svg, .wk-bild .bild-ersatz { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wk-bild img { object-fit: cover; }
+.wk-bild .bild-ersatz svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wk-schleier img, .wk-schleier svg, .wk-schleier .bild-ersatz { filter: blur(5px) saturate(.75); transform: scale(1.1); }
+.wk-mitte-schleier, .vs-fenster::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(250, 246, 236, .18), rgba(244, 238, 224, .5) 75%), var(--wolken);
+  background-size: auto, 260px 260px;
+}
+.wk-bild-leer { display: grid; place-items: center; background: radial-gradient(circle at 40% 32%, #fffdf6, var(--wk-zeit-hell, #e8e2d2)); }
+.wk-bild-e { font-size: 44px; opacity: .8; }
+
+/* Seite: Text zur gewählten Woche, weitere Blätter, Vorschau */
+.wk-seite { width: 100%; display: grid; gap: 10px; justify-items: center; }
+.wk-info { width: 100%; min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.wk-info-k { margin: 0; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--tinte-2); }
+.wk-info-t { margin: 0; font-family: var(--font-titel); font-weight: 600; font-size: 26px; line-height: 1.12; color: var(--walnuss); }
+.wk-info-x { margin: 2px 0 0; font-size: 18px; line-height: 1.35; max-width: 30em; }
+.wk-geh { margin-top: 6px; min-height: 50px; }
+.wk-blaetter { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; padding-top: 8px; border-top: 1px solid var(--linie-zart); }
+.wk-blatt {
+  font: inherit; font-family: var(--font-titel); font-weight: 600; font-size: 19px; line-height: 1.1; color: var(--tinte);
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 46px; padding: 4px 14px 5px; cursor: pointer;
+  background: rgba(251, 248, 240, .94); border: 1px solid var(--linie); border-radius: 11px;
+  box-shadow: inset 0 0 0 2px rgba(251, 248, 240, .9), inset 0 0 0 3px var(--linie-zart), 0 3px 8px rgba(60, 46, 28, .12);
+}
+.wk-blatt.on { background: var(--moos); color: #fbf8ef; border-color: #3c4b2a; box-shadow: inset 0 0 0 2px var(--moos), inset 0 0 0 3px rgba(251, 248, 239, .3), 0 3px 8px rgba(60, 46, 28, .2); }
+.wk-blatt.locked { color: var(--tinte-2); background: rgba(251, 248, 240, .55); border-style: dashed; box-shadow: none; font-weight: 500; }
+.wk-blatt-lock { display: flex; opacity: .7; }
+.wk-blatt-lock svg { width: 14px; height: 14px; }
+.vs-karte-kreis { width: 100%; flex: none; }
+.vs-karte-kreis .vs-mini { display: flex; flex: 0 0 auto; margin-left: auto; gap: 3px; padding: 0; }
+.vs-karte-kreis .vs-mini i { width: 7px; height: 7px; border-radius: 50%; background: var(--papier-3); }
+.vs-karte-kreis .vs-mini i.an { background: var(--wk-zeit, var(--ocker)); }
+@media (max-width: 420px) { .vs-karte-kreis .vs-mini { display: none; } }
+
+/* breit und niedrig (iPad quer, Handy quer): Kreis links, Text rechts */
+@media (min-width: 760px) and (orientation: landscape), (min-width: 900px) {
+  .modal.wk-modal { max-width: 860px; padding: 18px 22px 16px; }
+  .wk-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 22px; }
+  .wk-kreis { width: min(100%, 400px, 62vh); }
+  .wk-info { min-height: 150px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .wk-title { font-size: 24px; }
+  .wk-kreis { width: min(100%, 300px, 58vh); }
+  .wk-info { min-height: 0; }
+}
+@media (max-width: 520px) {
+  .modal-back:has(.wk-modal), .modal-back:has(.vs-modal) { padding-left: 8px; padding-right: 8px; }
+  .modal.wk-modal { padding: 12px 10px 12px; }
+  .wk-title { font-size: 27px; }
+  .wk-info-t { font-size: 23px; }
+  .wk-info-x { font-size: 17px; }
+}
+
+/* ======================================================================
+   Vorschau: die nächste Jahreszeit
+   ====================================================================== */
+.modal.vs-modal { max-width: 520px; padding: 16px 16px 14px; }
+.vs-fenster {
+  position: relative; width: min(64%, 240px); aspect-ratio: 4 / 3; margin: 2px auto 8px; overflow: hidden;
+  border-radius: 50% 50% 8px 8px / 62% 62% 8px 8px;      /* Fensterbogen */
+  box-shadow: 0 0 0 1px var(--linie), 0 0 0 6px #f8f3e7, 0 0 0 7px var(--linie-zart), var(--shadow);
+  background: var(--wk-zeit-hell, var(--papier-2));
+}
+.vs-fenster-e { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); z-index: 1; font-size: 40px; filter: drop-shadow(0 2px 3px rgba(60, 46, 28, .25)); animation: vsWiegen 5s ease-in-out infinite; }
+@keyframes vsWiegen { 0%, 100% { transform: translate(-50%, -50%) rotate(-4deg); } 50% { transform: translate(-50%, -54%) rotate(4deg); } }
+.vs-title { margin: 0; font-size: 32px; }
+.vs-noch { margin: 0 0 8px; font-family: var(--font-titel); font-style: italic; font-size: 24px; color: var(--wk-zeit-tief, var(--walnuss)); }
+/* Kette: je Woche eine Gruppe aus sieben Körnern */
+.vs-kette { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 9px; max-width: 420px; margin: 0 auto; padding: 10px 12px; border-radius: 16px; background: rgba(251, 248, 240, .8); box-shadow: inset 0 0 0 1px var(--linie-zart); }
+.vs-woche { display: inline-flex; gap: 2.5px; align-items: center; }
+.vs-korn { width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 62% 62% 40% 40%; background: var(--papier-3); box-shadow: inset 0 0 0 1px rgba(70, 54, 34, .12); }
+.vs-korn.an { background: radial-gradient(circle at 40% 30%, #fff6d8, var(--wk-zeit, var(--ocker)) 75%); box-shadow: 0 0 5px rgba(214, 176, 100, .7); }
+.vs-korn.heute { transform: scale(1.35); box-shadow: 0 0 0 2px rgba(214, 176, 100, .55), 0 0 9px rgba(214, 176, 100, .9); animation: vsHeute 2.8s ease-in-out infinite; }
+@keyframes vsHeute { 0%, 100% { box-shadow: 0 0 0 2px rgba(214, 176, 100, .55), 0 0 9px rgba(214, 176, 100, .9); } 50% { box-shadow: 0 0 0 4px rgba(214, 176, 100, .2), 0 0 12px rgba(214, 176, 100, .6); } }
+.vs-korn-satz { margin: 6px 0 2px; font-size: 16px; color: var(--tinte-2); }
+.vs-lese { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 6px; text-align: left; }
+.vs-text { margin: 0; font-size: 19px; line-height: 1.4; max-width: 26em; }
+.vs-lese .ear-mini { width: 46px; height: 46px; flex: none; }
+@media (max-height: 700px) {
+  .vs-fenster { width: min(44%, 170px); }
+  .vs-title { font-size: 27px; }
+  .vs-noch { font-size: 21px; margin-bottom: 4px; }
+}
+@media (min-width: 760px) and (max-height: 560px) and (orientation: landscape) { .vs-fenster { display: none; } }
+
+/* ======================================================================
+   Wochenspruch
+   ====================================================================== */
+.modal.ws-modal { max-width: 500px; }
+.ws-k { margin: 0; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--tinte-2); }
+.ws-title { margin: 0 0 8px; }
+.ws-vers { margin: 0 auto; padding: 14px 16px; max-width: 24em; text-align: left; border-radius: 14px 12px 15px 11px; background: var(--blatt); border: 1px solid var(--linie-zart); box-shadow: inset 0 0 0 3px var(--blatt), inset 0 0 0 4px rgba(70, 54, 34, .1), var(--shadow); }
+.ws-zeile { margin: 0; padding: 2px 6px; font-size: 22px; line-height: 1.5; border-radius: 6px; }
+.ws-zeile.reading { background: var(--ocker-hell); }
+.ws-tipp { margin: 8px 0 0; font-size: 16px; color: var(--tinte-2); }
+
+/* ======================================================================
+   Buch: Wochengeschichten
+   ====================================================================== */
+.book-week { margin: 16px 0 4px; max-width: 640px; font-family: var(--font-titel); font-weight: 600; font-size: 21px; color: var(--walnuss); }
+.book-week-nr { font-family: var(--font); font-size: 13px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--tinte-2); margin-right: 6px; }
+
+/* ======================================================================
+   „Etwas hat geklemmt“
+   ====================================================================== */
+.klemm-back { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(47, 46, 39, .5); }
+.klemm {
+  width: 100%; max-width: 420px; padding: 22px 22px 20px; text-align: center; background: var(--papier, #f3ede0); color: var(--tinte, #2f2e27);
+  border-radius: 18px 15px 19px 14px; box-shadow: inset 0 0 0 1px rgba(70, 54, 34, .42), inset 0 0 0 5px #fbf8f0, inset 0 0 0 6px rgba(70, 54, 34, .2), 0 20px 60px rgba(40, 36, 20, .3);
+}
+.klemm-art { width: 120px; height: 120px; margin: 0 auto 4px; }
+.klemm-art:empty { display: none; }
+.klemm-art svg { width: 100%; height: 100%; }
+.klemm h2 { margin: 0 0 6px; font-size: 30px; }
+.klemm-text { margin: 0 0 14px; font-size: 19px; }
+.klemm .row { justify-content: center; }
+
+/* ======================================================================
+   Elternbereich: diese Woche
+   ====================================================================== */
+.wo-ueber { max-width: 760px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--linie-zart); border-radius: 16px 14px 17px 13px; background: var(--blatt); box-shadow: inset 0 0 0 3px var(--blatt), inset 0 0 0 4px rgba(70, 54, 34, .1), var(--shadow); }
+.wo-ueber h2 { margin: 0 0 4px; }
+.wo-ueber p { margin: 4px 0; }
+.wo-ueber .wo-thema { font-family: var(--font-titel); font-weight: 600; font-size: 24px; color: var(--walnuss); }
+.wo-ruhe { margin: 14px 0; }
+.wo-ruhe > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-now .wk-perle-in, .vs-korn.heute, .vs-fenster-e, .wk-wackel .wk-perle-in, .wk-blatt.wk-wackel { animation: none; }
+}

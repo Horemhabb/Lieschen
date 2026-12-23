@@ -1,0 +1,71 @@
+{
+ "id": "wk_so05",
+ "thema": "Am Bach: Floß, Steine, Staudamm",
+ "orte": [
+  {
+   "id": "wk_so05a",
+   "name": "Das Floß",
+   "pos": [
+    -1.021,
+    0.463
+   ],
+   "radius": 1.4,
+   "hoch": 0.467,
+   "seit": -14,
+   "neigung": 22,
+   "punkt": [
+    330,
+    1200
+   ]
+  },
+  {
+   "id": "wk_so05b",
+   "name": "Die Trittsteine",
+   "pos": [
+    1.272,
+    2.386
+   ],
+   "radius": 1.442,
+   "hoch": 0.481,
+   "seit": 12,
+   "neigung": 22,
+   "punkt": [
+    700,
+    980
+   ]
+  },
+  {
+   "id": "wk_so05c",
+   "name": "Der Staudamm",
+   "pos": [
+    -1.139,
+    4.607
+   ],
+   "radius": 1.491,
+   "hoch": 0.497,
+   "seit": -10,
+   "neigung": 22,
+   "punkt": [
+    330,
+    700
+   ]
+  },
+  {
+   "id": "wk_so05d",
+   "name": "Das Wasserrad",
+   "pos": [
+    1.275,
+    7.283
+   ],
+   "radius": 1.551,
+   "hoch": 0.931,
+   "seit": 14,
+   "neigung": 22,
+   "punkt": [
+    680,
+    380
+   ]
+  }
+ ],
+ "weg": []
+}

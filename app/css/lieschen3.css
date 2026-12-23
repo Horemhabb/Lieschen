@@ -1,0 +1,308 @@
+/* Lieschen 3 – der Rahmen um die Bilder (Dezember 2026).
+ * Wird in index.html als letzte Stilvorlage geladen und verfeinert nur, was die anderen Dateien anlegen.
+ * Gedanke: Die Kartenbilder sind gerenderte Jahreszeitentisch-Dioramen. Der Rahmen drumherum soll aus denselben
+ * Stoffen sein – Aquarellpapier als Grund, Holz für Knöpfe und Legeplättchen, Pflanzenfilz für den Hauptknopf,
+ * feine Doppellinien wie bei alten Buchtafeln – und die Farbe der Jahreszeit leise mitschwingen lassen.
+ * Texturen: img/ui/papier.webp, holz.webp, filz.webp, perle_<jahreszeit>.webp; Titelbilder img/zeit/<jahreszeit>.webp
+ * (gerendert mit Blender, tools/blender). Fehlt eine Textur, bleibt die Farbe darunter stehen.
+ * Regeln: Lesetext bleibt Andika in dunkler Tinte auf hellem Grund (Kontrast ≥ 7 : 1), Tippflächen ≥ 44 px,
+ * keine neuen Animationen, keine CSS-Filter auf großen Flächen.
+ * Die Jahreszeit setzt js/ui.js (screen) als Klasse an <html>: zeit-fruehling | zeit-sommer | zeit-herbst | zeit-winter.
+ */
+
+/* ---------- Farbstimmung der Jahreszeit ---------- */
+:root, html.zeit-winter {
+  --zeit: #6c7f9a; --zeit-hell: #dfe5ee; --zeit-tief: #44546e; --zeit-hauch: rgba(108, 127, 154, .16);
+  --tex-papier: url(../img/ui/papier.webp);
+  --tex-holz: url(../img/ui/holz.webp);
+  --tex-filz: url(../img/ui/filz.webp);
+  --holz-hell: linear-gradient(180deg, rgba(255, 252, 245, .80), rgba(247, 238, 219, .84));
+  --holz-rand: rgba(112, 82, 44, .42);
+  --kante: 0 2px 0 rgba(128, 96, 54, .24);           /* sichtbare Dicke: Holzplättchen liegen auf dem Papier */
+  --tafel-licht: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 0 0 3px rgba(255, 252, 245, .55), inset 0 0 0 4px rgba(112, 82, 44, .12);
+}
+html.zeit-fruehling { --zeit: #8c9e5c; --zeit-hell: #e6ecd3; --zeit-tief: #55693a; --zeit-hauch: rgba(140, 158, 92, .17); }
+html.zeit-sommer { --zeit: #c39a43; --zeit-hell: #f3e6c2; --zeit-tief: #7e601d; --zeit-hauch: rgba(201, 160, 74, .17); }
+html.zeit-herbst { --zeit: #ad5f3d; --zeit-hell: #f1dccf; --zeit-tief: #7c3f26; --zeit-hauch: rgba(173, 95, 61, .14); }
+html.zeit-winter { --zeit: #6c7f9a; --zeit-hell: #dfe5ee; --zeit-tief: #44546e; --zeit-hauch: rgba(108, 127, 154, .16); }
+/* der Wochenkreis und die kleinen Karten nehmen die Farbe der laufenden Jahreszeit (Vorschau-Klassen setzen ihre eigene) */
+html[class*="zeit-"] { --wk-zeit: var(--zeit); --wk-zeit-hell: var(--zeit-hell); --wk-zeit-tief: var(--zeit-tief); }
+.wk-zeit-fruehling, .vs-zeit-fruehling { --wk-zeit: #8c9e5c; --wk-zeit-hell: #e6ecd3; --wk-zeit-tief: #55693a; }
+.wk-zeit-sommer, .vs-zeit-sommer { --wk-zeit: #c39a43; --wk-zeit-hell: #f3e6c2; --wk-zeit-tief: #7e601d; }
+.wk-zeit-herbst, .vs-zeit-herbst { --wk-zeit: #ad5f3d; --wk-zeit-hell: #f1dccf; --wk-zeit-tief: #7c3f26; }
+.wk-zeit-winter, .vs-zeit-winter { --wk-zeit: #6c7f9a; --wk-zeit-hell: #dfe5ee; --wk-zeit-tief: #44546e; }
+
+/* ---------- Grund: Aquarellpapier, oben ein Hauch der Jahreszeit ---------- */
+body {
+  background-color: #f2ebdc;
+  background-image:
+    radial-gradient(ellipse 90% 38% at 50% -6%, var(--zeit-hauch), transparent 72%),
+    radial-gradient(ellipse 60% 45% at 104% 104%, rgba(139, 154, 100, .12), transparent 70%),
+    radial-gradient(ellipse 130% 95% at 50% 40%, transparent 62%, rgba(110, 84, 50, .10)),
+    var(--tex-papier);
+  background-size: auto, auto, auto, 512px 512px;
+  background-attachment: scroll;
+}
+
+/* ---------- Tafeln: Papier mit Faser, feine Doppellinie ---------- */
+.greet-bubble, .bubble, .end-card, .kpi, .ws-vers, .wo-ueber, .story, .wi-card, .wi-vcard {
+  background-color: #fbf8f0;
+  background-image: linear-gradient(rgba(252, 249, 242, .72), rgba(252, 249, 242, .72)), var(--tex-papier);
+  background-size: auto, 512px 512px;
+}
+.bubble.good { background-image: linear-gradient(rgba(227, 230, 208, .9), rgba(227, 230, 208, .9)), var(--tex-papier); }
+.bubble.soft { background-image: linear-gradient(rgba(242, 230, 198, .9), rgba(242, 230, 198, .9)), var(--tex-papier); }
+.end-card.outdoor { background-image: linear-gradient(rgba(227, 230, 208, .9), rgba(227, 230, 208, .9)), var(--tex-papier); }
+.wi-end { background-image: linear-gradient(rgba(223, 227, 234, .92), rgba(223, 227, 234, .92)), var(--tex-papier); }
+
+/* Dialoge: Buchtafel mit Lesebändchen in der Farbe der Jahreszeit */
+.modal {
+  background-color: #f4eee1;
+  background-image: linear-gradient(var(--zeit), var(--zeit)), linear-gradient(rgba(246, 241, 230, .6), rgba(246, 241, 230, .6)), var(--tex-papier);
+  background-size: 100% 3px, auto, 512px 512px;
+  background-position: 0 10px, 0 0, 0 0;
+  background-repeat: no-repeat, repeat, repeat;
+  box-shadow: inset 0 0 0 1px var(--linie), inset 0 0 0 6px #f4eee1, inset 0 0 0 7px var(--linie-zart), 0 24px 60px rgba(40, 30, 20, .32);
+}
+.klemm { background-image: linear-gradient(rgba(246, 241, 230, .6), rgba(246, 241, 230, .6)), var(--tex-papier); background-size: auto, 512px 512px; }
+.modal-back { background: rgba(44, 42, 34, .46); }
+
+/* ---------- Knöpfe aus hellem Holz ---------- */
+.btn, .icon-btn, .rad-btn, .ws-btn, .wk-blatt, .chip, .sheet-tab {
+  background-color: #f6eedd;
+  background-image: var(--holz-hell), var(--tex-holz);
+  background-size: auto, 360px 360px;
+  background-position: 0 0, center;
+  border: 1px solid var(--holz-rand);
+}
+.btn, .icon-btn, .rad-btn, .ws-btn, .wk-blatt { box-shadow: var(--tafel-licht), var(--kante), var(--shadow); }
+.btn { color: var(--tinte); }
+.icon-btn, .rad-btn, .ws-btn { color: var(--walnuss); }
+.btn.soft:hover, .icon-btn:hover { background-image: linear-gradient(180deg, rgba(255, 250, 240, .72), rgba(242, 230, 205, .80)), var(--tex-holz); }
+.btn:active, .icon-btn:active { box-shadow: var(--tafel-licht), 0 1px 0 rgba(128, 96, 54, .24); }
+.icon-btn[aria-pressed="true"] { background-image: linear-gradient(rgba(241, 227, 195, .9), rgba(241, 227, 195, .9)), var(--tex-holz); border-color: var(--ocker); }
+.chip { box-shadow: var(--tafel-licht); background-image: linear-gradient(rgba(253, 250, 243, .86), rgba(253, 250, 243, .86)), var(--tex-holz); }
+.btn.danger { color: var(--krapp); }
+
+/* Hauptknopf: Pflanzenfilz in Moosgrün (gleich in allen Jahreszeiten – das Kind findet ihn immer wieder) */
+.btn.primary {
+  color: #fdfaf1; border-color: #3a4928;
+  background-color: #52663a;
+  background-image: linear-gradient(180deg, rgba(92, 116, 62, .84), rgba(66, 84, 44, .90)), var(--tex-filz);
+  background-size: auto, 300px 300px;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 230, .22), inset 0 0 0 3px rgba(82, 102, 58, .0), inset 0 0 0 4px rgba(253, 250, 241, .18), 0 2px 0 rgba(48, 60, 32, .35), var(--shadow);
+  text-shadow: 0 1px 0 rgba(30, 40, 20, .25);
+}
+.btn.primary:hover { background-image: linear-gradient(180deg, rgba(84, 106, 56, .88), rgba(60, 77, 40, .93)), var(--tex-filz); }
+
+/* Vorlese-Knöpfe: Bienenwachs-Gold, rund */
+.ear-mini, .ear {
+  background-color: #f4e6c2;
+  background-image: radial-gradient(circle at 38% 32%, rgba(255, 249, 228, .95), rgba(242, 226, 186, .78) 70%), var(--tex-holz);
+  background-size: auto, 220px 220px;
+  border: 1px solid rgba(150, 112, 50, .5);
+  box-shadow: inset 0 0 0 3px rgba(255, 249, 228, .55), inset 0 0 0 4px rgba(150, 112, 50, .16), 0 2px 0 rgba(150, 112, 50, .22), var(--shadow);
+}
+
+/* ---------- Antwortkarten und Legeplättchen ---------- */
+.card, .tile, .sent, .level, .choice, .chapter-btn, .wi-rate-btn, .wi-ans {
+  background-color: #fbf6ea;
+  background-image: linear-gradient(180deg, rgba(255, 253, 248, .88), rgba(251, 245, 232, .90)), var(--tex-holz);
+  background-size: auto, 420px 420px;
+  border: 1.5px solid rgba(112, 82, 44, .30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 0 0 3px rgba(255, 253, 248, .5), inset 0 0 0 4px rgba(112, 82, 44, .10), 0 3px 0 rgba(140, 108, 64, .22), 0 6px 14px rgba(70, 54, 34, .10);
+}
+.card:active, .tile:active, .sent:active, .level:active, .chapter-btn:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 0 0 4px rgba(112, 82, 44, .10), 0 1px 0 rgba(140, 108, 64, .22); }
+.level.on { background-image: linear-gradient(rgba(227, 230, 208, .92), rgba(227, 230, 208, .92)), var(--tex-filz); border-color: rgba(85, 104, 61, .55); }
+.right { background-image: none !important; }
+.word-card { color: var(--tinte); }
+.chapter-btn.locked { background-image: linear-gradient(rgba(246, 241, 230, .9), rgba(246, 241, 230, .9)); box-shadow: none; }
+.ch-nr { background: radial-gradient(circle at 38% 32%, #fffaf0, var(--zeit-hell)); border-color: var(--holz-rand); }
+
+/* ---------- Startseite ---------- */
+.screen.home .topbar { padding-bottom: 10px; border-bottom: 1px solid var(--linie-zart); box-shadow: 0 1px 0 rgba(255, 252, 245, .7); }
+.brand { color: var(--moos); text-shadow: 0 1px 0 rgba(255, 252, 245, .8); }
+.greet-bubble { border-color: rgba(112, 82, 44, .26); }
+.greet-bubble p { color: var(--tinte); }
+.rad-btn { border-radius: 999px; }
+.rad-btn-sub { color: var(--zeit-tief); font-weight: 700; letter-spacing: .04em; }
+.rad-btn-icon { border-radius: 50%; box-shadow: 0 0 0 2px var(--zeit-hell); }
+.ws-btn svg { color: var(--zeit-tief); }
+.vs-karte { background-image: var(--holz-hell), var(--tex-holz); background-size: auto, 360px 360px; border-color: var(--holz-rand); box-shadow: var(--tafel-licht), var(--kante), var(--shadow); }
+.vs-karte-e { background: rgba(255, 253, 247, .85); }
+/* kleine Wochenkette auf der Vorschau-Karte: Perlen der laufenden Jahreszeit */
+.vs-mini i { position: relative; }
+.vs-mini i.an { background-color: var(--zeit); background-size: cover; box-shadow: none; }
+html.zeit-winter .vs-mini i.an { background-image: url(../img/ui/perle_winter.webp); }
+html.zeit-fruehling .vs-mini i.an { background-image: url(../img/ui/perle_fruehling.webp); }
+html.zeit-sommer .vs-mini i.an { background-image: url(../img/ui/perle_sommer.webp); }
+html.zeit-herbst .vs-mini i.an { background-image: url(../img/ui/perle_herbst.webp); }
+@media (min-width: 900px) {
+  .vs-mini { gap: 2px; }
+  .vs-mini i { width: 13px; height: 13px; }
+  .vs-mini i.heute { box-shadow: 0 0 0 2px rgba(214, 176, 100, .6); }
+}
+
+/* Kartenblatt im Holzrahmen wie ein Kasten auf dem Jahreszeitentisch */
+.map {
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(90, 64, 30, .55), 0 0 0 9px #d8bd8c, 0 0 0 10px rgba(90, 64, 30, .45), 0 3px 0 10px rgba(110, 80, 40, .28), var(--schatten-tief);
+  margin: 13px 0 16px;
+}
+.map::before {
+  content: ''; position: absolute; inset: -10px; z-index: 0; pointer-events: none; border-radius: 6px;
+  background: var(--tex-holz) center / 300px 300px;
+}
+.map::after {
+  box-shadow: inset 0 0 0 1px rgba(90, 64, 30, .35), inset 0 3px 8px rgba(50, 36, 18, .28);
+}
+.map-bg { z-index: 0; }
+/* der Holzrahmen liegt außerhalb des Bildes: .map darf ihn nicht abschneiden */
+.map { overflow: visible; }
+.map-bg { overflow: hidden; border-radius: 4px; }
+.map::before { z-index: -1; }
+.map { isolation: isolate; }
+.map-season { overflow: hidden; border-radius: 4px; }
+@media (max-width: 520px) { .map { margin: 13px 10px 16px; width: calc(min(100%, 660px) - 20px); } }
+.map-bild .pin-name { background: rgba(250, 245, 233, .97); }
+.pin-name { border-color: rgba(112, 82, 44, .3); }
+
+/* Lichtspirale, Jahreszeitentisch, Stiefel auf Wochenblättern: an freie Stellen gelegt (js/wochen.js, freiePlaetze) */
+.map .wk-frei { transform: none; margin: 0; }
+.map .wk-frei:active { transform: scale(.95); }
+
+/* ---------- Ort ---------- */
+.place-art {
+  box-shadow: 0 0 0 1px rgba(90, 64, 30, .55), 0 0 0 9px #d8bd8c, 0 0 0 10px rgba(90, 64, 30, .45), 0 3px 0 10px rgba(110, 80, 40, .28), var(--schatten-tief);
+  margin: 12px;
+}
+.place-art::before {
+  content: ''; position: absolute; inset: -10px; z-index: -1; pointer-events: none; border-radius: 6px;
+  background: var(--tex-holz) center / 300px 300px;
+}
+.place-art { overflow: visible; isolation: isolate; }
+.place-art > img, .place-art > svg, .place-art > .bild-ersatz { border-radius: 4px; overflow: hidden; }
+.place-art::after { border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(90, 64, 30, .3), inset 0 3px 8px rgba(50, 36, 18, .22); }
+.place-info h1 { color: var(--walnuss); }
+.place-info h1::after { filter: none; }
+.stampcard { border-top-color: var(--linie-zart); }
+.stamp-slot { background: radial-gradient(circle, rgba(255, 252, 245, .85), rgba(255, 252, 245, .1) 72%); }
+
+/* ---------- Übung: zartes Band mit dem Ortsbild der Woche (sonst Titelbild der Jahreszeit) ---------- */
+.screen.round { position: relative; }
+.runde-band {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 0; pointer-events: none;
+  height: calc(max(14px, env(safe-area-inset-top, 0px)) + 78px); overflow: hidden;
+  background: linear-gradient(180deg, var(--zeit-hell), rgba(255, 255, 255, 0));
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 45%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 0, #000 45%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+  border-radius: 0 0 18px 18px;
+}
+.runde-band > img, .runde-band > svg, .runde-band > .bild-ersatz, .runde-band > .bild-ersatz > svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 58%; opacity: .5;
+}
+.runde-band > svg, .runde-band > .bild-ersatz > svg { height: auto; top: 50%; transform: translateY(-50%); }
+.round > *:not(.runde-band) { position: relative; z-index: 1; }
+.round-head { min-height: 64px; }
+.round .dots { flex: 0 1 auto; margin: 0 auto; padding: 8px 14px; border-radius: 999px; background: rgba(251, 247, 237, .9); border: 1px solid var(--linie-zart); box-shadow: 0 2px 6px rgba(60, 46, 28, .10); }
+.dots li { background: rgba(255, 253, 248, .9); border-color: rgba(90, 64, 30, .45); }
+.dots li.done { background: radial-gradient(circle at 40% 35%, #f5dfa0, var(--sonne) 70%); border-color: var(--ocker); }
+.dots li.now { background: var(--zeit-tief); border-color: var(--zeit-tief); }
+.instr { margin-top: 26px; }
+.instr p { color: var(--tinte); }
+@media (min-width: 740px) { .runde-band { height: calc(max(14px, env(safe-area-inset-top, 0px)) + 96px); } }
+
+/* ---------- Rundenende: Postkarte vom Ort mit Stempel ---------- */
+.end-top { align-items: center; gap: 22px; }
+.end-karte { position: relative; flex: none; width: min(100%, 360px); margin: 6px 14px 18px 6px; }
+.end-bild {
+  position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 3px; background: var(--zeit-hell);
+  box-shadow: 0 0 0 1px var(--linie), 0 0 0 8px #fbf8f0, 0 0 0 9px var(--linie-zart), var(--schatten-tief);
+  transform: rotate(-1.2deg);
+}
+.end-bild > img, .end-bild > svg, .end-bild > .bild-ersatz, .end-bild > .bild-ersatz > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.end-bild > svg, .end-bild > .bild-ersatz > svg { height: 100%; }
+.end-karte .stamp-big {
+  position: absolute; right: -14px; bottom: -22px; width: 118px; height: 118px; z-index: 1;
+  border-radius: 50%; background: radial-gradient(circle, rgba(251, 248, 240, .94) 58%, rgba(251, 248, 240, 0) 71%);
+}
+.end-top h1 { color: var(--walnuss); }
+@media (max-width: 520px) {
+  .end-top { gap: 10px; }
+  .end-karte { width: calc(100% - 28px); max-width: 360px; margin: 10px auto 22px; }
+  .end-karte .stamp-big { width: 104px; height: 104px; right: -10px; bottom: -24px; }
+}
+@media (min-width: 521px) and (max-width: 819px) { .end-karte { width: 300px; } }
+.end-card-art { box-shadow: 0 0 0 1px var(--linie), 0 0 0 4px #fbf8f0, 0 0 0 5px var(--linie-zart), 0 4px 10px rgba(60, 46, 28, .18); }
+
+/* ---------- Buch: Titelbild der Jahreszeit ---------- */
+.buch-kopf { position: relative; max-width: 640px; margin: 2px 0 8px; }
+.buch-bild {
+  position: relative; aspect-ratio: 3 / 1; overflow: hidden; border-radius: 3px; background: var(--zeit-hell);
+  box-shadow: 0 0 0 1px var(--linie), 0 0 0 7px #fbf8f0, 0 0 0 8px var(--linie-zart), var(--shadow);
+  margin: 8px 8px 14px;
+}
+.buch-bild > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; }
+.buch-titel h1 { margin-bottom: 4px; }
+.book-part { color: var(--walnuss); border-bottom: 1px solid var(--linie-zart); }
+.book-part-woche { color: var(--zeit-tief); }
+.book-week { color: var(--walnuss); }
+
+/* ---------- Vorschau: Wochen als Perlen, die laufende Woche mit ihren Tageskörnern ---------- */
+.vs-kette { display: block; max-width: 440px; padding: 12px 10px 10px; background: rgba(253, 250, 243, .78); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--linie-zart), inset 0 0 0 4px rgba(253, 250, 243, .7), inset 0 0 0 5px rgba(70, 54, 34, .08); }
+.vs-reihe { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 8px; justify-items: center; align-items: center; }
+@media (min-width: 560px) { .vs-reihe { grid-template-columns: repeat(14, minmax(0, 1fr)); } }
+.vs-woche { position: relative; display: grid; place-items: center; width: 100%; height: 34px; gap: 0; }
+/* Faden durch die Perlen */
+.vs-woche::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 0; border-top: 1.5px dotted rgba(91, 68, 49, .45); }
+.vs-woche .vs-korn { display: none; }
+.vs-perle {
+  position: relative; width: 28px; height: 28px; border-radius: 50%;
+  background-color: var(--zeit); background-size: cover; background-position: center;
+  box-shadow: 0 2px 3px rgba(60, 46, 28, .22);
+}
+html.zeit-winter .vs-perle { background-image: url(../img/ui/perle_winter.webp); }
+html.zeit-fruehling .vs-perle { background-image: url(../img/ui/perle_fruehling.webp); }
+html.zeit-sommer .vs-perle { background-image: url(../img/ui/perle_sommer.webp); }
+html.zeit-herbst .vs-perle { background-image: url(../img/ui/perle_herbst.webp); }
+.vs-perle { background-color: transparent; }
+.vs-w-kommt .vs-perle { width: 15px; height: 19px; border-radius: 50% 50% 50% 50% / 60% 60% 42% 42%; background: radial-gradient(circle at 42% 34%, #fffaf0, #e6dcc6 75%); box-shadow: inset 0 0 0 1px rgba(70, 54, 34, .22); }
+.vs-w-jetzt .vs-perle { width: 32px; height: 32px; box-shadow: 0 0 0 2px #c9a24a, 0 0 0 6px rgba(214, 176, 100, .30), 0 2px 4px rgba(60, 46, 28, .25); }
+/* am Ende die Perle der nächsten Jahreszeit: das Ziel */
+.vs-ziel::before { right: 50%; }
+.vs-ziel .vs-perle { width: 32px; height: 32px; box-shadow: 0 0 0 1px var(--linie), 0 0 0 4px rgba(253, 250, 243, .95), 0 0 0 5px var(--linie-zart); }
+.vs-zeit-winter .vs-ziel .vs-perle { background-image: url(../img/ui/perle_winter.webp); }
+.vs-zeit-fruehling .vs-ziel .vs-perle { background-image: url(../img/ui/perle_fruehling.webp); }
+.vs-zeit-sommer .vs-ziel .vs-perle { background-image: url(../img/ui/perle_sommer.webp); }
+.vs-zeit-herbst .vs-ziel .vs-perle { background-image: url(../img/ui/perle_herbst.webp); }
+@media (max-width: 559px) {
+  /* zwei Reihen à sieben: der Faden endet am Reihenende und beginnt neu */
+  .vs-woche:nth-child(7n + 1)::before { left: 50%; }
+  .vs-woche:nth-child(7n)::before { right: 50%; }
+}
+@media (min-width: 560px) { .vs-woche:first-child::before { left: 50%; } }
+.vs-tage { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--linie-zart); }
+.vs-tage-l { font-family: var(--font-titel); font-style: italic; font-size: 18px; color: var(--tinte-2); }
+.vs-tage-k { display: inline-flex; gap: 6px; align-items: center; }
+.vs-tage .vs-korn { width: 12px; height: 16px; }
+.vs-tage .vs-korn.an { background: radial-gradient(circle at 40% 30%, #fff6d8, var(--wk-zeit, var(--ocker)) 78%); box-shadow: 0 0 4px rgba(214, 176, 100, .6); }
+.vs-tage .vs-korn.heute { transform: scale(1.25); }
+.vs-fenster { box-shadow: 0 0 0 1px rgba(90, 64, 30, .55), 0 0 0 7px #d8bd8c, 0 0 0 8px rgba(90, 64, 30, .45), var(--shadow); }
+
+/* ---------- Wochenkreis ---------- */
+.wk-mitte { box-shadow: 0 0 0 1px rgba(90, 64, 30, .55), 0 0 0 6px #d8bd8c, 0 0 0 7px rgba(90, 64, 30, .45), 0 8px 18px rgba(60, 46, 28, .22); }
+.wk-blatt.on { background-image: linear-gradient(180deg, rgba(92, 116, 62, .84), rgba(66, 84, 44, .90)), var(--tex-filz); color: #fdfaf1; border-color: #3a4928; }
+.wk-blatt.locked { background-image: none; }
+.wk-info-k { color: var(--zeit-tief); font-weight: 700; }
+
+/* ---------- Wochenspruch ---------- */
+.ws-k { color: var(--zeit-tief); font-weight: 700; }
+.ws-vers { box-shadow: inset 0 0 0 1px var(--linie-zart), inset 0 0 0 4px rgba(252, 249, 242, .6), inset 0 0 0 5px rgba(70, 54, 34, .1), var(--shadow); border: 0; }
+
+/* ---------- Elternbereich: ruhiger, ohne Holz ---------- */
+.parents .tab { background-image: none; }
+
+/* ---------- Schrift- und Kontrastsicherung ---------- */
+.intro, .story-text, .instr p, .greet-bubble p, .end-card p, .vs-text, .ws-zeile, .word-card, .sent, .statement, .gap-sentence { font-family: var(--font); color: var(--tinte); }

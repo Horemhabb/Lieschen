@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lieschen – Testseite: acht neue Übungsformen</title>
+<!--
+  Zum Anschauen der Übungsformen aus js/exercises_neu.js mit den Beispielen aus tools/test_neu_daten.js.
+  Start (im Ordner des Repos):  python3 -m http.server 8103   →  http://localhost:8103/tools/test_neu.html
+  Die Seite lädt Stile und Skripte in der Reihenfolge von app/index.html (immer der aktuelle Stand) und hängt
+  css/neu_ex.css, js/exercises_neu.js und die Testdaten an, falls sie dort noch fehlen. Der Spielstand der
+  Testseite liegt in einem eigenen Speicher (sessionStorage dieses Tabs), nicht im echten Spielstand.
+-->
+<base href="../app/">
+<style>
+  #nx-menu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center;
+    padding: 6px; background: rgba(47, 46, 39, .88); font: 14px/1.2 system-ui, sans-serif; }
+  #nx-menu button { font: inherit; min-height: 34px; padding: 4px 9px; border-radius: 8px; border: 0; background: #f2e6c6; color: #2f2e27; cursor: pointer; }
+  #nx-menu button.on { background: #d6b064; font-weight: 700; }
+  #nx-menu span { color: #f3ede0; align-self: center; padding: 0 4px; }
+  body { padding-bottom: 96px; }
+</style>
+</head>
+<body>
+<main id="app" aria-live="off"></main>
+<p id="live" class="sr-only" aria-live="polite"></p>
+<div id="nx-menu" aria-label="Testmenü"></div>
+<script>
+(function () {
+  'use strict';
+  // Eigener Spielstand nur für diese Testseite: der echte Speicher (localStorage) bleibt unberührt
+  var KEY = 'lieschen-app-v1', mem = {};
+  try { mem = JSON.parse(sessionStorage.getItem('nx-testseite') || '{}'); } catch (e) {}
+  if (!mem[KEY]) mem[KEY] = JSON.stringify({ v: 1, rev: 0, created: new Date().toISOString(), companion: { kind: 'katze', color: 'grau', name: 'Mimi' },
+    settings: { rate: 0.82, voice: '', voiceMode: 'geraet', autoRead: false, syl: 'zuschaltbar', sounds: true, limitMin: 0, allOpen: true },
+    stamps: {}, lastLvl: {}, box: {}, days: [], practice: { date: '', ms: 0, extraMin: 0 }, read: -1, readCh: {}, sheet: 'dorf',
+    selfRate: [], recall: null, ext: {}, ownWords: [], outdoor: 0, lastPlace: 'hof' });
+  var fake = {
+    getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+    setItem: function (k, v) { mem[k] = String(v); try { sessionStorage.setItem('nx-testseite', JSON.stringify(mem)); } catch (e) {} },
+    removeItem: function (k) { delete mem[k]; }, clear: function () { mem = {}; }, key: function (i) { return Object.keys(mem)[i] || null; }
+  };
+  Object.defineProperty(fake, 'length', { get: function () { return Object.keys(mem).length; } });
+  try { Object.defineProperty(window, 'localStorage', { value: fake, configurable: true }); } catch (e) {}
+  // Kein Service Worker auf der Testseite
+  try { if (navigator.serviceWorker) navigator.serviceWorker.register = function () { return Promise.reject(new Error('Testseite')); }; } catch (e) {}
+
+  var TYPES = ['wortleiter', 'weg', 'dialog', 'fehler', 'wortsuche', 'minibuch', 'raus', 'wortfamilie'];
+  var menu = document.getElementById('nx-menu'), typ = TYPES[0], lvl = 1;
+  function start() {
+    var L = window.L, P = window.LIESCHEN_TEST_NEU.place, p = L.content.place(P);
+    p.mix = {}; p.mix[typ] = 6;
+    L.ui.startRound(P, lvl);
+    draw();
+  }
+  function draw() {
+    menu.innerHTML = TYPES.map(function (t) { return '<button type="button" data-t="' + t + '"' + (t === typ ? ' class="on"' : '') + '>' + t + '</button>'; }).join('') +
+      '<span>Stufe</span>' + [1, 2, 3].map(function (n) { return '<button type="button" data-l="' + n + '"' + (n === lvl ? ' class="on"' : '') + '>' + n + '</button>'; }).join('');
+  }
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.t) typ = b.dataset.t; else lvl = +b.dataset.l;
+    start();
+  });
+  function add(tag, attrs) {
+    return new Promise(function (res) {
+      var el = document.createElement(tag);
+      Object.keys(attrs).forEach(function (k) { el[k] = attrs[k]; });
+      // Dateien, die es (noch) nicht gibt, werden übersprungen – index.html nennt manchmal schon kommende Dateien
+      el.onload = res; el.onerror = function () { if (window.console) console.warn('Testseite: übersprungen ' + (attrs.src || attrs.href)); res(); };
+      (tag === 'link' ? document.head : document.body).appendChild(el);
+    });
+  }
+  fetch('index.html').then(function (r) { return r.text(); }).then(function (html) {
+    var css = [], js = [], m, re = /<link rel="stylesheet" href="([^"]+)"/g, re2 = /<script src="([^"]+)"/g;
+    while ((m = re.exec(html))) css.push(m[1]);
+    while ((m = re2.exec(html))) js.push(m[1]);
+    if (css.indexOf('css/neu_ex.css') < 0) css.push('css/neu_ex.css');
+    if (js.indexOf('js/exercises_neu.js') < 0) js.splice(js.indexOf('js/ui.js'), 0, 'js/exercises_neu.js');
+    var p = Promise.all(css.map(function (h) { return add('link', { rel: 'stylesheet', href: h }); }));
+    js.forEach(function (s) { p = p.then(function () { return add('script', { src: s, async: false }); }); });
+    return p.then(function () { return add('script', { src: '../tools/test_neu_daten.js', async: false }); });
+  }).then(function () {
+    var t = setInterval(function () {
+      if (!(window.L && L.ui && L.ui.startRound && document.querySelector('#app > *'))) return;
+      clearInterval(t);
+      window.LIESCHEN_TEST_NEU.install(L);
+      var q = /[?&]typ=([a-z]+)/.exec(location.search), s = /[?&]stufe=([1-3])/.exec(location.search);
+      if (q && TYPES.indexOf(q[1]) >= 0) typ = q[1];
+      if (s) lvl = +s[1];
+      window.NX_BEREIT = true;
+      if (q) start(); else draw();
+    }, 100);
+  }).catch(function (e) { document.getElementById('app').textContent = 'Testseite: ' + e.message; });
+})();
+</script>
+</body>
+</html>
