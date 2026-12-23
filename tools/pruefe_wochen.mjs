@@ -16,7 +16,7 @@ let files = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1])
 const noop = () => {};
 const el = () => ({ style: {}, dataset: {}, classList: { add: noop, remove: noop, toggle: noop, contains: () => false }, addEventListener: noop, appendChild: noop, setAttribute: noop, querySelector: () => null, querySelectorAll: () => [] });
 const mem = {};
-const ctx = { console, setTimeout: noop, clearTimeout: noop, location: { search: '' }, navigator: {},
+const ctx = { console, setTimeout: noop, clearTimeout: noop, location: { search: '?datum=2029-01-15' } /* Musterjahr: bewegliche Feste liegen auf ihren Stammwochen */, navigator: {},
   localStorage: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } },
   document: { addEventListener: noop, createElement: el, getElementById: () => null, querySelector: () => null, body: el(), documentElement: el() },
   Audio: function () { return { play: () => Promise.resolve(), addEventListener: noop }; }, speechSynthesis: undefined };

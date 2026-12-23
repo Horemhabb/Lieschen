@@ -26,6 +26,10 @@ höchstens 13 (die 13. Woche ist 7–9 Tage lang). Testdatum wie bisher `?datum=
 Beispiel Winter: W1 1.–7.12., W2 8.–14.12., W3 15.–21.12., W4 22.–28.12., W5 29.12.–4.1., W6 5.–11.1.,
 W7 12.–18.1., W8 19.–25.1., W9 26.1.–1.2., W10 2.–8.2., W11 9.–15.2., W12 16.–22.2., W13 23.2.–Ende Feb.
 
+**Bewegliche Feste:** Fasching (`wk_wi11`), Ostern (`wk_fr05`) und Pfingsten (`wk_fr12`) wandern mit dem Osterdatum,
+die Nachbarwochen rücken auf (`order` in `js/store.js`). `week` im Inhalt ist die Stammwoche; zur Laufzeit liefert
+`sheet.week` die Woche des jeweiligen Jahres. Die ids bleiben fest, der Fortschritt hängt am Blatt.
+
 ## ids (fest, damit Bild, Inhalt und Technik zusammenpassen)
 
 - Wochenblatt: `wk_<sz><nn>` – `sz` = `fr` | `so` | `he` | `wi`, `nn` = 01–13. Beispiel `wk_wi04`.
