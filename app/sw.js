@@ -7,7 +7,7 @@
    geladen, sondern beim ersten Ansehen aufgehoben (cache-first). js/main.js holt die Bilder der laufenden
    Jahreszeit einmal im Hintergrund. Ändert sich ein Bild, bekommt es einen neuen Dateinamen – oder BILDER
    wird hochgezählt (dann werden alle Bilder neu geholt). */
-var VERSION = 'lieschen-v17';
+var VERSION = 'lieschen-v18';
 var BILDER = 'lieschen-bilder-v1';
 // Aufnahmen (audio/…) ebenso: eigener Speicher, der Updates übersteht. Neue Aufnahme = neuer Dateiname, sonst TON hochzählen.
 var TON = 'lieschen-ton-v1';
