@@ -1,0 +1,92 @@
+/* Lieschen – die zehn Handwerksspiele (js/exercises_zunft.js). Farben und Holz aus .jx/.nx (css/jahr_ex.css, css/neu_ex.css). Tippflächen mindestens 44 px. */
+.zu { width: 100%; max-width: 720px; margin: 0 auto; }
+.jx.zu { align-items: stretch; }
+.zu button { font: inherit; color: var(--tinte, #463622); cursor: pointer; touch-action: manipulation; }
+.zu button:disabled { cursor: default; }
+.zu .weg { opacity: .28; box-shadow: none; }
+.zu .an { outline: 4px solid var(--sonne, #d6b064); outline-offset: 2px; }
+.zu .right { outline: 4px solid var(--moos, #55683d); outline-offset: 2px; opacity: 1; }
+.zu .zu-t { font-size: 18px; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
+.zu .zu-ohr { flex: none; }
+/* Ring auch ohne Bewegung sichtbar (sonst überdeckt der Schatten der Tippflächen das Leuchten) */
+.zu .glow:not(.zu-zelle) { box-shadow: 0 0 0 6px #e0a92e, 0 0 16px 6px rgba(224, 169, 46, .55); }
+.zu-text { display: flex; gap: 10px; align-items: center; background: var(--blatt, #fffaf0); border: 1px solid var(--nx-zart); border-radius: 14px; padding: 12px 14px; }
+.zu-text p { margin: 0; flex: 1; min-width: 0; font-size: 22px; line-height: 1.5; }
+.zu-ei, .zu-nest, .zu-plus, .zu-sack, .zu-teil, .zu-karte, .zu-spule, .zu-rute, .zu-scherbe {
+  min-height: 52px; padding: 10px 12px; border: 1px solid rgba(110, 78, 40, .35); border-radius: 14px; background: var(--blatt, #fffaf0); box-shadow: 0 2px 3px rgba(70, 54, 34, .16); }
+.zu-inhalt { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; font-size: 17px; min-height: 22px; }
+/* Eiernester */
+.zu-eier { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.zu .zu-ei { border-radius: 50% / 56% 56% 44% 44%; padding: 18px 20px 14px; min-width: 96px; min-height: 76px; font-size: 21px; font-weight: 700; background: linear-gradient(170deg, #fffaf0, #ecd9bd); }
+.zu-nester { display: flex; flex-wrap: wrap; gap: 10px; }
+.zu .zu-nest { flex: 1 1 130px; min-height: 104px; display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 18px 18px 46px 46px; background: linear-gradient(180deg, var(--nx-holz), var(--nx-holz-2)); }
+.zu-boegen { display: flex; gap: 3px; } .zu-boegen i { width: 20px; height: 9px; border: 3px solid var(--nx-holz-tief); border-top: 0; border-radius: 0 0 12px 12px; }
+/* Erntekorb */
+.zu-beet, .zu-wer { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; }
+.zu-ding { position: relative; display: flex; }
+.zu-plus, .zu-teil, .zu-karte { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.zu-plus { flex: 1; min-height: 96px; }
+.zu .nx-e { font-size: 34px; }
+.zu .zu-minus { position: absolute; left: 4px; top: 4px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--nx-zart); background: var(--nx-krapp-hell); font-size: 24px; line-height: 1; }
+.zu-zahl { position: absolute; right: 8px; top: 6px; font-size: 22px; }
+.zu-korb { min-height: 60px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: center; padding: 10px; border-radius: 12px 12px 34px 34px; background: linear-gradient(180deg, var(--nx-holz), var(--nx-holz-2)); }
+.zu-korb .nx-e { font-size: 28px; }
+.zu .zu-fertig { align-self: center; }
+/* Mühlrad */
+.zu-rad { position: relative; width: min(260px, 70vw); height: min(260px, 70vw); margin: 0 auto; display: grid; place-items: center; }
+.zu-speichen { position: absolute; inset: 0; border-radius: 50%; border: 12px solid var(--nx-holz-2); transition: transform .7s ease; background: repeating-conic-gradient(from -4deg, var(--nx-holz) 0 8deg, transparent 8deg 45deg); }
+.zu-wort { position: relative; margin: 0; padding: 10px 18px; max-width: 100%; font-size: 32px; background: var(--blatt, #fffaf0); border: 1px solid var(--nx-zart); border-radius: 12px; }
+.zu-wort b { color: var(--krapp, #a5482f); }
+.zu-saecke { display: flex; gap: 12px; }
+.zu .zu-sack { flex: 1 1 0; min-width: 0; min-height: 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 26px 26px 16px 16px; background: var(--nx-leinen); font-size: 19px; }
+.zu .zu-spreu { background: var(--nx-moos-hell); }
+/* Bauplan, Fährte, Wabe: nummerierte Sätze */
+.zu-plan { list-style: none; counter-reset: p; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.zu-plan li { counter-increment: p; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; font-size: 20px; line-height: 1.4; opacity: .55; }
+.zu-plan li::before { content: counter(p) '.'; font-weight: 700; }
+.zu-plan li > span { flex: 1; min-width: 0; }
+.zu-plan li.now { opacity: 1; background: var(--blatt, #fffaf0); border: 1px solid var(--nx-zart); }
+.zu-plan li.done { opacity: .75; } .zu-plan li.done::before { content: '✓'; color: var(--moos, #55683d); }
+.zu-bau { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; }
+.zu-brett { display: grid; grid-template-columns: repeat(3, 76px); gap: 6px; padding: 10px; border-radius: 12px; background: linear-gradient(168deg, var(--nx-holz), var(--nx-holz-2)); }
+.zu .zu-feld { width: 76px; height: 76px; padding: 0; border: 2px dashed rgba(110, 78, 40, .45); border-radius: 10px; background: rgba(255, 250, 240, .75); }
+.zu-teile { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; flex: 1 1 220px; }
+.zu .zu-teil { min-width: 96px; }
+.zu .zu-karte { min-height: 100px; }
+.zu-rest { margin: 0; text-align: center; min-height: 24px; }
+/* Herde */
+.zu-herde { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.zu-eins, .zu-viele { flex: 1 1 220px; text-align: center; padding: 12px; border-radius: 16px; background: var(--nx-moos-hell); }
+.zu-herde p { margin: 6px 0 0; font-size: 24px; } .zu-viele .nx-e { margin: 0 2px; }
+.zu-luecke { display: inline-block; min-width: 4em; border-bottom: 3px solid var(--nx-holz-tief); min-height: 1.2em; border-radius: 4px; }
+.zu-wahl { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; } .zu .zu-w { min-height: 60px; padding: 10px 18px; font-size: 24px; width: auto; }
+/* Webstuhl */
+.zu-stuhl { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: solid var(--nx-holz-2); border-width: 12px 10px; border-radius: 10px; background: repeating-linear-gradient(90deg, rgba(120, 84, 40, .28) 0 2px, transparent 2px 12px), var(--nx-leinen); }
+.zu-faden { height: 22px; border-radius: 6px; border: 1px dashed transparent; } .zu-faden.jetzt { border-color: var(--nx-holz-tief); }
+.zu-faden.da { border: 1px solid rgba(70, 54, 34, .25); background-blend-mode: multiply; box-shadow: inset 0 -4px 0 rgba(70, 54, 34, .12); }
+.zu-spulen { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.zu .zu-spule { display: flex; align-items: center; gap: 10px; } .zu-spule i { width: 28px; height: 32px; border-radius: 6px; border: solid var(--nx-holz-dunkel); border-width: 4px 0; }
+/* Sätze flechten */
+.zu-seiten { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .zu-seiten > div { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.zu-halb { display: flex; gap: 6px; align-items: center; } .zu .zu-rute { flex: 1; min-width: 0; text-align: left; font-size: 20px; line-height: 1.35; overflow-wrap: anywhere; }
+.zu-ganz p { margin: 0 0 6px; font-size: 20px; padding: 8px 12px; border-radius: 12px; background: var(--nx-moos-hell); }
+@media (max-width: 560px) { .zu-seiten { gap: 8px; } .zu-halb { flex-direction: column; align-items: stretch; gap: 2px; } .zu-halb .zu-ohr { align-self: flex-end; } .zu .zu-rute { font-size: 18px; padding: 10px 8px; } }
+/* Scherben */
+.zu-toepfe { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.zu-topf { flex: 1 1 150px; max-width: 320px; text-align: center; padding: 12px; border-radius: 14px 14px 40px 40px; background: #e3c0a2; opacity: .6; } .zu-topf.jetzt { opacity: 1; outline: 3px solid var(--sonne, #d6b064); } .zu-topf.heil { opacity: 1; }
+.zu-topf b { display: flex; flex-wrap: wrap; justify-content: center; font-size: 23px; } .zu-topf .leer { opacity: .5; padding: 0 5px; }
+.zu-haufen { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.zu .zu-scherbe { min-width: 60px; font-size: 24px; font-weight: 700; background: #d99e78; border-radius: 12px 4px 14px 6px; }
+.zu .zu-scherbe:nth-child(even) { border-radius: 4px 14px 6px 12px; }
+/* Honigwabe */
+.zu-schrift { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0; } .zu-schrift span { width: 36px; height: 46px; border-bottom: 3px solid var(--nx-holz-tief); display: grid; place-items: center; font-size: 30px; font-weight: 700; }
+.zu-waben { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 330px; margin: 0 auto; }
+.zu .zu-zelle { width: 76px; height: 84px; border: 0; padding: 0; font-size: 30px; font-weight: 700; background: linear-gradient(170deg, #f2cf74, #dca63c); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); box-shadow: none; }
+.zu .zu-zelle:disabled { opacity: .3; } .zu .zu-zelle.glow { background: #fff3c4; animation: none; filter: saturate(1.4); }
+.zu .zu-zelle:focus-visible { outline: none; background: #fff3c4; }
+.zu-honig { margin: 0; text-align: center; font-size: 18px; }
+/* Ortsansicht: Was heute mitspielt */
+.zu-heute { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; font-size: 18px; }
+.zu-heute span { padding: 6px 12px; border-radius: 999px; background: var(--moos-hell, #e3e6d0); }
+@media (prefers-reduced-motion: reduce) { .zu-speichen { transition: none; } }
+@media (max-width: 360px) { .zu-brett { grid-template-columns: repeat(3, 66px); } .zu .zu-feld { width: 66px; height: 66px; } .zu .zu-ei { min-width: 84px; padding: 16px 12px 12px; } }

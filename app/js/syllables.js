@@ -18,6 +18,8 @@
 
   // Ausnahmen: kleingeschrieben, Trennung mit „-“
   var EXCEPTIONS = {
+    // Handwerksspiele
+    'schraubenschlüssel': 'schrau-ben-schlüs-sel', 'eisenschraube': 'ei-sen-schrau-be', 'holzschlitten': 'holz-schlit-ten', 'wildente': 'wild-en-te', 'abendstern': 'a-bend-stern', 'stangenbrot': 'stan-gen-brot', 'hühnereier': 'hüh-ner-ei-er',
     // Tagespost (Lieschen 4)
     'blaukraut': 'blau-kraut', 'honigbrote': 'ho-nig-bro-te', 'honiggläser': 'ho-nig-glä-ser', 'kartoffelbrot': 'kar-tof-fel-brot', 'kartoffelkraut': 'kar-tof-fel-kraut', 'kräuterfrauen': 'kräu-ter-frau-en', 'milchfrau': 'milch-frau', 'sauerkraut': 'sau-er-kraut', 'schlittenglocke': 'schlit-ten-glo-cke', 'schlittenglocken': 'schlit-ten-glo-cken', 'sonnenbrot': 'son-nen-brot', 'sonnenkringel': 'son-nen-krin-gel', 'wanderbrote': 'wan-der-bro-te', 'wanderbrot': 'wan-der-brot', 'weißbrot': 'weiß-brot', 'hiergeblieben': 'hier-ge-blie-ben', 'weggeblasen': 'weg-ge-bla-sen', 'jonglieren': 'jon-glie-ren', 'dengle': 'den-gle',
     'lieschen': 'lies-chen', 'häschen': 'häs-chen', 'mäuschen': 'mäus-chen',

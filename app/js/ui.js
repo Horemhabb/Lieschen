@@ -504,6 +504,12 @@
   /* ======================================================================
      Ort: Stufe wählen, Stempelkarte, losgehen
      ====================================================================== */
+  // Welche Handwerksspiele in der nächsten Runde mitspielen (js/exercises_zunft.js)
+  function heuteHier(id) {
+    var p = L.zunft ? safe(function () { return L.zunft.plan(id); }) : null;
+    if (!p) return '';
+    return '<p class="zu-heute">Jetzt mit dabei: ' + p.spiele.map(function (t) { var i = L.zunft.info[t]; return '<span>' + i.e + ' ' + esc(i.name) + '</span>'; }).join('') + '</p>';
+  }
   function renderPlace(id) {
     var p = L.content.place(id);
     if (!p || !L.store.isOpen(p)) { renderMap(); return; }   // unbekannter oder ruhender Ort (z. B. alter Verweis): zur Karte
@@ -523,6 +529,7 @@
               '<span class="stars">' + stars(l) + '</span><span class="level-l">' + labels[l - 1] + '</span>' +
               (l === sug && list.length ? '<span class="level-tip">Vorschlag</span>' : '') + '</button>';
           }).join('') + '</div>' +
+          heuteHier(id) +
           '<button type="button" class="btn primary big go">' + icon('play') + '<span>Los geht’s</span></button>' +
         '</div>' +
       '</div>' +
@@ -561,7 +568,10 @@
     if (!place.mix && place.type) mix[place.type] = 0;
     // Gast-Übungsform der Jahreszeit (js/heimat_*.js): Dorf und Tal bekommen je Jahreszeit eine andere dazu
     var se = L.store.season ? L.store.season() : '', extra = place.seasonMix && place.seasonMix[se];
-    if (extra) Object.keys(extra).forEach(function (t) { if (!(t in mix)) mix[t] = extra[t]; });
+    // Handwerksspiele (js/exercises_zunft.js): reihum andere, bei jeder Runde neu gemischt
+    var z = L.zunft ? safe(function () { return L.zunft.mische(place, mix, extra); }) : null;
+    if (z) mix = z;
+    else if (extra) Object.keys(extra).forEach(function (t) { if (!(t in mix)) mix[t] = extra[t]; });
     // Je Übungsform ein Block. Fehlt eine Form (Datei nicht geladen) oder hat sie für diesen Ort zu wenig
     // Aufgaben, wird die Runde aus den anderen Formen des Orts aufgefüllt – nie eine leere oder endlose Runde.
     var types = Object.keys(mix).filter(function (t) { return L.ex && L.ex[t] && typeof L.ex[t].pick === 'function' && typeof L.ex[t].render === 'function'; });
@@ -706,7 +716,7 @@
     try { lab = L.ex[type].label(item) || ''; } catch (e) {}
     lab = L.syl.clean(String(lab));
     // nur Aussagesätze: keine Aufträge (tu), keine Fragen ohne ihren Text (wfrage)
-    if (['tu', 'wfrage'].indexOf(type) >= 0) return;
+    if (['tu', 'wfrage', 'ernte', 'faehrte', 'bauplan', 'weben'].indexOf(type) >= 0) return;
     if (/\s/.test(lab) && /\.$/.test(lab) && lab.length <= 70) S().recall = { d: L.store.today(), s: lab };
   }
 

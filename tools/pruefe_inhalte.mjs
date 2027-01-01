@@ -64,6 +64,7 @@ const GEFAHR = /\b(Ufer|Steg|Teich|See|Bach|Fluss|Weiher|Lagerfeuer|Feuer|Flamme
   t = String(t).replace(/\|/g, '');
   if (GEFAHR.test(t) && !/Erwachsen/.test(t) && !SICHER.has(t)) E(`Sicherheit: ${p.id}: „${t}“ – Erwachsenen nennen oder in tools/sicher_freigabe.json freigeben`);
 }));
+// Die zehn Handwerksspiele (js/zunft_*.js) prüft tools/pruefe_zunft.mjs
 const TYPES = ['reim', 'ieei', 'anlaut', 'genau', 'rf', 'silben', 'blitz', 'puzzle', 'treppe', 'kompo', 'luecke', 'spur', 'tu', 'wer', 'wfrage', 'folge', 'echo',
   'bild', 'raetsel', 'vers', 'sortier', 'paare', 'brief', 'schlange', 'malen', 'legen', 'rezept', 'praep', 'wortbild',
   'wortleiter', 'weg', 'dialog', 'fehler', 'wortsuche', 'minibuch', 'raus', 'wortfamilie'];
