@@ -233,6 +233,9 @@ html.zeit-herbst .vs-mini i.an { background-image: url(../img/ui/perle_herbst.we
   .end-top { gap: 10px; }
   .end-karte { width: calc(100% - 28px); max-width: 360px; margin: 10px auto 22px; }
   .end-karte .stamp-big { width: 104px; height: 104px; right: -10px; bottom: -24px; }
+  /* Der einfliegende Stempel (stampIn, bis 1,9-fach) ragte rechts aus dem Bild und machte die
+     Seite seitlich scrollbar. Nur waagerecht abschneiden; "hidden" ist der Ersatz für alte Browser. */
+  .screen.end { overflow-x: hidden; overflow-x: clip; }
 }
 @media (min-width: 521px) and (max-width: 819px) { .end-karte { width: 300px; } }
 .end-card-art { box-shadow: 0 0 0 1px var(--linie), 0 0 0 4px #fbf8f0, 0 0 0 5px var(--linie-zart), 0 4px 10px rgba(60, 46, 28, .18); }

@@ -39,7 +39,9 @@
        suggest(openPlaces) -> id eines Orts, der vorgeschlagen werden soll (Epoche)
        outdoor(place)      -> Liste zusätzlicher Draußen-Aufträge
        endCards(place, res)-> HTML-Karten fürs Rundenende; afterEnd(screenEl)
-       bookParts()         -> zusätzliche Buch-Abschnitte [{title, html}] */
+       bookParts()         -> zusätzliche Buch-Abschnitte [{title, html}]
+       greetingTop(sheetId)-> Begrüßungssatz mit Vorrang (auch vor dem Wochengruß)
+       homeActions(sheetId)-> HTML-Knöpfe vor dem Orts-Vorschlag in der Begrüßung (binden in afterMap) */
   function hook(name) {
     var args = [].slice.call(arguments, 1), out = [];
     (L.ext || []).forEach(function (x) {
@@ -375,6 +377,9 @@
     if (greet2 && !first) greeting = greet2;
     // Auf einem Wochenblatt begrüßt die Woche selbst (C.wochen[blatt].gruss)
     if (wk && typeof wk.gruss === 'string' && wk.gruss && !first) greeting = fill(wk.gruss);
+    // greetingTop(sheetId): ein Satz, der heute wichtiger ist als alles andere (z. B. „Die Post ist da“)
+    var greet3 = hook('greetingTop', sheetId)[0];
+    if (greet3 && !first) greeting = fill(greet3);
     var bgHtml = sheetArt.background ? safe(function () { return sheetArt.background(); }) : '';
     if (!bgHtml && isWeek) bgHtml = sheetFallbackBg(sheetId);
     var bgIsImg = /^\s*<img\b/i.test(bgHtml);
@@ -393,7 +398,7 @@
         '<aside class="greet">' +
           '<button type="button" class="greet-av" aria-label="' + esc(cname()) + ' antippen">' + companionSvg() + '</button>' +
           '<div class="greet-bubble"><p>' + esc(greeting) + '</p>' +
-          '<div class="greet-actions"><button type="button" class="btn primary go-sug">' + esc(sug.name) + '</button>' +
+          '<div class="greet-actions">' + hook('homeActions', sheetId).join('') + '<button type="button" class="btn primary go-sug">' + esc(sug.name) + '</button>' +
           (unread ? '<button type="button" class="btn soft go-book">' + icon('buch') + '<span>Weiterlesen</span></button>' : '') + '</div></div>' +
           (extraHtml ? '<div class="home-extra">' + extraHtml + '</div>' : '') +
         '</aside>' +
@@ -591,14 +596,26 @@
     if (!place) { renderMap(); return; }
     var items = pickItems(place, level);
     if (!items.length) { nothingHere(place); return; }
+    beginRound(place, level, items, null);
+  }
+  /* Eine Runde mit vorgegebenen Aufgaben, ohne Ort (Tagespost, Schatzkiste): o = { items (jede mit _t), level,
+     onDone({ first, total }), onQuit(), quitText }. Es gibt keinen Stempel und nichts kommt in die Wiederholungskiste. */
+  function playItems(o) {
+    o = o || {};
+    var items = (o.items || []).filter(function (it) { return it && L.ex && L.ex[it._t] && typeof L.ex[it._t].render === 'function'; });
+    if (!items.length) { if (o.onQuit) o.onQuit(); return; }
+    beginRound({ id: 'post', name: o.name || 'Tagespost', type: items[0]._t, sheet: S().sheet || 'dorf' }, Math.max(1, Math.min(3, +o.level || 2)), items, o);
+  }
+  function beginRound(place, level, items, custom) {
+    var placeId = place.id;
     var type = L.ex[items[0]._t];
-    R = { place: place, type: type, level: level, items: items, i: 0, first: 0, t0: Date.now(), memo: {}, adv: 0, sylOn: sylMode() === 'immer' };
+    R = { place: place, type: type, level: level, items: items, i: 0, first: 0, t0: Date.now(), memo: {}, adv: 0, sylOn: sylMode() === 'immer', custom: custom || null };
     sentenceHint = false;
     var task = taskOf(items[0]);
     var sylBtn = sylMode() === 'zuschaltbar'
       ? '<button type="button" class="icon-btn syl-toggle" aria-pressed="false">' + icon('silben') + '<span>Silben</span></button>' : '<span></span>';
     screen('round round-' + items[0]._t,
-      '<div class="runde-band" aria-hidden="true">' + bandArt(place.id) + '</div>' +
+      '<div class="runde-band" aria-hidden="true">' + (custom ? '' : bandArt(place.id)) + '</div>' +
       '<header class="round-head">' +
         '<button type="button" class="icon-btn close" aria-label="Runde beenden">' + icon('schliessen') + '</button>' +
         '<ol class="dots" aria-label="Aufgaben">' + items.map(function () { return '<li></li>'; }).join('') + '</ol>' +
@@ -615,8 +632,11 @@
     bindWords(q('.stage'));
     q('.ear').addEventListener('click', function () { var tk = taskOf(R && R.task && R.task.item); L.speech.say(tk.say || tk.text); });
     q('.close').addEventListener('click', function () {
-      confirmBox('Möchtest du die Runde beenden? Den Stempel gibt es erst am Ende.', 'Beenden', 'Weiterlesen').then(function (yes) {
-        if (yes) { L.store.addPractice(Math.min(Date.now() - R.t0, 15 * 60000)); R = null; renderPlace(placeId); }
+      confirmBox(custom ? (custom.quitText || 'Möchtest du hier aufhören? Du kannst später noch einmal anfangen.') : 'Möchtest du die Runde beenden? Den Stempel gibt es erst am Ende.', 'Beenden', 'Weiterlesen').then(function (yes) {
+        if (!yes || !R) return;
+        L.store.addPractice(Math.min(Date.now() - R.t0, 15 * 60000)); R = null;
+        if (custom) { L.speech.stop(); if (custom.onQuit) custom.onQuit(); else renderMap(); }
+        else renderPlace(placeId);
       });
     });
     var st = q('.syl-toggle');
@@ -665,7 +685,9 @@
       var dl = q('.dots li:last-child'); if (dl) dl.remove();
       if (R.i < R.items.length) { showTask(first); return; }
       if (R.items.length) { finishRound(); return; }
-      var pl = R.place; R = null; renderPlace(pl.id); nothingHere(pl);
+      var pl = R.place, cu = R.custom; R = null;
+      if (cu) { if (cu.onQuit) cu.onQuit(); else renderMap(); return; }
+      renderPlace(pl.id); nothingHere(pl);
       return;
     }
     if ((first || switched) && S().settings.autoRead) L.speech.say(task.say || task.text);
@@ -707,8 +729,8 @@
         var ty = typeOf(item);
         // Hilfe-Stufe 3 zeigt die Lösung (leuchtendes Teil): das zählt nicht als „auf Anhieb“ und kommt in die Kiste
         var helped = t.help >= 3 || t.revealed;
-        if (t.attempts === 0 && !helped) { R.first++; if (item.fromBox) L.store.boxGood(item.key); rememberSentence(item, ty); }
-        else if (item.key) L.store.boxAdd(item.key, { type: ty, place: R.place.id, label: safe(function () { return L.ex[ty].label(item); }), item: item });
+        if (t.attempts === 0 && !helped) { R.first++; if (item.fromBox) L.store.boxGood(item.key); if (!R.custom) rememberSentence(item, ty); }
+        else if (item.key && !R.custom) L.store.boxAdd(item.key, { type: ty, place: R.place.id, label: safe(function () { return L.ex[ty].label(item); }), item: item });
         L.speech.sound.good();
         qa('.stage button:not(.ear-mini)').forEach(function (b) { b.disabled = true; });
         showBubble(o.show || o.say, 'good');
@@ -747,6 +769,12 @@
 
   function finishRound() {
     L.store.addPractice(Math.min(Date.now() - R.t0, 15 * 60000));
+    if (R.custom) {
+      var cu = R.custom, out = { first: R.first, total: R.items.length };
+      R = null; L.speech.stop();
+      if (cu.onDone) cu.onDone(out); else renderMap();
+      return;
+    }
     var res = L.store.finishRound(R.place.id, R.level, R.first, R.items.length);
     renderEnd(res);
   }
@@ -1025,7 +1053,8 @@
     showBubble: function (t, k) { showBubble(t, k); }, companionSvg: companionSvg, cname: cname, fill: fill, hook: hook, sentencesOf: function (t) { return sentencesOf(t); },
     // Bilder mit Ersatz, Fehlerkarte, Blattwahl (für js/wochen.js und andere Erweiterungen)
     placeArt: placeArt, bindImgs: bindImgs, sheetFallbackBg: sheetFallbackBg, oops: oops, openNav: function (id) { openNav(id); },
-    pickItems: function (p, l) { return pickItems(p, l); },
+    pickItems: function (p, l) { return pickItems(p, l); }, playItems: function (o) { playItems(o); },
+    showRest: function () { showRest(); }, timeUp: function () { return L.store.timeUp(); },
     _round: function () { return R; }   // nur für automatische Tests
   };
 })(window.L = window.L || {});

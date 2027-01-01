@@ -7,21 +7,23 @@
    geladen, sondern beim ersten Ansehen aufgehoben (cache-first). js/main.js holt die Bilder der laufenden
    Jahreszeit einmal im Hintergrund. Ändert sich ein Bild, bekommt es einen neuen Dateinamen – oder BILDER
    wird hochgezählt (dann werden alle Bilder neu geholt). */
-var VERSION = 'lieschen-v17';
+var VERSION = 'lieschen-v19';
 var BILDER = 'lieschen-bilder-v1';
 // Aufnahmen (audio/…) ebenso: eigener Speicher, der Updates übersteht. Neue Aufnahme = neuer Dateiname, sonst TON hochzählen.
 var TON = 'lieschen-ton-v1';
 var FILES = [
-  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/tal.css', 'css/winter.css', 'css/jahr_ex.css', 'css/jahr.css', 'css/tagesfund.css', 'css/neu_ex.css', 'css/wochen.css', 'css/lieschen3.css',
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/tal.css', 'css/winter.css', 'css/jahr_ex.css', 'css/jahr.css', 'css/tagesfund.css', 'css/neu_ex.css', 'css/wochen.css', 'css/post.css', 'css/lieschen3.css',
   'js/content.js', 'js/content_mehr.js', 'js/content_tal.js', 'js/jahr_fruehling.js', 'js/jahr_sommer.js', 'js/jahr_herbst.js', 'js/jahr_winter.js', 'js/heimat_fruehling.js', 'js/heimat_sommer.js', 'js/heimat_herbst.js', 'js/heimat_winter.js', 'js/syllables.js', 'js/store.js', 'js/speech.js', 'js/stimme.js', 'js/wochen_winter.js', 'js/wochen_fruehling.js', 'js/wochen_sommer.js', 'js/wochen_herbst.js',
   'js/art.js', 'js/art_tal.js', 'js/art_jahr.js', 'js/art_jahr2.js', 'js/art_wochen.js',
-  'js/exercises.js', 'js/exercises_tal.js', 'js/exercises_jahr.js', 'js/exercises_neu.js', 'js/ui.js', 'js/parents.js', 'js/winter.js', 'js/jahr.js', 'js/wochen.js', 'js/tagesfund.js', 'js/main.js',
+  'js/exercises.js', 'js/exercises_tal.js', 'js/exercises_jahr.js', 'js/exercises_neu.js', 'js/tasten.js', 'js/exercises_post.js', 'js/ui.js', 'js/parents.js', 'js/winter.js', 'js/jahr.js', 'js/wochen.js', 'js/tagesfund.js', 'js/post.js', 'js/main.js',
   'fonts/andika-latin-400-normal.woff2', 'fonts/andika-latin-700-normal.woff2', 'fonts/eb-garamond-latin-500-normal.woff2', 'fonts/eb-garamond-latin-600-normal.woff2', 'fonts/eb-garamond-latin-400-italic.woff2',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 // Früher optionale Dateien (Wochenkreis) gehören jetzt fest dazu. Die Liste bleibt für künftige Zusätze:
 // Fehlt eine Datei daraus (404), bricht die Installation nicht ab.
 var OPTIONAL = [];
+// Inhalte der Tagespost (js/post_*.js): Liste pflegt tools/post_einbinden.py
+var POST = ['js/post_fr_a.js', 'js/post_fr_b.js', 'js/post_he_a.js', 'js/post_he_b.js', 'js/post_schatz_a.js', 'js/post_schatz_b.js', 'js/post_so_a.js', 'js/post_so_b.js', 'js/post_wi_a.js', 'js/post_wi_b.js', 'js/post_wi_c.js', 'js/post_wi_d.js'];
 function load(c, f, optional) {
   // cache: 'reload' umgeht den HTTP-Cache (GitHub Pages: max-age=600), sonst landen alte Dateien in der neuen Version
   return fetch(new Request(f, { cache: 'reload' })).then(function (res) {
@@ -32,7 +34,7 @@ function load(c, f, optional) {
 }
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
-    return Promise.all(FILES.map(function (f) { return load(c, f, false); }).concat(OPTIONAL.map(function (f) { return load(c, f, true); })));
+    return Promise.all(FILES.concat(POST).map(function (f) { return load(c, f, false); }).concat(OPTIONAL.map(function (f) { return load(c, f, true); })));
   }).then(retteTon).then(function () { return self.skipWaiting(); }));
 });
 // Bis v16 lagen die Aufnahmen im Speicher der Programmversion: einmal umziehen, statt 17 MB neu zu laden.
