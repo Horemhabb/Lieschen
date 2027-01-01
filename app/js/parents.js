@@ -12,14 +12,14 @@
     var el = L.ui.screen('parents', '<header class="sub-head"><button type="button" class="btn soft back">' + icon('karte') + '<span>Zur Karte</span></button></header>' +
       '<h1>Für Erwachsene</h1>' +
       '<nav class="tabs" role="tablist" aria-label="Bereiche">' +
-        tabBtn('fortschritt', 'Fortschritt') + tabBtn('woerter', 'Wörter') + tabBtn('einstellungen', 'Einstellungen') + tabBtn('sichern', 'Sichern') + tabBtn('info', 'Über die App') +
+        tabBtn('fortschritt', 'Fortschritt') + tabBtn('woerter', 'Wörter') + tabBtn('einstellungen', 'Einstellungen') + (L.post && L.post.eltern ? tabBtn('post', 'Post und Heft') : '') + tabBtn('sichern', 'Sichern') + tabBtn('info', 'Über die App') +
       '</nav><div class="tab-body" role="tabpanel" tabindex="-1"></div>');
     el.querySelector('.back').addEventListener('click', function () { L.ui.renderMap(); });
     [].slice.call(el.querySelectorAll('.tab')).forEach(function (b) {
       b.addEventListener('click', function () { tab = b.dataset.t; open(); });
     });
     var body = el.querySelector('.tab-body');
-    var views = { fortschritt: progress, woerter: words, einstellungen: settings, sichern: backup, info: info };
+    var views = { fortschritt: progress, woerter: words, einstellungen: settings, sichern: backup, info: info, post: function (b) { if (L.post && L.post.eltern) L.post.eltern(b); else progress(b); } };
     (views[tab] || progress)(body);
   }
   function tabBtn(id, label) {
