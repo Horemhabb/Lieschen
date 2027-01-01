@@ -7,15 +7,15 @@
    geladen, sondern beim ersten Ansehen aufgehoben (cache-first). js/main.js holt die Bilder der laufenden
    Jahreszeit einmal im Hintergrund. Ändert sich ein Bild, bekommt es einen neuen Dateinamen – oder BILDER
    wird hochgezählt (dann werden alle Bilder neu geholt). */
-var VERSION = 'lieschen-v19';
+var VERSION = 'lieschen-v20';
 var BILDER = 'lieschen-bilder-v1';
 // Aufnahmen (audio/…) ebenso: eigener Speicher, der Updates übersteht. Neue Aufnahme = neuer Dateiname, sonst TON hochzählen.
 var TON = 'lieschen-ton-v1';
 var FILES = [
-  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/tal.css', 'css/winter.css', 'css/jahr_ex.css', 'css/jahr.css', 'css/tagesfund.css', 'css/neu_ex.css', 'css/wochen.css', 'css/post.css', 'css/lieschen3.css',
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/tal.css', 'css/winter.css', 'css/jahr_ex.css', 'css/jahr.css', 'css/tagesfund.css', 'css/neu_ex.css', 'css/wochen.css', 'css/post.css', 'css/zunft.css', 'css/lieschen3.css',
   'js/content.js', 'js/content_mehr.js', 'js/content_tal.js', 'js/jahr_fruehling.js', 'js/jahr_sommer.js', 'js/jahr_herbst.js', 'js/jahr_winter.js', 'js/heimat_fruehling.js', 'js/heimat_sommer.js', 'js/heimat_herbst.js', 'js/heimat_winter.js', 'js/syllables.js', 'js/store.js', 'js/speech.js', 'js/stimme.js', 'js/wochen_winter.js', 'js/wochen_fruehling.js', 'js/wochen_sommer.js', 'js/wochen_herbst.js',
   'js/art.js', 'js/art_tal.js', 'js/art_jahr.js', 'js/art_jahr2.js', 'js/art_wochen.js',
-  'js/exercises.js', 'js/exercises_tal.js', 'js/exercises_jahr.js', 'js/exercises_neu.js', 'js/tasten.js', 'js/exercises_post.js', 'js/ui.js', 'js/parents.js', 'js/winter.js', 'js/jahr.js', 'js/wochen.js', 'js/tagesfund.js', 'js/post.js', 'js/main.js',
+  'js/exercises.js', 'js/exercises_tal.js', 'js/exercises_jahr.js', 'js/exercises_neu.js', 'js/tasten.js', 'js/exercises_post.js', 'js/exercises_zunft.js', 'js/zunft_a.js', 'js/zunft_b.js', 'js/zunft_c.js', 'js/zunft_d.js', 'js/ui.js', 'js/parents.js', 'js/winter.js', 'js/jahr.js', 'js/wochen.js', 'js/tagesfund.js', 'js/post.js', 'js/main.js',
   'fonts/andika-latin-400-normal.woff2', 'fonts/andika-latin-700-normal.woff2', 'fonts/eb-garamond-latin-500-normal.woff2', 'fonts/eb-garamond-latin-600-normal.woff2', 'fonts/eb-garamond-latin-400-italic.woff2',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
