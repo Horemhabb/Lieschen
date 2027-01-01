@@ -41,6 +41,16 @@ async function seed(page, o = {}) {
 }
 async function fresh(browser, datum, o, vp) {
   const ctx = await browser.newContext({ viewport: vp || { width: 390, height: 844 }, serviceWorkers: 'block' });
+  // Protokoll für die Fehlersuche: jeder Klick und jeder Wechsel des Bildschirms
+  await ctx.addInitScript(() => {
+    window.__log = [];
+    const t0 = Date.now(), add = m => { window.__log.push((Date.now() - t0) + ' ' + m); if (window.__log.length > 60) window.__log.shift(); };
+    document.addEventListener('click', e => add('klick ' + (e.target.closest('button') || e.target).className), true);
+    document.addEventListener('DOMContentLoaded', () => {
+      const app = document.getElementById('app'); if (!app) return;
+      new MutationObserver(() => { const sc = app.firstElementChild; add('bild ' + (sc ? sc.className : '–')); }).observe(app, { childList: true });
+    });
+  });
   const page = await ctx.newPage(); watch(page, o && o.tag || 'Seite');
   await open(page, datum); await seed(page, o); await open(page, datum);
   return { ctx, page };
@@ -366,6 +376,7 @@ if (run('fluss')) {
   } catch (e) {
     const wo = await page.evaluate(() => ({ screen: (document.querySelector('#app > .screen') || {}).className, modal: !!document.querySelector('.modal-back'), text: document.querySelector('#app').innerText.slice(0, 200) })).catch(() => null);
     E('Fluss bricht ab: ' + e.message.split('\n')[0] + ' · ' + JSON.stringify(wo)); await shot(page, 'fehler-fluss').catch(() => {});
+    console.log('  Protokoll: ' + (await page.evaluate(() => (window.__log || []).slice(-14).join(' | ')).catch(() => '–')));
   }
   await ctx.close();
 }
@@ -403,6 +414,7 @@ if (run('spiele')) {
 /* ---------------- kiste ---------------- */
 if (run('kiste')) {
   for (const [zeit, datum] of [['winter', '2027-01-04'], ['fruehling', '2027-04-10'], ['sommer', '2027-07-10'], ['herbst', '2027-10-10']]) {
+    if (process.env.ZEIT && process.env.ZEIT !== zeit) continue;   // ZEIT=winter: nur eine Jahreszeit (läuft dann schneller)
     const { ctx, page } = await fresh(browser, datum, { tag: 'Kiste ' + zeit, post: { start: datum, s0: -1000 } });
     // 200 Stempel seit dem Post-Start: 40 Schlüssel
     await page.evaluate(() => { const s = L.store.get(), p = L.content.places[0]; s.stamps[p.id] = Array.from({ length: 200 }, () => ({ d: '2026-11-01', lvl: 2, first: 5, total: 6 })); L.post._test.D().s0 = 0; L.store.save(); });

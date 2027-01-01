@@ -205,7 +205,7 @@ Es muss ohne FEHLER durchlaufen.
 | `js/post_*.js` | Inhalte |
 | `css/post.css` | Gestaltung |
 
-Speicher: `ext.post = { v, start, du, lvl, tage: { 'JJJJ-MM-TT': 'bks' }, faecher: [ids], s0 }` und
+Speicher: `ext.post = { v, start, du, lvl, m: { 'JJJJ-MM': '31 Ziffern' }, faecher: [ids], s0 }` (je Tag eine Ziffer: 1 Brief + 2 Kapitel + 4 Spiel, 7 = fertig) und
 `ext.heft = { v, briefe: ['JJJJ-MM-TT|an|text'], texte: ['JJJJ-MM-TT|art|text'] }`. Beide bleiben klein
 (js/store.js verwirft Erweiterungsdaten mit mehr als 2000 Werten oder Texten über 2000 Zeichen).
 Schlüssel = fertige Päckchen + ein Schlüssel je fünf neue Stempel − geöffnete Fächer.

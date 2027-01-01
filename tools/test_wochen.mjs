@@ -36,6 +36,7 @@ async function seedFull(page) {
     L.content.places.forEach(p => { if (!wk(p.sheet || 'dorf')) s.stamps[p.id] = Array.from({ length: 10 }, (_, i) => ({ d: '2026-11-' + String(1 + i).padStart(2, '0'), lvl: 2, first: 5, total: 6 })); });
     L.content.story.forEach(c => { if (!wk(c.sheet || 'dorf')) s.readCh[c.id] = '2026-11-20'; });
     s.days = ['2026-11-01', '2026-11-02', '2026-11-03']; s.sheet = 'lenz'; s.settings.autoRead = false; s.settings.sounds = false;
+    s.settings.post = false;   // die Tagespost hat ihren eigenen Test (tools/test_post.mjs); ihr Gruß hätte hier Vorrang vor dem Wochengruß
     L.store.save();
   });
 }

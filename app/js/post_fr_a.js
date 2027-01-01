@@ -814,5 +814,138 @@
     ]
   };
 
-  /*WEITER*/
+  /* ---- wk_fr07: Am Teich – Froschlaich und Kaulquappen ---- */
+  P.wochen.wk_fr07 = {
+    serie: 'Der Wassergucker',
+    tage: [
+      {
+        marke: '🐸',
+        brief: {
+          von: 'agathe',
+          text: 'Am Rand der nassen Wiese blühen jetzt die Sumpfdotterblumen. Sie sind gelb wie Butter und glänzen in der Sonne. Ihre Füße stehen am liebsten im Nassen. Ich schaue sie nur an und lasse sie stehen. Ein Frosch saß heute mitten zwischen ihnen. Er fand sie wohl genauso schön wie ich.',
+          frage: 'Was findest du in der Natur besonders schön?',
+          wahl: ['Ich finde bunte Blumen schön.', 'Am schönsten finde ich alte Bäume.', 'Ich mag Schmetterlinge besonders gern.'],
+          start: 'Besonders schön finde ich',
+          woerter: ['Blumen', 'Bäume', 'Schmetterlinge', 'Steine', 'Wolken', 'Vögel']
+        },
+        kapitel: {
+          titel: 'Pünktchen im Wasser',
+          text: 'Opa Jakob geht mit Till und {name} zum Teich. Im flachen Wasser am Schilf liegt etwas Sonderbares. Es sieht aus wie ein Klumpen Wackelpudding. Darin stecken hundert schwarze Pünktchen. „Das ist Froschlaich“, sagt Opa Jakob. „Aus jedem Punkt wird einmal ein Frosch.“ Till möchte ein wenig davon mit nach Hause nehmen. Opa Jakob schüttelt freundlich den Kopf. „Der Laich gehört in den Teich“, sagt er. „Aber ich baue dir etwas. Damit kannst du unter das Wasser schauen.“ Till macht große Augen. „Unter das Wasser?“ Opa Jakob lacht. „Warte bis morgen.“',
+          frage: { q: 'Was liegt im flachen Wasser?', opts: ['Froschlaich', 'ein alter Schuh', 'ein Fisch'], ok: 0 }
+        },
+        spiel: { typ: 'zunge', verse: ['Fischers Fritz fischt frische Fische, frische Fische fischt Fischers Fritz.', 'Kleine kecke Kaulquappen kitzeln kalte Karpfen.'] }
+      },
+      {
+        marke: '🔨',
+        brief: {
+          von: 'anselm',
+          text: 'Auf meinem Mühlteich schwimmt eine Ente mit acht Küken. Sie sind braun und gelb gefleckt und kaum größer als ein Ei. Wenn die Mutter ruft, paddeln alle hinter ihr her. Nur das kleinste trödelt immer. Dann dreht die Ente um und holt es. Ich könnte ihnen den ganzen Tag zusehen.',
+          frage: 'Wem könntest du lange zusehen?',
+          wahl: ['Ich sehe gern den Vögeln zu.', 'Ich sehe gern Ameisen bei der Arbeit zu.', 'Ich schaue gern den Fischen zu.'],
+          start: 'Lange zusehen kann ich',
+          woerter: ['Vögeln', 'Ameisen', 'Fischen', 'Katzen', 'Wolken', 'gern']
+        },
+        kapitel: {
+          titel: 'Ein Kasten mit Glasboden',
+          text: 'In der Werkstatt liegen vier glatte Bretter bereit. Opa Jakob sägt, und Till hält fest. Dann fügen sie die Bretter zu einem Kasten zusammen. Der Kasten hat keinen Deckel und keinen Boden. „Da fällt ja alles durch“, sagt Till. Opa Jakob holt eine kleine Scheibe aus Glas. Sie stammt aus einem alten Stallfenster. Er setzt sie unten in den Kasten ein. Nun hat der Kasten einen Boden, durch den man schauen kann. Till hält ihn vor das Gesicht. {name} schaut von der anderen Seite herein. „Ein Wassergucker“, sagt Opa Jakob. „Morgen probieren wir ihn aus.“',
+          frage: { q: 'Woraus ist der Boden des Kastens?', opts: ['aus Stoff', 'aus Glas', 'aus Blech'], ok: 1 }
+        },
+        spiel: { typ: 'diktat', woerter: ['Kasten', 'Brett', 'Glas', 'Boden'], satz: 'Opa Jakob sägt ein Brett.' }
+      },
+      {
+        marke: '💧',
+        brief: {
+          von: 'grete',
+          text: 'Heute erzähle ich am Spinnrad das Märchen vom Froschkönig. Eine goldene Kugel fällt in den Brunnen, und ein Frosch holt sie herauf. Dafür möchte er mit am Tisch sitzen. Als Kind fand ich den Frosch ein wenig frech. Heute mag ich ihn gern. Er hält, was er verspricht.',
+          frage: 'Welches Tier aus einem Märchen magst du?',
+          wahl: ['Ich mag den gestiefelten Kater.', 'Ich mag den Frosch mit der Krone.', 'Am liebsten mag ich die sieben Geißlein.'],
+          start: 'Aus den Märchen mag ich',
+          woerter: ['Frosch', 'Kater', 'Wolf', 'Geißlein', 'Esel', 'Märchen']
+        },
+        kapitel: {
+          titel: 'Es tropft hinein',
+          text: 'Am Teich legen sich Till und Opa Jakob flach auf den Steg. {name} bleibt dicht daneben. Till drückt den Wassergucker langsam auf das Wasser. Für einen Augenblick sieht er grüne Stängel und eine Schnecke. Dann wird das Bild trüb. Zwischen Holz und Glas sickert Wasser herein. Tropfen um Tropfen füllt sich der Kasten. Till hebt ihn heraus, und es rinnt aus allen Fugen. „So ein Pech“, sagt er leise. Opa Jakob kratzt sich am Kopf. „Holz und Glas allein halten nicht dicht. Wir brauchen etwas, das die Fugen schließt.“ Da fällt Till der Imker ein.',
+          frage: { q: 'Was sickert in den Kasten?', opts: ['Sand', 'Öl', 'Wasser'], ok: 2 }
+        },
+        spiel: { typ: 'satzbau', wer: ['Der Frosch', 'Die Ente', 'Das Entenküken', 'Der Schwan'],
+          tut: ['quakt', 'taucht nach Schnecken', 'wartet auf den Regen', 'zählt die Mücken'],
+          wo: ['im Schilf', 'unter dem Steg', 'am Teich', 'hinter der alten Weide'] }
+      },
+      {
+        marke: '🐝',
+        brief: {
+          von: 'emil',
+          text: 'Mein Weg führt in diesen Tagen am Schilf vorbei. Dort baut ein Schwanenpaar sein Nest. Es ist so breit wie ein Wagenrad. Ein Schwan sitzt darauf, der andere hält Wache. Ich mache einen großen Bogen und ziehe meine Mütze. Der Schwan nickt nicht zurück, aber er lässt mich vorbei.',
+          frage: 'Wen grüßt du auf deinem Weg?',
+          wahl: ['Ich grüße unsere Nachbarn.', 'Ich grüße die Katze am Zaun.', 'Ich winke den Leuten im Bus.'],
+          start: 'Auf meinem Weg grüße ich',
+          woerter: ['Nachbarn', 'Katze', 'Hund', 'Freunde', 'winken', 'freundlich']
+        },
+        kapitel: {
+          titel: 'Wachs von Imker Jost',
+          text: 'Imker Jost dreht den Wassergucker in den Händen. „Da hilft Bienenwachs“, sagt er. Er wärmt einen gelben Klumpen in einem kleinen Topf. Bald duftet die ganze Hütte süß und warm. Mit einem Pinsel streicht Jost das flüssige Wachs in jede Fuge. Till und {name} schauen von der Bank aus zu. Das Wachs wird blass und fest. „Nun die Probe“, sagt Jost. Er drückt den Kasten in die volle Regentonne. Till zählt langsam bis zwanzig. Kein Tropfen kommt herein. Das Glas bleibt klar und trocken. „Dicht wie ein Fass!“, ruft Till.',
+          frage: { q: 'Womit macht Jost die Fugen dicht?', opts: ['mit Bienenwachs', 'mit Lehm', 'mit Harz'], ok: 0 }
+        },
+        spiel: { typ: 'schild', wer: 'jost', anlass: 'Imker Jost braucht zwei Schilder für sein Regal.', texte: ['Honig vom Sommer', 'Wachs für Kerzen'] }
+      },
+      {
+        marke: '🦎',
+        brief: {
+          von: 'rosa',
+          text: 'Ich habe heute einen Frosch aus Ton geformt. Er ist so groß wie meine Faust und hat dicke Backen. Zuerst sah er aus wie eine Kartoffel mit Augen. Dann habe ich ihm Beine zum Springen gemacht. Jetzt sitzt er auf dem Fensterbrett und trocknet. Er schaut hinaus, als wartete er auf Regen.',
+          frage: 'Was steht bei dir auf dem Fensterbrett?',
+          wahl: ['Dort steht eine Blume im Topf.', 'Auf meinem Fensterbrett liegen Steine.', 'Dort sitzt oft unsere Katze.'],
+          start: 'Auf meinem Fensterbrett',
+          woerter: ['Blume', 'Topf', 'Steine', 'Muschel', 'Katze', 'steht']
+        },
+        kapitel: {
+          titel: 'Die Welt unter dem Wasser',
+          text: 'Die Sonne scheint auf den Teich. Till liegt neben Opa Jakob auf dem Steg und schaut durch das Glas. Alles ist klar wie durch ein Fenster. Grüne Stängel stehen da wie ein kleiner Wald. Eine Schnecke kriecht langsam ein Blatt hinauf. Ein Käfer rudert vorbei und trägt eine silberne Luftblase. Und dort, zwischen den Pflanzen, schwebt ein kleiner Drache. Er hat einen Kamm auf dem Rücken. Sein Bauch leuchtet orange. „Ein Molch“, flüstert Opa Jakob. Dann darf {name} schauen. Till sucht den Froschlaich. Die Punkte sind keine Punkte mehr. Sie sind kleine Kommas, und sie zappeln!',
+          frage: { q: 'Was trägt der Käfer?', opts: ['einen Halm', 'eine silberne Luftblase', 'einen Stein'], ok: 1 }
+        },
+        spiel: { typ: 'wuerfel',
+          wer: [{ e: '🐸', t: 'der Frosch' }, { e: '🦆', t: 'die Ente' }, { e: '🦢', t: 'der Schwan' }, { e: '🐟', t: 'der Fisch' }, { e: '👴', t: 'der Opa' }, { e: '🐌', t: 'die Schnecke' }],
+          wo: [{ e: '🌿', t: 'im Schilf' }, { e: '🌉', t: 'auf dem Steg' }, { e: '🌳', t: 'unter der Weide' }, { e: '💧', t: 'im Teich' }, { e: '🛶', t: 'im Boot' }, { e: '🏡', t: 'im Garten' }],
+          ding: [{ e: '🔍', t: 'eine Lupe' }, { e: '👑', t: 'eine Krone' }, { e: '🎣', t: 'eine Angel' }, { e: '🥾', t: 'einen Stiefel' }, { e: '💍', t: 'einen Ring' }, { e: '🐚', t: 'eine Muschel' }] }
+      },
+      {
+        marke: '👀',
+        brief: {
+          von: 'hanne',
+          text: 'Meine Gänse gehen jeden Morgen im Gänsemarsch zum Teich. Vorn läuft die alte graue Gans, dahinter alle anderen. Keine überholt, keine bleibt stehen. Am Wasser gibt es dann ein großes Geschnatter. Abends kommen sie in derselben Reihe zurück. Ich muss nur das Tor aufmachen.',
+          frage: 'Mit wem gehst du gern spazieren?',
+          wahl: ['Ich gehe gern mit meiner Familie.', 'Ich gehe gern mit einem Hund.', 'Am liebsten gehe ich mit Freunden.'],
+          start: 'Spazieren gehe ich gern mit',
+          woerter: ['Familie', 'Freunden', 'Hund', 'Oma', 'Opa', 'zusammen']
+        },
+        kapitel: {
+          titel: 'Wo ist der Laich?',
+          text: 'Drei Tage lang regnet es. Till muss zu Hause bleiben und wartet ungeduldig. Endlich reißt der Himmel auf. Mit Opa Jakob und {name} läuft er zum Teich. Doch im flachen Wasser stimmt etwas nicht. Der runde Klumpen ist zusammengefallen. Nur ein paar graue Fetzen treiben noch am Schilf. Kein einziges schwarzes Komma ist zu sehen. „Sie sind fort“, sagt Till erschrocken. „Alle fort!“ Opa Jakob reicht ihm ruhig den Wassergucker. „Schau erst einmal genau hin“, sagt er. Till legt sich auf den Steg. Seine Hände zittern ein wenig.',
+          frage: { q: 'Wie lange regnet es?', opts: ['eine Woche lang', 'einen Tag lang', 'drei Tage lang'], ok: 2 }
+        },
+        spiel: { typ: 'geheim', von: 'jakob', botschaft: 'SCHAU GENAU HIN' }
+      },
+      {
+        marke: '🦢',
+        brief: {
+          von: 'jost',
+          text: 'Meine Bienen haben Durst. An warmen Tagen fliegen sie zum Rand des Teiches. Dort setzen sie sich auf das nasse Moos und trinken. Dann tragen sie das Wasser heim in den Stock. Ich habe ihnen eine flache Schale mit Steinen hingestellt. So haben sie es nicht mehr so weit.',
+          frage: 'Was trinkst du, wenn du großen Durst hast?',
+          wahl: ['Ich trinke am liebsten Wasser.', 'Ich trinke gern Apfelsaft.', 'Ich mag kalten Tee mit Zitrone.'],
+          start: 'Bei großem Durst trinke ich',
+          woerter: ['Wasser', 'Saft', 'Tee', 'Milch', 'kalt', 'Glas']
+        },
+        kapitel: {
+          titel: 'Hundert kleine Schwimmer',
+          text: 'Till drückt den Wassergucker auf das Wasser. Zuerst sieht er nur grüne Stängel. Dann hält er den Atem an. An jedem Stängel hängen winzige schwarze Wesen. Sie wedeln mit ihren Schwänzchen. Eines löst sich und schwimmt im Zickzack davon. „Kaulquappen!“, ruft Till. „Sie sind geschlüpft!“ Opa Jakob nickt. „Bald wachsen ihnen Beine, erst hinten und dann vorn. Zuletzt verschwindet der Schwanz.“ Auch {name} schaut lange durch das Glas. Am Schilf gleitet still ein Schwan vorbei. „Ich komme jede Woche wieder“, sagt Till. Opa Jakob lächelt. „Und ich komme mit.“',
+          frage: { q: 'Was hängt an den Stängeln?', opts: ['kleine Schnecken', 'Kaulquappen', 'Wassertropfen'], ok: 1 }
+        },
+        spiel: { typ: 'theater', titel: 'Hab nur Geduld', rollen: ['Kaulquappe', 'Frosch'],
+          zeilen: [[0, 'Guten Tag! Wer bist denn du?'], [1, 'Ich bin ein Frosch. Und du wirst auch einer.'],
+            [0, 'Ich? Ich habe doch gar keine Beine.'], [1, 'Die wachsen noch. Erst hinten, dann vorn.'],
+            [0, 'Und mein schöner Schwanz?'], [1, 'Der wird immer kleiner, bis er fort ist.'],
+            [0, 'Kann ich dann auch so weit springen wie du?'], [1, 'Noch weiter! Hab nur Geduld, kleiner Schwimmer.']] }
+      }
+    ]
+  };
 })(window.L = window.L || {});

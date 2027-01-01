@@ -6,6 +6,7 @@ mit Schäferei, Weberei, Korbmacherei, Töpferei und Imkerei, ein Begleiter, der
 mitwächst, und eine Geschichte, die sich Kapitel für Kapitel öffnet.
 
 - [`app/`](app/) – die App (Web-App, offline-fähig) · [Aufbau](app/README.md)
+- [`docs/TAGESPOST.md`](docs/TAGESPOST.md) – Lieschen 4: die Tagespost (jeden Tag ein Päckchen mit Brief, Geschichte und Spiel, Schatzkiste, Mappe, eigene Tastatur)
 - [`docs/ERWEITERUNG-TAL.md`](docs/ERWEITERUNG-TAL.md) – Handwerkertal, Winter, neue Übungen
 - [`docs/recherche/`](docs/recherche/) – Recherche Lesedidaktik, Waldorf und Handwerk
 
